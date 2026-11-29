@@ -1,6 +1,6 @@
 pkgbase = deckcraft
 	pkgdesc = DeckCraft, an open-source presentation editor (PowerPoint alternative) from the ArtCraft suite
-	pkgver = 0.19.1
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://github.com/storytold/deckcraft
 	arch = x86_64
@@ -30,7 +30,7 @@ pkgbase = deckcraft
 	replaces = deckcraft-bin
 	options = !strip
 	options = !debug
-	source = deckcraft-0.19.1-linux-x86_64.tar.gz::https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-linux-x86_64.tar.gz
-	sha256sums = ec75aaaef10a6dc4813f7ebf0f7fd8f980520c5b3d051ba3d76204c9e5d76fea
+	source = deckcraft-0.20.0-linux-x86_64.tar.gz::https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-linux-x86_64.tar.gz
+	sha256sums = 3ba276cb994b598aa20dfc3d32aaa39a025deeac59aeaba2c55c120b07d920c8
 
 pkgname = deckcraft
