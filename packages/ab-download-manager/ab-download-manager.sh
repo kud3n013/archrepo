@@ -38,4 +38,35 @@ fi
 # a user flags file that does not set it.
 export SKIKO_RENDER_API="${SKIKO_RENDER_API:-SOFTWARE}"
 
+# HiDPI. The app runs on XWayland, where Java only scales by whole numbers:
+# J2D_UISCALE or GDK_SCALE, else GNOME's scaling-factor, else Xft.dpi
+# rounded. A 1.6x display so renders at 1x or 2x depending on the desktop.
+# The app has its own UI scale setting that multiplies Java's scale, so pin
+# Java to 1x (unless J2D_UISCALE or GDK_SCALE is set) and seed the setting
+# from ABDM_UI_SCALE, or else Xft.dpi / 96, divided by Java's scale.
+# Only an unset (null) setting is seeded; a value picked in Settings stays.
+_seed_ui_scale() {
+    local settings="$HOME/.abdm/config/appSettings.json" target java_scale scale
+    if [[ -n "$ABDM_UI_SCALE" ]]; then
+        target="$ABDM_UI_SCALE"
+    elif command -v xrdb >/dev/null 2>&1; then
+        target=$(xrdb -query 2>/dev/null | awk '$1 == "Xft.dpi:" { print $2 / 96; exit }')
+    fi
+    [[ "$target" =~ ^[0-9]+(\.[0-9]+)?$ ]] || return
+    [[ -n "$J2D_UISCALE" || -n "$GDK_SCALE" ]] || export J2D_UISCALE=1
+    java_scale="${J2D_UISCALE:-$GDK_SCALE}"
+    java_scale="${java_scale%%.*}"
+    [[ "$java_scale" =~ ^[1-9][0-9]*$ ]] || java_scale=1
+    scale=$(awk -v t="$target" -v j="$java_scale" 'BEGIN {
+        v = t / j; if (v < 0.5 || v > 4) exit
+        s = sprintf("%.2f", v); sub(/0+$/, "", s); sub(/\.$/, "", s); print s }')
+    [[ -n "$scale" && "$scale" != 1 ]] || return
+    if [[ ! -e "$settings" ]]; then
+        mkdir -p "${settings%/*}" && printf '{\n    "uiScale": %s\n}\n' "$scale" > "$settings"
+    elif grep -q '"uiScale": *null' "$settings"; then
+        sed -i "s/\"uiScale\": *null/\"uiScale\": $scale/" "$settings"
+    fi
+}
+_seed_ui_scale
+
 exec /opt/ab-download-manager/bin/ABDownloadManager "${FLAGS[@]}" "$@"
