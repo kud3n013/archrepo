@@ -1,6 +1,6 @@
 pkgbase = cadcraft
 	pkgdesc = CADCraft, an open-source 2D CAD and drafting app (AutoCAD alternative) from the ArtCraft suite
-	pkgver = 0.20.1
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/storytold/cadcraft
 	arch = x86_64
@@ -29,9 +29,9 @@ pkgbase = cadcraft
 	replaces = cadcraft-bin
 	options = !strip
 	options = !debug
-	source = cadcraft-0.20.1-linux-x86_64.tar.gz::https://github.com/storytold/cadcraft/releases/download/v0.20.1/cadcraft-0.20.1-linux-x86_64.tar.gz
+	source = cadcraft-0.21.0-linux-x86_64.tar.gz::https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-linux-x86_64.tar.gz
 	source = cadcraft.sh
-	sha256sums = 57b6f1b41b4f3c542a82f103202ed1a779440e5ff8d25c08ef66abda1a8cb1b9
+	sha256sums = b636a7e7e5a417f3f3425167013b848a9829b961f21372603654a5523524dff4
 	sha256sums = b6170456a89479f86ede2c11d7ae50aa50725c8f14b8f44099df818ac8f3596c
 
 pkgname = cadcraft
