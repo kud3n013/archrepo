@@ -1,6 +1,6 @@
 pkgbase = soundcraft
 	pkgdesc = SoundCraft, an open-source digital audio workstation (Pro Tools alternative) from the ArtCraft suite
-	pkgver = 0.20.1
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/storytold/soundcraft
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = soundcraft
 	replaces = soundcraft-bin
 	options = !strip
 	options = !debug
-	source = soundcraft-0.20.1-linux-x86_64.tar.gz::https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-linux-x86_64.tar.gz
-	sha256sums = caefcf85c4f1138717d592d31ce5be07f2fca616ec36d63fac6760cdefbe28a9
+	source = soundcraft-0.21.0-linux-x86_64.tar.gz::https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-linux-x86_64.tar.gz
+	sha256sums = 865c004305f8704fc5568b94a28db6f6ce5c2809a0a3ce34a02f62c07fdacf98
 
 pkgname = soundcraft

@@ -3,7 +3,7 @@
 # AUR Reference: https://aur.archlinux.org/packages/soundcraft-bin
 
 pkgname=soundcraft
-pkgver=0.20.1
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="SoundCraft, an open-source digital audio workstation (Pro Tools alternative) from the ArtCraft suite"
 arch=('x86_64')
@@ -21,7 +21,7 @@ conflicts=('soundcraft-bin' 'soundcraft-git')
 replaces=('soundcraft-bin')
 options=(!strip !debug)
 source=("${pkgname}-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('caefcf85c4f1138717d592d31ce5be07f2fca616ec36d63fac6760cdefbe28a9')
+sha256sums=('865c004305f8704fc5568b94a28db6f6ce5c2809a0a3ce34a02f62c07fdacf98')
 
 package() {
     local _root="${srcdir}/${pkgname}-${pkgver}-linux-x86_64"
