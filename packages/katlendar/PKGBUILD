@@ -8,7 +8,7 @@
 # vercmp orders them before the final 0.1.0; it is restored for the tag and asset.
 
 pkgname=katlendar
-pkgver=0.1.0beta.2
+pkgver=0.1.0beta.3
 pkgrel=1
 _ver="$pkgver"
 [[ "$pkgver" =~ ^([0-9.]+)([a-z].*)$ ]] && _ver="${BASH_REMATCH[1]}-${BASH_REMATCH[2]}"
@@ -43,7 +43,7 @@ conflicts=("${pkgname}-bin" "${pkgname}-git")
 options=('!strip' '!debug')
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${_ver}/${pkgname}-${_ver}-linux-x86_64.tar.gz")
-sha256sums=('2d306ccee73674949d05f586803c2e50eff2c0536b7293ddff56a9b75a007af1')
+sha256sums=('80040543d8f4e65e8003bc3e634585b33bd2bae7fae5d3928a6739f138a553e3')
 
 package() {
     cd "${srcdir}/${pkgname}-${_ver}-linux-x86_64"
