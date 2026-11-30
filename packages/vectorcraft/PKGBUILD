@@ -3,7 +3,7 @@
 # AUR Reference: https://aur.archlinux.org/packages/vectorcraft-bin
 
 pkgname=vectorcraft
-pkgver=0.24.1
+pkgver=0.25.0
 pkgrel=1
 pkgdesc="VectorCraft, an open-source vector illustration editor (Illustrator alternative) from the ArtCraft suite"
 arch=('x86_64')
@@ -21,7 +21,7 @@ conflicts=('vectorcraft-bin' 'vectorcraft-git')
 replaces=('vectorcraft-bin')
 options=(!strip !debug)
 source=("${pkgname}-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('a090514252fde145495ac6fc65d6ff1311d698998e57ba434d5d0896c3d1fbfa')
+sha256sums=('0d7c5b6676363e6bde4f55d90e8ad22e229790e17b6ef0867c4ac31b207c40e0')
 
 package() {
     local _root="${srcdir}/${pkgname}-${pkgver}-linux-x86_64"
