@@ -1,6 +1,6 @@
 pkgbase = vectorcraft
 	pkgdesc = VectorCraft, an open-source vector illustration editor (Illustrator alternative) from the ArtCraft suite
-	pkgver = 0.25.0
+	pkgver = 0.25.1
 	pkgrel = 1
 	url = https://github.com/storytold/vectorcraft
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = vectorcraft
 	replaces = vectorcraft-bin
 	options = !strip
 	options = !debug
-	source = vectorcraft-0.25.0-linux-x86_64.tar.gz::https://github.com/storytold/vectorcraft/releases/download/v0.25.0/vectorcraft-0.25.0-linux-x86_64.tar.gz
-	sha256sums = 0d7c5b6676363e6bde4f55d90e8ad22e229790e17b6ef0867c4ac31b207c40e0
+	source = vectorcraft-0.25.1-linux-x86_64.tar.gz::https://github.com/storytold/vectorcraft/releases/download/v0.25.1/vectorcraft-0.25.1-linux-x86_64.tar.gz
+	sha256sums = cb648713829a93ba2052110603d9e96f1f61041c39e21c555e3c18b60efe2df4
 
 pkgname = vectorcraft
