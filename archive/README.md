@@ -15,11 +15,13 @@ Packages in this directory:
 
 | Package | Original Upstream | Reason for Archiving |
 |---|---|---|
+| [`dbusmenu-shortcut-shim`](./dbusmenu-shortcut-shim/) | [kud3n013/dbusmenu-shortcut-shim](https://github.com/kud3n013/dbusmenu-shortcut-shim) | Global Menu mods removed; no package needs it any more. |
 | [`hyprmod`](./hyprmod/) | [BlueManCZ/hyprmod](https://github.com/BlueManCZ/hyprmod) | Archived per maintainer request. |
 | [`ladybird`](./ladybird/) | [LadybirdBrowser/ladybird](https://github.com/LadybirdBrowser/ladybird) | Archived per maintainer request. |
 | [`proton-pass-cli`](./proton-pass-cli/) | [Proton Pass CLI](https://protonpass.github.io/pass-cli) | Archived per maintainer request. |
+| [`steam-globalmenu`](./steam-globalmenu/) | [kud3n013/steam-dbusmenu-export](https://github.com/kud3n013/steam-dbusmenu-export) | Global Menu mods removed per maintainer request. |
 | [`stirling-pdf-desktop`](./stirling-pdf-desktop/) | [Stirling-Tools/Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF) | Archived per maintainer request. |
-| [`zed`](./zed/) | [Zed](https://zed.dev) | Archived per maintainer request. |
+| [`zed-globalmenu`](./zed-globalmenu/) | [Zed](https://zed.dev) | Global Menu mods removed; replaced by the unpatched `zed` package. |
 | [`zen-browser`](./zen-browser/) | [zen-browser/desktop](https://github.com/zen-browser/desktop) | Archived per maintainer request. |
 
 ---

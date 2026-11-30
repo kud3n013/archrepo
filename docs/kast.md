@@ -40,7 +40,7 @@ Repackages the prebuilt static (musl) `kast` binary from the upstream GitHub rel
 - **Optional dependencies**: `proton-drive-cli` for Proton Drive backups, `snapper` for btrfs snapshots before upgrades and `curl` to refresh `packages.toml` online.
 - **Conflicts** with the AUR package `kast-bin`, an unrelated video-casting tool that also provides `kast`. It is deliberately not replaced.
 - **Installed path**: `/usr/bin/kast`. Upstream's `install.sh` uses `/usr/local/bin/kast`, which takes precedence in `PATH`; remove that copy after switching to the package.
-- **Updates**: the daily check follows the latest upstream GitHub release.
+- **Updates**: the upstream bot follows the latest upstream GitHub release.
 
 ---
 

@@ -1,8 +1,8 @@
 pkgbase = howdy-next
 	pkgdesc = C++ rewrite of Howdy facial-recognition authentication on Linux (patched: no OpenCV WARN spam)
-	pkgver = 3.4.2
+	pkgver = 3.5.0
 	pkgrel = 1
-	url = https://codeberg.org/nathawat/howdy-next
+	url = https://github.com/nathawatc/howdy-next
 	install = howdy-next.install
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -27,11 +27,11 @@ pkgbase = howdy-next
 	replaces = howdy-next-bin
 	options = !debug
 	backup = etc/howdy/config.ini
-	source = howdy-next-3.4.2.tar.gz::https://codeberg.org/nathawat/howdy-next/archive/v3.4.2.tar.gz
+	source = howdy-next-3.5.0.tar.gz::https://github.com/nathawatc/howdy-next/archive/refs/tags/v3.5.0.tar.gz
 	source = polkit-agent-helper-howdy.conf
 	source = 0001-fix-opencv-suppress-noisy-dnn-warnings.patch
-	sha512sums = 91ea24436d2a769989cfe8931ada8974f10395ee752e07678f9f2f9a9815989435a75977076cf24883254a2c32a34550b1fefb27592f0ecd05880a90b7fcafaa
-	sha512sums = 620bcf9d14c499e34245681218d91e64b12951b6fca1bd4288654d560530dc1a167e6de768152c3c34bb6de5af9970c9837ec88d4ed6b5602e195476e55a18fc
-	sha512sums = c5b340059b2d16d8c3e760d97f54eeec59ec4aa5b88529cbe8c033fb115a08888cbe9bf0401b40b3516f849b587e24b835f9ff498cfc0d349933a487de7499a6
+	sha256sums = 54d8830f51d947636e4d30aa02503072181dce376f750bd30d4a33d6a62bc0e4
+	sha256sums = 3757c297b916b1fa3f9881781812c9fd8d574a8364fe5826ee38faa83cc7964e
+	sha256sums = 91b59d282bb5df34b083e18d3b09e7f783c36f287c0724246ff73dc0e62cc792
 
 pkgname = howdy-next

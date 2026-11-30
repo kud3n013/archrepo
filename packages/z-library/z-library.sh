@@ -40,36 +40,25 @@ for arg in "${FLAGS[@]}" "$@"; do
     fi
 done
 
-# KDE Plasma Global Menu. On native Wayland, Electron exports the menu over D-Bus
-# but nothing binds it to the window, so Plasma shows no menu. Under XWayland the
-# window has an X id that the Plasma registrar can match, so on KDE the app runs
-# under XWayland. Set Z_LIBRARY_GLOBALMENU=0 to keep native Wayland and lose the
-# Global Menu. Other Wayland desktops get native Wayland.
-IS_KDE=false
-if [[ "$XDG_CURRENT_DESKTOP" =~ [Kk][Dd][Ee]|[Pp]lasma ]] || [[ "$KDE_FULL_SESSION" == "true" ]]; then
-    IS_KDE=true
-fi
-
-USE_GLOBALMENU_X11=false
+# Native Wayland on every Wayland desktop, unless an --ozone-platform flag is set.
 PLATFORM_FLAGS=()
-if [[ "$HAS_OZONE" == false && ( -n "$WAYLAND_DISPLAY" || "$XDG_SESSION_TYPE" == wayland ) ]]; then
-    if [[ "$IS_KDE" == true && "${Z_LIBRARY_GLOBALMENU:-1}" != 0 ]]; then
-        USE_GLOBALMENU_X11=true
-        PLATFORM_FLAGS+=("--ozone-platform=x11")
-    else
-        PLATFORM_FLAGS+=("--ozone-platform-hint=auto" "--enable-wayland-ime")
-    fi
-elif [[ "$IS_KDE" == true && -n "$DISPLAY" ]]; then
-    # Plain X11 Plasma session.
-    USE_GLOBALMENU_X11=true
+USE_X11=false
+if [[ "$HAS_OZONE" == true ]]; then
+    for arg in "${FLAGS[@]}" "$@"; do
+        [[ "$arg" == --ozone-platform=x11 ]] && USE_X11=true
+    done
+elif [[ -n "$WAYLAND_DISPLAY" || "$XDG_SESSION_TYPE" == wayland ]]; then
+    PLATFORM_FLAGS+=("--ozone-platform-hint=auto" "--enable-wayland-ime")
+elif [[ -n "$DISPLAY" ]]; then
+    USE_X11=true
 fi
 
-if [[ "$USE_GLOBALMENU_X11" == true ]]; then
-    # Under X11, GTK loads the modules set in XSETTINGS (appmenu-gtk-module,
-    # colorreload-gtk-module, ...). Electron unloads GTK with dlclose(), which
-    # unmaps those modules while their GIO monitors and D-Bus callbacks stay
-    # registered, and the next GIO callback crashes (SIGSEGV, SEGV_ACCERR). Pin the
-    # GTK3 modules into memory so dlclose() cannot unmap them.
+if [[ "$USE_X11" == true ]]; then
+    # Under X11, GTK loads the modules set in XSETTINGS (colorreload-gtk-module,
+    # ...). Electron unloads GTK with dlclose(), which unmaps those modules while
+    # their GIO monitors and D-Bus callbacks stay registered, and the next GIO
+    # callback crashes (SIGSEGV, SEGV_ACCERR). Pin the GTK3 modules into memory so
+    # dlclose() cannot unmap them.
     for _mod in /usr/lib/gtk-3.0/modules/*.so; do
         if [[ -f "$_mod" ]]; then
             export LD_PRELOAD="${LD_PRELOAD:+${LD_PRELOAD}:}$_mod"

@@ -46,27 +46,13 @@ for arg in "${ALL_ARGS[@]}"; do
     fi
 done
 
-# On Wayland, Electron lacks native org_kde_kwin_appmenu Wayland protocol support.
-# On KDE Plasma, run via XWayland (--ozone-platform=x11) so KWin can associate
-# the DBus menu with the window and display it in the KDE Global Menu widget.
-# On other Wayland compositors (Hyprland, Sway, GNOME, etc.), default to native Wayland.
+# Native Wayland on every Wayland compositor (Electron's own auto-detection)
 DEFAULT_PLATFORM_FLAGS=()
-IS_KDE=false
-if [[ "$XDG_CURRENT_DESKTOP" =~ [Kk][Dd][Ee]|plasma|Plasma ]] || [[ "$KDE_FULL_SESSION" == "true" ]]; then
-    IS_KDE=true
-fi
-
 if [[ "$HAS_OZONE" == false && -n "$WAYLAND_DISPLAY" ]]; then
-    if [[ "$IS_KDE" == true ]]; then
-        DEFAULT_PLATFORM_FLAGS+=("--ozone-platform=x11")
-    else
-        DEFAULT_PLATFORM_FLAGS+=("--ozone-platform-hint=auto" "--enable-wayland-ime")
-        # On native Wayland where Global Menu cannot be mapped, keep menu accessible in-window
-        export ELECTRON_FORCE_WINDOW_MENU_BAR="${ELECTRON_FORCE_WINDOW_MENU_BAR:-1}"
-    fi
+    DEFAULT_PLATFORM_FLAGS+=("--ozone-platform-hint=auto" "--enable-wayland-ime")
 fi
 
-# Under X11 (or XWayland), GTK loads modules specified in XSETTINGS (e.g. appmenu-gtk-module,
+# Under X11 (or XWayland), GTK loads modules specified in XSETTINGS (e.g.
 # colorreload-gtk-module, window-decorations-gtk-module) on KDE Plasma.
 # When Electron unloads GTK via dlclose(), these modules are unmapped from memory while their
 # background GIO file monitors and D-Bus callbacks remain registered.
@@ -77,10 +63,5 @@ for _mod in /usr/lib/gtk-3.0/modules/*.so; do
         export LD_PRELOAD="${LD_PRELOAD:+${LD_PRELOAD}:}$_mod"
     fi
 done
-
-# Enable Global Menu shortcut bridge for KDE Plasma / Qt appmenu (restores punctuation shortcut tips like Ctrl+,)
-if [[ -f "/usr/lib/dbusmenu-shortcut-shim/libdbusmenu-shortcut-shim.so" ]]; then
-    export LD_PRELOAD="${LD_PRELOAD:+${LD_PRELOAD}:}/usr/lib/dbusmenu-shortcut-shim/libdbusmenu-shortcut-shim.so"
-fi
 
 exec /opt/Obsidian/obsidian "${DEFAULT_PLATFORM_FLAGS[@]}" "${ALL_ARGS[@]}"

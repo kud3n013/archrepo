@@ -45,7 +45,6 @@ Repackages upstream's official release zip, which already holds the Linux x86-64
 | **Tiling window managers** | Java draws blank or grey windows when the window manager doesn't reparent. The launcher sets `_JAVA_AWT_WM_NONREPARENTING=1` on Sway, Hyprland, niri, river, Wayfire, labwc, dwl, qtile, i3, bspwm, xmonad, dwm, herbstluftwm, leftwm and spectrwm. |
 | **Wayland** | Runs through Xwayland. The JDK's native Wayland toolkit isn't in a released JDK yet. |
 | **Title bar** | The window manager's own title bar. |
-| **Global menu** | Not available. Swing menus aren't exported over DBusMenu. |
 | **Light/dark theme** | Doesn't follow the desktop. Ghidra has its own themes (Edit → Theme), dark ones included. |
 | **Desktop entry** | `ghidra.desktop` with Ghidra's own icons. `.gpr` project files get a MIME type (`application/x-ghidra-project`) and open in Ghidra. |
 
@@ -54,7 +53,7 @@ Repackages upstream's official release zip, which already holds the Linux x86-64
 - **Java**: Ghidra 12.2 needs a JDK 25 or newer (`java-environment>=25`); a JRE isn't enough. It also runs on the current `jdk-openjdk` (27). If your default Java (`archlinux-java status`) is older, Ghidra's launcher finds a newer JDK in `/usr/lib/jvm` by itself and remembers it in `~/.config/ghidra/`.
 - **GUI libraries**: Arch's JDK packages don't pull in the X11 libraries Java's AWT loads (`libXi`, `libXtst`, `libXrender`, `libXext`, `libX11`) or any font, so without them the GUI exits at once with `UnsatisfiedLinkError: libXi.so.6`. The package depends on them, `fontconfig` and a `ttf-font`.
 - **Optional dependencies**: `python` for PyGhidra (on first run `pyghidra` asks once, then sets up its own virtual environment in `~/.config/ghidra/ghidra_<version>_PUBLIC/venv` from the wheels Ghidra bundles, with no download), `gdb` or `lldb` for the debugger, `xorg-xrdb` for HiDPI detection from `Xft.dpi`.
-- **Updates**: the daily check follows the latest GitHub release of `NationalSecurityAgency/ghidra` and reads the build date from the release zip's name. A re-published zip with the same version but a new date bumps `pkgrel`.
+- **Updates**: the upstream bot follows the latest GitHub release of `NationalSecurityAgency/ghidra` and reads the build date from the release zip's name. A re-published zip with the same version but a new date bumps `pkgrel`.
 - **Replaces** the AUR package `ghidra-bin` and conflicts with `ghidra-git` and `ghidra-desktop`.
 
 ### Configuration

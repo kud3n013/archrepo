@@ -11,32 +11,32 @@ This directory contains individual documentation pages for all active packages a
 | Package | Version | Type | Status | Description |
 |---|---|---|---|---|
 | [**`ab-download-manager`**](ab-download-manager.md) | `1.11.4-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Download manager with multi-connection acceleration, software rendering by default, fractional HiDPI scaling & pacman-managed updates |
-| [**`antigravity`**](antigravity.md) | `2.22.0-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Google Antigravity with native title bar, KDE Global Menu & live system theme |
+| [**`antigravity`**](antigravity.md) | `2.36.0-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Google Antigravity with native title bar & live system theme |
 | [**`antigravity-cli`**](antigravity-cli.md) | `1.4.4-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Google Antigravity CLI (`agy`) with pacman-managed updates |
-| [**`beeper`**](beeper.md) | `4.3.152-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Unified messaging client with portal theme sync & Wayland auto-hinting |
+| [**`beeper`**](beeper.md) | `4.3.366-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Unified messaging client with portal theme sync & Wayland auto-hinting |
 | [**`cadcraft`**](cadcraft.md) | `0.11.0-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | CADCraft, ArtCraft's open-source 2D CAD and drafting app (AutoCAD alternative) with live light/dark switching through the XDG portal |
-| [**`claude-desktop`**](claude-desktop.md) | `3.6556.2-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Official Claude desktop app repackaged for Arch with Wayland launcher, Cowork VM shims & native window title bar |
+| [**`claude-desktop`**](claude-desktop.md) | `6.28899.6-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Official Claude desktop app repackaged for Arch with Wayland launcher, Cowork VM shims & native window title bar |
 | [**`craft-anything`**](craft-anything.md) | `0.3.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Craft Anything, ArtCraft's open-source tool that studies how software works and has a coding agent build your own version |
-| [**`cursor`**](cursor.md) | `3.22.7-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | AI-first code editor with KDE Global Menu, Wayland auto-hinting & flags |
+| [**`cursor`**](cursor.md) | `3.32.10-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | AI-first code editor with Wayland auto-hinting & flags |
 | [**`deckcraft`**](deckcraft.md) | `0.10.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | DeckCraft, ArtCraft's open-source presentation editor (PowerPoint alternative) |
 | [**`designcraft`**](designcraft.md) | `0.12.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | DesignCraft, ArtCraft's open-source page layout and publishing app (InDesign alternative) |
 | [**`effectcraft`**](effectcraft.md) | `0.15.0-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | EffectCraft, ArtCraft's open-source motion graphics and visual effects compositor (After Effects alternative) with live light/dark switching through the XDG portal |
 | [**`figcraft`**](figcraft.md) | `0.10.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | FigCraft, ArtCraft's open-source interface design and prototyping tool (Figma alternative) |
 | [**`filmcraft`**](filmcraft.md) | `0.11.0-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | FilmCraft, ArtCraft's open-source video editor with color and sound (Premiere Pro alternative) with live light/dark switching through the XDG portal |
-| [**`freedownloadmanager`**](freedownloadmanager.md) | `6.35.1.7021-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Download accelerator with KDE Global Menu and portal dark mode fix |
+| [**`freedownloadmanager`**](freedownloadmanager.md) | `6.36.0.7128-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Download accelerator with portal dark mode fix |
 | [**`galaxybudsclient`**](galaxybudsclient.md) | `5.2.1-3` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Galaxy Buds manager with dynamic Wayland HiDPI auto-scaling & persistent tray |
 | [**`gdlauncher-carbon`**](gdlauncher-carbon.md) | `2.0.40-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | GDLauncher Carbon Minecraft launcher with Wayland support |
 | [**`ghidra`**](ghidra.md) | `12.2-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | NSA's reverse engineering framework with HiDPI scaling & tiling window manager fixes |
 | [**`gridcraft`**](gridcraft.md) | `0.11.1-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | GridCraft, ArtCraft's open-source spreadsheet app (Excel alternative) |
 | [**`horizon-rust`**](horizon-rust.md) | `0.2.81-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Launcher for Horizon, Minecraft: Java Edition rewritten in Rust |
-| [**`howdy-next`**](howdy-next.md) | `3.4.1-3` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | C++ Howdy facial-recognition authentication (patched OpenCV 5 warnings) |
+| [**`howdy-next`**](howdy-next.md) | `3.5.0-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | C++ Howdy facial-recognition authentication (patched OpenCV 5 warnings) |
 | [**`kast`**](kast.md) | `0.6.2-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Arch/CachyOS setup TUI with App Vault backups to Proton Drive |
 | [**`katlendar`**](katlendar.md) | `0.1.0beta.2-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Fast, local-first desktop calendar and task planner (beta) |
 | [**`lightcraft`**](lightcraft.md) | `0.12.0-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | LightCraft, ArtCraft's open-source photo library and raw developer (Lightroom alternative) with live light/dark switching through the XDG portal |
 | [**`linux-enable-ir-emitter`**](linux-enable-ir-emitter.md) | `7.0.0beta2-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Enables the IR emitter of infrared cameras for Howdy (v7 beta) |
 | [**`lumo-desktop`**](lumo-desktop.md) | `0.5.9-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Proton Lumo private AI assistant desktop app |
 | [**`millennium`**](millennium.md) | `3.5.0-2` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Steam Client modding framework for custom skins, themes, and plugins |
-| [**`obsidian`**](obsidian.md) | `1.13.7-3` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Markdown knowledge base with KDE Global Menu & portal dark mode sync |
+| [**`obsidian`**](obsidian.md) | `1.15.1-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Markdown knowledge base with portal dark mode sync |
 | [**`openheadphones`**](openheadphones.md) | `0.3.1-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Unofficial JBL headphones tray app (battery, ANC, equalizer, gestures) with an Arch font path fix |
 | [**`pdfcraft`**](pdfcraft.md) | `0.12.0-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | PdfCraft, ArtCraft's open-source PDF reader and editor (Acrobat alternative) with live light/dark switching through the XDG portal |
 | [**`photocraft`**](photocraft.md) | `0.13.0-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | PhotoCraft, ArtCraft's open-source layered image and photo editor (Photoshop alternative) with the window manager's title bar and live light/dark switching through the XDG portal |
@@ -48,15 +48,14 @@ This directory contains individual documentation pages for all active packages a
 | [**`sine`**](sine.md) | `2.3.3-2` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Mod and theme manager for Firefox-based browsers (Zen, Floorp, Firefox) |
 | [**`sine-fork`**](sine-fork.md) | `2.3.4.1.r1331.g79e4674-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Sine built from kud3n's fork, installing the fork's engine; replaces `sine` |
 | [**`soundcraft`**](soundcraft.md) | `0.12.1-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | SoundCraft, ArtCraft's open-source digital audio workstation (Pro Tools alternative) |
-| [**`steam-globalmenu`**](steam-globalmenu.md) | `1.2.0-3` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Steam client menu and recent games exporter for KDE Plasma Global Menu |
 | [**`triggers-client`**](triggers-client.md) | `4.7.0-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Triggers Minecraft server launcher with pacman-managed updates |
 | [**`vectorcraft`**](vectorcraft.md) | `0.15.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | VectorCraft, ArtCraft's open-source vector illustration editor (Illustrator alternative) |
 | [**`whisperx`**](whisperx.md) | `3.8.6-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Speech recognition with word-level timestamps and speaker diarization (CPU) |
 | [**`wordcraft`**](wordcraft.md) | `0.10.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | WordCraft, ArtCraft's open-source word processor (Word alternative) |
-| [**`zalo-for-linux`**](zalo-for-linux.md) | `26.10.11-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Zalo with ZaDark, KDE Global Menu, native title bar & live light/dark switching |
-| [**`zed-globalmenu`**](zed-globalmenu.md) | `1.21.0-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Zed code editor with KDE Plasma Global Menu, server-side title bar & menu suppression |
-| [**`z-library`**](z-library.md) | `3.2.1-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Z-Library desktop app with native title bar, KDE Global Menu & pacman-managed updates |
-| [**`zotero`**](zotero.md) | `10.0.3-11` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Reference manager with native title bar, KDE Global Menu & Hyprland theming |
+| [**`zalo-for-linux`**](zalo-for-linux.md) | `26.11.20-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Zalo with ZaDark, repackaged from upstream's AppImage |
+| [**`zed`**](zed.md) | `1.21.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Zed code editor, repackaged from upstream's official Linux release |
+| [**`z-library`**](z-library.md) | `3.3.2-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Z-Library desktop app with native title bar & pacman-managed updates |
+| [**`zotero`**](zotero.md) | `10.0.8-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Reference manager with native title bar & Hyprland theming |
 
 ---
 
@@ -64,7 +63,6 @@ This directory contains individual documentation pages for all active packages a
 
 | Plugin / Add-on | Version | Type | Status | Target Application / Description |
 |---|---|---|---|---|
-| [**`dbusmenu-shortcut-shim`**](dbusmenu-shortcut-shim.md) | `1.0.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Shared LD_PRELOAD shim for punctuation shortcuts in KDE Plasma's Global Menu |
 | [**`freedownloadmanager-elephant`**](freedownloadmanager-elephant.md) | `1.3.8-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | FDM add-on for downloading video/audio streams via yt-dlp |
 | [**`kwin-effects-better-blur-dx`**](kwin-effects-better-blur-dx.md) | `2.6.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Better Blur DX KWin effect (Plasma 6), rebuilt automatically for every new Arch `kwin` |
 | [**`kwin-scripts-krohnkite`**](kwin-scripts-krohnkite.md) | `0.9.10.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Dynamic tiling extension for KWin (KDE Plasma 6) |
@@ -83,11 +81,13 @@ This directory contains individual documentation pages for all active packages a
 
 | Package | Last Version | Status | Reason |
 |---|---|---|---|
+| [**`dbusmenu-shortcut-shim`**](dbusmenu-shortcut-shim.md) | `1.0.0-1` | Archived | Global Menu mods removed; no package needs it any more |
 | [**`hyprmod`**](hyprmod.md) | `0.4.0-1` | Archived | Retired per maintainer request |
 | [**`ladybird`**](ladybird.md) | `20261103-1` | Archived | Archived per maintainer request |
 | [**`proton-pass-cli`**](proton-pass-cli.md) | `2.4.2-1` | Archived | Archived per maintainer request |
+| [**`steam-globalmenu`**](steam-globalmenu.md) | `1.2.0-3` | Archived | Global Menu mods removed per maintainer request |
 | [**`stirling-pdf-desktop`**](stirling-pdf-desktop.md) | `3.0.1-1` | Archived | Archived per maintainer request |
-| [**`zed`**](zed.md) | `1.21.0-1` | Archived | Archived per maintainer request |
+| [**`zed-globalmenu`**](zed-globalmenu.md) | `1.21.0-2` | Archived | Global Menu mods removed; replaced by `zed` |
 | [**`zen-browser`**](zen-browser.md) | `1.22.2b-4` | Archived | Archived per maintainer request |
 
 ---

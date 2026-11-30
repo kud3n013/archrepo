@@ -5,7 +5,7 @@
 [![type](https://img.shields.io/badge/type-modified-orange)](#native-title-bar)
 [![upstream](https://img.shields.io/badge/upstream-anthropic-informational)](https://claude.ai/download)
 
-Official Claude desktop app from Anthropic (Chat, Cowork and Claude Code), repackaged for Arch from Anthropic's official amd64 Debian package. The launcher selects native Wayland (on KDE Plasma it uses XWayland for the Global Menu, see below), and the Cowork virtual machine stack is installed and wired up for Arch's file layout.
+Official Claude desktop app from Anthropic (Chat, Cowork and Claude Code), repackaged for Arch from Anthropic's official amd64 Debian package. The launcher selects native Wayland, and the Cowork virtual machine stack is installed and wired up for Arch's file layout.
 
 > **Unofficial packaging.** Anthropic publishes this app as a `.deb` in its own apt repository and does not ship an Arch package. Its Linux docs cover Ubuntu 22.04+ and Debian 12+ and tell Arch users to run the CLI instead. This is an unsupported repackaging of that `.deb`.
 
@@ -48,7 +48,6 @@ Upstream's Linux app does not update itself. Anthropic's docs say updates arrive
 - **GNOME search provider** and **MIME types** for `.mcpb`, `.dxt` and `.skill` are installed as package files. Upstream's `postinst` copies the same files into `/usr/share` on install.
 - **Licenses** are installed to `/usr/share/licenses/claude-desktop/`.
 - **Native title bar** (`titlebar-bootstrap.js`, added to `app.asar`). See the section below.
-- **Global Menu** on KDE Plasma: the launcher uses XWayland, and the bootstrap hides the in-page menu button. See the Global Menu section below.
 - **Theme sync and tray icon** (`theme-sync.js`, added to `app.asar`): the app follows the desktop's light/dark setting live, and the tray icon contrasts with the panel. See the Theme sync section below.
 
 ### Not shipped from the `.deb`
@@ -61,7 +60,7 @@ Upstream's Linux app does not update itself. Anthropic's docs say updates arrive
 
 ### Desktop Environment Notes
 - **Wayland**: the launcher adds `--ozone-platform-hint=auto --enable-wayland-ime` in a Wayland session, unless a `--ozone-platform` flag is already set. Quick Entry's GlobalShortcuts portal is enabled by the app itself at startup.
-- **Application menu**: the app builds an Electron application menu, but it hides the menu bar in each window. A KDE Global Menu export would be a separate change. It is not part of this package.
+- **Application menu**: the app builds an Electron application menu and hides the menu bar in each window; the in-page Menu button opens it.
 - **App launcher entries**: the app copies its desktop entry to `~/.local/share/applications/` at startup, marked `X-Claude-Generated=true`. Uninstalling or upgrading the package removes only those marked copies. The app writes a fresh one on the next start.
 
 ### Native title bar
@@ -86,25 +85,6 @@ What the bootstrap does on Linux:
 - [anthropics/claude-code#90742](https://github.com/anthropics/claude-code/issues/90742): minimize bounces back on Plasma. Still open upstream. Not verified here: this package does not change how minimize is handled.
 - [anthropics/claude-code#96913](https://github.com/anthropics/claude-code/issues/96913): the window menu from the in-page title bar freezes input on Cinnamon X11. Still open upstream. The in-page bar is still drawn, so this is not fixed by this package.
 
-### Global Menu
-On KDE Plasma the launcher runs the app under XWayland (`--ozone-platform=x11`), so the app menu appears in the Plasma Global Menu widget. Electron exports the menu over D-Bus on native Wayland too, but nothing binds it to the window there, so Plasma shows no menu. Upstream Electron PR [#54629](https://github.com/electron/electron/pull/54629) (fixes [#34335](https://github.com/electron/electron/issues/34335)) is open for that. Under XWayland the window has an X id that the Plasma registrar matches.
-
-- The launcher pins the GTK3 modules with `LD_PRELOAD`, the same way the `antigravity` and `beeper` packages do. Without it Electron's `dlclose()` of GTK crashes under XWayland.
-- The bootstrap injects a CSS rule that hides the in-page menu button (`aria-label="Menu"`, in claude.ai's top bar). It is injected only while the Global Menu path is active.
-- **Opt out:** `CLAUDE_DESKTOP_GLOBALMENU=0` keeps native Wayland and the in-page menu button.
-- **Trade-off:** XWayland is blurry on scaled displays. That is why native Wayland was the default before this change.
-
-**Not verified:**
-- The menu in the Plasma Global Menu widget on a live session. On a test instance on the real session, the Plasma registrar registered the window, and the exported menu returned File, Edit and the other top-level items over D-Bus. Seeing it in the widget itself was not checked.
-- The in-page button is hidden on the claude.ai login page only. Signed-in pages were not checked.
-
-**Electron fuses:** the package does not change any fuse. `EnableEmbeddedAsarIntegrityValidation` is on in this build. In a test on Linux (Electron 44.7.2), a repacked `app.asar` still started, so the bootstrap loads on this platform.
-
-**Not verified:**
-- The top bar CSS was checked in a signed-in test run on the new chat page, in a chat, in an artifact and with the browser panel open. Right-to-left layouts were not checked.
-- Quick Entry staying frameless was checked by reading its window options, not by opening it.
-- Upgrading over the AUR `claude-desktop` 2.42304.0-1 package was not tested.
-
 ### Theme sync and tray icon
 `theme-sync.js` is added to `app.asar` as `archrepo-theme-sync.js` and loaded by the bootstrap. It does two things.
 
@@ -120,7 +100,7 @@ On KDE Plasma the launcher runs the app under XWayland (`--ozone-platform=x11`),
 - **Override:** `CLAUDE_DESKTOP_TRAY_PANEL=dark` or `=light` names the panel colour yourself.
 - The build fails if a version bump renames the two tray icons.
 
-**GTK module pinning.** Under X11 or XWayland, GTK loads the modules named in XSETTINGS, and Electron's `dlclose()` of GTK leaves their callbacks registered, so a theme change crashes the app. The launcher pins `/usr/lib/gtk-3.0/modules/*.so` with `LD_PRELOAD` whenever the app runs on X11: the Global Menu path, an `--ozone-platform=x11` flag, or an X11 session. Native Wayland is left alone.
+**GTK module pinning.** Under X11 or XWayland, GTK loads the modules named in XSETTINGS, and Electron's `dlclose()` of GTK leaves their callbacks registered, so a theme change crashes the app. The launcher pins `/usr/lib/gtk-3.0/modules/*.so` with `LD_PRELOAD` whenever the app runs on X11: an `--ozone-platform=x11` flag or an X11 session. Native Wayland is left alone.
 
 **Opt out:** `CLAUDE_DESKTOP_THEME_SYNC=0` leaves the theme and the tray icon to upstream.
 

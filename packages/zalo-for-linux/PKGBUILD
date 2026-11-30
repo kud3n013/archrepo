@@ -1,43 +1,39 @@
 # Maintainer: kud3n013 <kud3n.013@proton.me>
 # Upstream: https://github.com/VN-Linux-Family/zalo-for-linux
 
-# Repackages upstream's ZaDark AppImage. The only change inside app.asar is a
-# bootstrap (archrepo-bootstrap.js) that adds the KDE Global Menu, the window
-# manager's title bar and live light/dark switching. It changes no upstream file
-# and fails the build if upstream code it relies on is gone (patch-bootstrap.js).
+# Repackages upstream's ZaDark AppImage unchanged: the app tree goes to /opt, with
+# a launcher, a flags file and a desktop entry. Upstream draws its own Linux title
+# bar (Window Controls Overlay) and follows the system light/dark setting.
 
 pkgname=zalo-for-linux
-pkgver=26.11.10
+pkgver=26.11.20
 _zadarkver=26.3
-_commithash=e59dae5
-pkgrel=16
-pkgdesc="Zalo for Linux (unofficial port with ZaDark), with KDE Global Menu, native title bar and live theme switching"
+_commithash=28076ad
+pkgrel=1
+pkgdesc="Zalo for Linux (unofficial port with ZaDark)"
 arch=('x86_64')
 url="https://github.com/VN-Linux-Family/zalo-for-linux"
 license=('MIT')
 provides=('zalo' 'zalo-for-linux-bin' 'zalux-bin')
 conflicts=('zalo' 'zalo-for-linux-bin' 'zalux-bin')
 replaces=('zalo-for-linux-bin')
-makedepends=('asar' 'nodejs')
 
-# The Electron 22 binary and Zalo's native addons run against the system libraries
-# (checked with objdump -p). Electron loads libnotify and libdbusmenu-glib at runtime.
-# glib2 provides gdbus for the theme sync, xdg-utils the xdg-settings call at startup.
-# The call engine runs on the bundled Electron (ELECTRON_RUN_AS_NODE), not on nodejs.
+# The Electron 43 binary and Zalo's native addons run against the system libraries
+# (checked with objdump -p). Electron loads libnotify at runtime; xdg-utils
+# provides the xdg-settings call at startup. The call engine runs on the bundled
+# Electron (ELECTRON_RUN_AS_NODE), not on nodejs.
 depends=(
     'alsa-lib'
     'at-spi2-core'
     'bash'
     'cairo'
     'dbus'
-    'dbusmenu-shortcut-shim'
     'expat'
     'glib2'
     'glibc'
     'gtk3'
     'hicolor-icon-theme'
     'libcups'
-    'libdbusmenu-glib'
     'libdrm'
     'libgcc'
     'libnotify'
@@ -55,19 +51,18 @@ depends=(
     'nss'
     'openssl'
     'pango'
+    'systemd-libs'
     'xdg-utils'
     'xz'
 )
-# Only what current upstream calls: the native call engine, image paste and screenshots.
+# Only what current upstream calls: the native call engine and screenshots.
+# Image paste uses Electron's own clipboard API.
 optdepends=(
-    'python: voice and video calls'
+    'python: voice and video calls, screenshots through the XDG portal'
     'opus: voice and video calls'
     'libpulse: voice and video calls (pactl, pacat, parec)'
-    'wl-clipboard: paste images on Wayland'
-    'xclip: paste images on X11 and XWayland'
-    'spectacle: screenshots on KDE Plasma'
-    'flameshot: screenshots'
-    'gnome-screenshot: screenshots on GNOME'
+    'grim: screenshots on wlroots compositors'
+    'imagemagick: screenshots on X11'
 )
 backup=('etc/zalo-flags.conf')
 install=${pkgname}.install
@@ -80,23 +75,11 @@ source=(
     "zalo.sh"
     "zalo-flags.conf"
     "zalo.desktop"
-    "patch-bootstrap.js"
-    "archrepo-bootstrap.js"
-    "archrepo-globalmenu.js"
-    "archrepo-titlebar.js"
-    "archrepo-theme.js"
-    "archrepo-theme-preload.js"
 )
-sha256sums=('7552a80e9913a2d0dd1d96905ea3d14ce7051c448596d8b8614734f7d639a889'
-            '63442e64bebf91397e45ce9125241809fb1321ecc6b51c05f5b7cafcccc4c070'
-            '8560335b446a2d41b02c4045bb1eeaecca9324d4ad151748ee63b561bc0a7cfe'
-            '6003f1ded1519a8a9be21a91f231bd59f5341efc20858fcf84f4f401b12b0ec2'
-            'dc8cd8207fc9d47d661e13f043665963c2cda7d81134dd7308d50d9d68e9a09d'
-            '25d5c300b92c1b52ee4208c53f0bb409e7754486104cb1754b5806b140766721'
-            '320610415f7b999413baff89d15c863c181fbcb7887dc8e9fac71600d74de3d8'
-            '24b33c421196350b1cbe3959efd433c500570c2232b10640baaac467a233fa9f'
-            '6407d5ef4ea9501b2aed5f7f78ed0c2308dfd434fa73fa22a788efb65e46190f'
-            '4a8cdce207c40ec4c0e2a7c60bf3e03c72103299961dad4b6d32eb436be16f69')
+sha256sums=('c978401c0dfaf9e480c177d66e4d55ed9bb672b11185953a6e883df88d2297c8'
+            '70e76cf0196efc535e1f4d611bbacba825091868abf0d5fde8424c195e60811d'
+            '0d4012c6a461fb2fc4d7d2cd29a269781507bb36b644f6c104101b49286f220d'
+            '6003f1ded1519a8a9be21a91f231bd59f5341efc20858fcf84f4f401b12b0ec2')
 
 prepare() {
     cd "${srcdir}"
@@ -109,28 +92,10 @@ prepare() {
     rm -rf AppDir squashfs-root
     "./${_appimage}" --appimage-extract >/dev/null
 
-    # zalo.sh pins no GTK modules because Electron 22 links GTK directly and never
-    # unloads it. A newer Electron that loads GTK at runtime needs the pin back.
+    # zalo.sh pins no GTK modules because this Electron links GTK directly and never
+    # unloads it. An Electron that loads GTK at runtime needs the pin back.
     if ! objdump -p AppDir/zalo | grep -q 'NEEDED.*libgtk-3\.so\.0'; then
         echo "AppDir/zalo no longer links libgtk-3.so.0: review the GTK module pin in zalo.sh" >&2
-        return 1
-    fi
-
-    # Add the bootstrap to app.asar. Only the entry point in package.json changes,
-    # so the repacked archive must list upstream's files plus the archrepo files.
-    local _asar="AppDir/resources/app.asar"
-    asar list "${_asar}" | sort > asar-before.txt
-    rm -rf app-src
-    asar extract "${_asar}" app-src
-    node patch-bootstrap.js app-src AppDir/app "${srcdir}"
-    for _file in app-src/archrepo-*.js; do
-        node --check "${_file}"
-    done
-    asar pack app-src "${_asar}"
-    rm -rf app-src
-
-    if ! asar list "${_asar}" | grep -v '^/archrepo-.*\.js$' | sort | diff asar-before.txt - ; then
-        echo "app.asar differs from upstream beyond the archrepo files" >&2
         return 1
     fi
 }

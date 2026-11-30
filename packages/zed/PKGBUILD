@@ -38,10 +38,12 @@ provides=(
 conflicts=(
   "${pkgname}-bin"
   "${pkgname}-editor"
+  "${pkgname}-globalmenu"
 )
 replaces=(
   "${pkgname}-bin"
   "${pkgname}-editor"
+  "${pkgname}-globalmenu"
 )
 options=('!strip' '!debug')
 backup=("etc/${pkgname}-flags.conf")

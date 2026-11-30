@@ -38,7 +38,7 @@ Repackages Proton's prebuilt `proton-drive` binary (x86_64, glibc) unmodified. T
 - **Source**: the binary is downloaded from `proton.me/download/drive/cli/<ver>/linux-x64/` and verified with the SHA-512 checksums Proton publishes on its download page. The MIT license is taken from the matching `ProtonDriveApps/sdk` tag.
 - **Secret Service required**: credentials are stored through libsecret. Without a provider such as `gnome-keyring`, `kwallet` or `keepassxc`, the CLI fails with `ERR_SECRETS_PLATFORM_ERROR`, so `org.freedesktop.secrets` is a hard dependency.
 - **Replaces** the AUR package `proton-drive-cli-bin`.
-- **Updates**: the daily check parses the version from Proton's download index page.
+- **Updates**: the upstream bot parses the version from Proton's download index page.
 
 ---
 

@@ -40,13 +40,12 @@ Repackages upstream's Linux release tarball unmodified. SoundCraft already uses 
 | Check | Result |
 |---|---|
 | **Title bar** | Uses the desktop's frame. The Craft apps only draw their own title bar where the compositor leaves decorations to the app (GNOME on Wayland); KDE, Sway, Hyprland and X11 keep the system one. |
-| **Global menu** | Not available. The menus are drawn inside the window; upstream exports a native menu bar only on macOS. Neither DBusMenu nor `dbusmenu-shortcut-shim` can reach it, so KDE's Global Menu needs a Linux backend upstream. |
 | **Light/dark theme** | Has a "system" theme option, but it asks winit, which reports no theme on Linux, so it never changes. Pick Light or Dark in the app. Needs an upstream fix (read the portal, as PhotoCraft does). |
 
 ### Packaging Details
 - **Source**: `soundcraft-<version>-linux-x86_64.tar.gz` from the [GitHub release](https://github.com/storytold/soundcraft/releases), the same FHS tree (`bin/`, `share/`) upstream's own deb, rpm and AppImage are built from.
 - **Dependencies**: the binaries link only glibc and libgcc and alsa-lib; Wayland, X11, Vulkan/EGL and D-Bus are loaded at run time, so the PKGBUILD lists them explicitly. Without a Vulkan driver the app falls back to OpenGL or CPU rendering.
-- **Updates**: the daily check follows the latest GitHub release of `storytold/soundcraft`.
+- **Updates**: the upstream bot follows the latest GitHub release of `storytold/soundcraft`.
 - **Replaces** the AUR package `soundcraft-bin` and conflicts with `soundcraft-git`. The AUR's source-built `soundcraft` has the same name, so only one of the two can be installed.
 
 ### Notes

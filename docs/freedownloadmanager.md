@@ -35,13 +35,6 @@ Free Download Manager (FDM) is an all-in-one download manager supporting HTTP, H
 
 ### Modifications in `archrepo`
 - **Dynamic Dark Mode & Theme Detection (`fdm-theme-fix.c`)**: Upstream FDM bundles Qt6 libraries that default to a blinding white light theme even when the system dark mode is active. This package compiles a lightweight shared library (`libfdm-theme-fix.so`) and injects it into the executable using `patchelf --add-needed`, ensuring `QT_QPA_PLATFORMTHEME=xdgdesktopportal` automatically follows system dark/light preference across modern Wayland and X11 desktops.
-- **KDE Plasma Global Menu (`fdm-globalmenu.cpp`, `GlobalMenuBar.qml`)**: FDM ships a native menu bar but only uses it on macOS. `libfdm-globalmenu.so` is added to the binary the same way as the theme fix; once the main window exists it loads `/usr/share/freedownloadmanager/GlobalMenuBar.qml` into the window's QML context, and FDM's bundled Qt exports it to the Global Menu on both X11 and Wayland. The menu mirrors the in-app main menu and toolbar:
-  - **File**: add a download, paste URLs from the clipboard or a file, export/import downloads, connect to a remote FDM, quit
-  - **Downloads**: start/pause all, start/pause/restart selected, move, remove from list, delete, select all
-  - **Settings**: preferences, add-ons, export/import settings, auto shutdown (sleep / shutdown)
-  - **Help**: contact support, submit a bug report, about
-
-  Labels come from FDM's own translations. Menu items carry no shortcuts, because a native menu shortcut would collide with FDM's own Ctrl+N / Ctrl+V / Ctrl+A. Set `FDM_GLOBALMENU=0` to turn the menu off, or `FDM_GLOBALMENU_QML=/path/to/menu.qml` to load your own.
 - **Wayland Platform Selection**: The wrapper allows switching between `wayland` and `xcb` seamlessly.
 
 ---
@@ -57,8 +50,6 @@ QT_QPA_PLATFORMTHEME=xdgdesktopportal
 # Backend selection: auto, wayland, or xcb
 # QT_QPA_PLATFORM=wayland;xcb
 
-# Turn off the Global Menu export
-# FDM_GLOBALMENU=0
 ```
 
 ## 🔗 Related Links

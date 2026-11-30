@@ -72,19 +72,22 @@ echo "Check Upstream: ${CHECK_UPSTREAM}"
 if [ "$EVENT" = "workflow_dispatch" ]; then
   REPO_MAINTENANCE=true
   if [ "$INPUT_PKG" != "all" ] && [ -n "$INPUT_PKG" ]; then
-    INPUT_PKG="$(basename "$INPUT_PKG")"
-    if [ -d "packages/$INPUT_PKG" ] && [ -f "packages/$INPUT_PKG/PKGBUILD" ]; then
-      PACKAGES_TO_BUILD["$INPUT_PKG"]="false"
+    # One or more packages, separated by spaces or commas (the upstream bot sends a list)
+    read -r -a REQUESTED <<< "${INPUT_PKG//,/ }"
+    for req in "${REQUESTED[@]}"; do
+      req="$(basename "$req")"
+      if [ ! -f "packages/$req/PKGBUILD" ]; then
+        echo "Error: Requested package '${req}' not found in packages/." >&2
+        exit 1
+      fi
+      PACKAGES_TO_BUILD["$req"]="false"
       if [ "$CHECK_UPSTREAM" = "true" ]; then
-        RES=$("${SCRIPT_DIR}/check-upstream.sh" "packages/$INPUT_PKG" || true)
+        RES=$("${SCRIPT_DIR}/check-upstream.sh" "packages/$req" || true)
         if echo "$RES" | grep -q '^UPDATE_NEEDED=true'; then
-          PACKAGES_TO_BUILD["$INPUT_PKG"]="true"
+          PACKAGES_TO_BUILD["$req"]="true"
         fi
       fi
-    else
-      echo "Error: Requested package '${INPUT_PKG}' not found in packages/." >&2
-      exit 1
-    fi
+    done
   else
     # workflow_dispatch for all packages
     for pkg in "${ALL_PACKAGES[@]}"; do
@@ -102,19 +105,6 @@ if [ "$EVENT" = "workflow_dispatch" ]; then
       fi
     done
   fi
-
-elif [ "$EVENT" = "schedule" ]; then
-  # Scheduled daily run: check all packages for upstream updates
-  for pkg in "${ALL_PACKAGES[@]}"; do
-    RES=$("${SCRIPT_DIR}/check-upstream.sh" "packages/$pkg" || true)
-    if echo "$RES" | grep -q '^UPDATE_NEEDED=true'; then
-      echo "Update found for ${pkg}"
-      PACKAGES_TO_BUILD["$pkg"]="true"
-    elif is_binary_missing "$pkg"; then
-      echo "Binary missing in release for ${pkg}"
-      PACKAGES_TO_BUILD["$pkg"]="false"
-    fi
-  done
 
 else
   # Push event: detect changed packages from git diff

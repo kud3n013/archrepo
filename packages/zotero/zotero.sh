@@ -1,6 +1,6 @@
 #!/bin/bash
 # Launcher wrapper for Zotero (kud3n013/archrepo)
-# Restores native window titlebar, KDE Global Menu, and dynamic GTK/Qt theme selection
+# Restores native window titlebar and dynamic GTK/Qt theme selection
 
 # Disable AppImage / runtime desktop integration if any
 export DESKTOPINTEGRATION=0
@@ -53,9 +53,6 @@ fi
 # Ensure Wayland app_id and window matching cleanly map to zotero.desktop
 export MOZ_APP_REMOTINGNAME="${MOZ_APP_REMOTINGNAME:-zotero}"
 
-# Global Menu mode (default 1 to export menus to KDE Global Menu via D-Bus; set to 0 in zotero-flags.conf to disable)
-export ZOTERO_GLOBAL_MENU="${ZOTERO_GLOBAL_MENU:-1}"
-
 # Loading appmenu-gtk-module causes GDK assertion failures on Wayland and breaks menus.
 if [[ "$GTK_MODULES" == *"appmenu-gtk-module"* ]]; then
     GTK_MODULES="$(echo "$GTK_MODULES" | sed -e 's/:appmenu-gtk-module//g' -e 's/appmenu-gtk-module://g' -e 's/appmenu-gtk-module//g')"
@@ -95,11 +92,6 @@ else
     # Default fallback for other desktop environments (GNOME, Sway, XFCE, etc.)
     export GTK_USE_PORTAL="${GTK_USE_PORTAL:-1}"
     export ZOTERO_MENUBAR="${ZOTERO_MENUBAR:-autohide}"
-fi
-
-# Enable Global Menu shortcut bridge for KDE Plasma / Qt appmenu
-if [[ "$ZOTERO_GLOBAL_MENU" != "0" ]] && [[ -f "/usr/lib/dbusmenu-shortcut-shim/libdbusmenu-shortcut-shim.so" ]]; then
-    export LD_PRELOAD="${LD_PRELOAD:+${LD_PRELOAD}:}/usr/lib/dbusmenu-shortcut-shim/libdbusmenu-shortcut-shim.so"
 fi
 
 exec /usr/lib/zotero/zotero-bin -app /usr/lib/zotero/app/application.ini "${FLAGS[@]}" "$@"

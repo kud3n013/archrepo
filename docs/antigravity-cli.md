@@ -40,7 +40,7 @@ Repackages Google's prebuilt Linux x64 binary unmodified. The only addition is a
 - **Layout**: the binary is installed as `/usr/lib/antigravity-cli/agy`. Upstream names it `antigravity`, but that name belongs to the desktop app, so only `agy` is put on `PATH`.
 - **Self-updater disabled**: the launcher exports `AGY_CLI_DISABLE_AUTO_UPDATE=true` unless you already set it. Without it, every start spawns a background updater that cannot write to `/usr/lib` and leaves "Update failed, please install from website" in its status file. Upstream ignores the value `1`; only `true` works. `agy update` is likewise meaningless here, use `pacman -Syu`.
 - **Replaces** the AUR package `antigravity-cli-bin` and provides `agy`.
-- **Updates**: the daily check reads the CLI's own updater manifest (`manifests/linux_amd64.json`) and takes the version and build id from its download URL. A new build of the same version bumps `pkgrel`.
+- **Updates**: the upstream bot reads the CLI's own updater manifest (`manifests/linux_amd64.json`) and takes the version and build id from its download URL. A new build of the same version bumps `pkgrel`.
 
 ### Notes
 - If you previously ran `curl -fsSL https://antigravity.google/cli/install.sh | bash`, remove `~/.local/bin/agy`; it comes before `/usr/bin` on most `PATH`s and would shadow this package.

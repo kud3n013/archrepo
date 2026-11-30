@@ -1,14 +1,14 @@
 name: Build & Publish Arch Packages
 
+# Upstream updates are found by the upstream bot (upstream-watch.yml), which
+# dispatches this workflow with the packages it marked as new.
 on:
-  schedule:
-    - cron: "0 4 * * *"          # every day at 04:00 UTC
   push:
     branches: [main]
   workflow_dispatch:
     inputs:
       package:
-        description: 'Specific package to build (or "all")'
+        description: 'Package(s) to build, space- or comma-separated (or "all")'
         required: false
         default: 'all'
       force_rebuild:
@@ -68,7 +68,7 @@ jobs:
           HEAD_SHA: ${{ github.sha }}
           INPUT_PKG: ${{ github.event.inputs.package || 'all' }}
           FORCE_REBUILD: ${{ github.event.inputs.force_rebuild || 'false' }}
-          CHECK_UPSTREAM: ${{ github.event.inputs.check_upstream || (github.event_name == 'schedule' && 'true') || 'false' }}
+          CHECK_UPSTREAM: ${{ github.event.inputs.check_upstream || 'false' }}
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           chmod +x .github/scripts/discover.sh .github/scripts/check-upstream.sh

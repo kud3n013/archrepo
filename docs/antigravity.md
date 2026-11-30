@@ -5,7 +5,7 @@
 [![type](https://img.shields.io/badge/type-modified-orange)](#modifications-in-archrepo)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://antigravity.google)
 
-Google's agentic development platform, packaged from the official Linux x64 tarball with the window manager's title bar, the app's menu in the KDE Plasma Global Menu, and a light/dark theme that follows the desktop.
+Google's agentic development platform, packaged from the official Linux x64 tarball with the window manager's title bar and a light/dark theme that follows the desktop.
 
 ---
 
@@ -37,22 +37,14 @@ No upstream file is edited. `patch-asar.js` adds `antigravity-bootstrap.js` to `
 On Linux the bootstrap:
 
 - **Title bar.** App windows get the window manager's frame instead of upstream's frameless window with Chromium's overlay buttons.
-- **Menu.** Electron's default menu is replaced with one that mirrors the app's in-page menu bar and adds Edit, View and Help items:
-  - *File*: New Conversation, New Window, Create Project, Open Workspace, Command Palette, Search Conversations, Settings, Close Window, Quit
-  - *Edit*: Undo, Redo, Cut, Copy, Paste, Select All
-  - *View*: Toggle Sidebar, Terminal, Auxiliary Pane, File Viewer, Zoom In/Out/Reset, Full Screen
-  - *Window*: Minimize, Maximize, Close
-  - *Help*: Docs, About
-
-  Each item shows the app's own shortcut. Clicking it sends that keystroke to the page; pressing the shortcut goes straight to the page as upstream, because the menu does not register the accelerators itself. On KDE the menu appears in the Global Menu; elsewhere it is hidden and Alt shows it.
-- **In-page menu bar.** The page's own menu row (`data-testid="title-menu-bar"`) is hidden, since the native menu replaces it.
+- **Menu.** The app's own in-page menu bar is kept as upstream draws it.
 - **Theme.** The page already follows the desktop: Electron 44 reads the XDG portal's `color-scheme` and updates `prefers-color-scheme` live. When the app's theme is set to follow the system (the default), the window background is kept in step too, so resizing shows no wrong-colored strip.
 
 The launcher (`antigravity.sh`):
 
 - reads flags from `~/.config/antigravity-flags.conf`, or `/etc/antigravity-flags.conf` if the user file is missing;
-- on KDE Plasma Wayland runs under XWayland (`--ozone-platform=x11`), the only path where Electron's menu reaches the Global Menu; other Wayland desktops get native Wayland;
-- under X11 on KDE, pins the GTK3 modules with `LD_PRELOAD` (Electron's `dlclose()` of GTK otherwise crashes) and preloads [`dbusmenu-shortcut-shim`](dbusmenu-shortcut-shim.md) so `Ctrl+,`, `Ctrl+=` and `Ctrl+-` show in the Global Menu;
+- runs native Wayland in a Wayland session, unless an `--ozone-platform` flag is set;
+- under X11, pins the GTK3 modules with `LD_PRELOAD` (Electron's `dlclose()` of GTK otherwise crashes);
 - sets `CHROME_DESKTOP=antigravity.desktop`, which also makes the packaged entry the `antigravity://` sign-in handler.
 
 ---
@@ -72,8 +64,7 @@ Environment variables:
 
 | Variable | Effect |
 |---|---|
-| `ANTIGRAVITY_CSD=1` | Keep upstream's frameless window and in-page menu bar |
-| `ANTIGRAVITY_GLOBALMENU=0` | On KDE Wayland, run native Wayland (no Global Menu) |
+| `ANTIGRAVITY_CSD=1` | Keep upstream's frameless window |
 
 ---
 

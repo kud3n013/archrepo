@@ -40,14 +40,13 @@ Repackages upstream's Linux release tarball unmodified. Upstream calls the app e
 | Check | Result |
 |---|---|
 | **Title bar** | Always draws its own title bar: the window is created without decorations on every desktop, KDE included. Unlike PhotoCraft there is no setting for the system frame, so a launcher can't turn it on. Needs an upstream change. |
-| **Global menu** | Not available. The menus are drawn inside the window, so neither DBusMenu nor `dbusmenu-shortcut-shim` can reach them. |
 | **Light/dark theme** | Doesn't follow the desktop. The app has two themes, Studio (dark, the default) and Studio Light, picked in its own settings; there is no "system" option to follow the portal. |
 
 ### Packaging Details
 - **Source**: `craft-anything-<version>-linux-x86_64.tar.gz` from the [GitHub release](https://github.com/storytold/craft-anything/releases), the same FHS tree (`bin/`, `share/`) upstream's own deb, rpm and AppImage are built from.
 - **Dependencies**: the binaries link only glibc and libgcc; Wayland, X11, Vulkan/EGL and D-Bus are loaded at run time, so the PKGBUILD lists them explicitly. Without a Vulkan driver the app falls back to OpenGL or CPU rendering.
 - **Optional tools**: Craft Anything runs programs you already have rather than bundling them. Building needs a coding agent: Claude Code is the one upstream supports first (`claude-code` from the AUR, or Anthropic's installer). Codex (`openai-codex`), Gemini CLI (`gemini-cli`) and opencode (`opencode`) also work. Studying a website needs a Chromium-based browser (Chromium, Chrome, Edge or Brave). Deep mode uses Ghidra's decompiler when `ghidra` is installed. `android-tools` (adb) lets it study apps on a connected phone, and `jadx` decompiles Android apps.
-- **Updates**: the daily check follows the latest GitHub release of `storytold/craft-anything`.
+- **Updates**: the upstream bot follows the latest GitHub release of `storytold/craft-anything`.
 - **Replaces** the AUR package `craft-anything-bin` and conflicts with `craft-anything-git`.
 
 ### Notes
