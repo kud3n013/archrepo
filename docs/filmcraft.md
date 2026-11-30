@@ -40,7 +40,6 @@ Repackages upstream's Linux release tarball unmodified, plus a small launcher th
 | Check | Result |
 |---|---|
 | **Title bar** | Uses the desktop's frame. The Craft apps only draw their own title bar where the compositor leaves decorations to the app (GNOME on Wayland); KDE, Sway, Hyprland and X11 keep the system one. |
-| **Global menu** | Not available. The menus are drawn inside the window; upstream exports a native menu bar only on macOS. Neither DBusMenu nor `dbusmenu-shortcut-shim` can reach it, so KDE's Global Menu needs a Linux backend upstream. |
 | **Light/dark theme** | Follows the desktop's light/dark setting live, through the XDG portal's `org.freedesktop.appearance` `color-scheme`. Upstream starts in a fixed theme; the launcher switches FilmCraft to Settings › Appearance › Appearance Mode set to Auto once. |
 
 ### Packaging Details
@@ -48,7 +47,7 @@ Repackages upstream's Linux release tarball unmodified, plus a small launcher th
 - **Dependencies**: the binaries link only glibc and libgcc and alsa-lib; Wayland, X11, Vulkan/EGL and D-Bus are loaded at run time, so the PKGBUILD lists them explicitly. Without a Vulkan driver the app falls back to OpenGL or CPU rendering.
 - **Layout**: the app binary lives in `/usr/lib/filmcraft/bin/` with a `share` link back to `/usr/share`, so its exe-relative lookups still work. `/usr/bin/filmcraft` is the launcher; `/usr/bin/filmcraft-cli` is upstream's CLI as is.
 - **First-run defaults**: the launcher sets Settings › Appearance › Appearance Mode set to Auto in `${FILMCRAFT_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/filmcraft}/preferences.json`, then writes `~/.local/state/archrepo/filmcraft-defaults` and never touches the file again. An existing settings file is merged with `jq`, keeping everything else. Set `FILMCRAFT_ARCHREPO_DEFAULTS=0` to skip it.
-- **Updates**: the daily check follows the latest GitHub release of `storytold/filmcraft`.
+- **Updates**: the upstream bot follows the latest GitHub release of `storytold/filmcraft`.
 - **Replaces** the AUR package `filmcraft-bin` and conflicts with `filmcraft-git`. The AUR's source-built `filmcraft` has the same name, so only one of the two can be installed.
 
 ### Notes

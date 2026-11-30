@@ -6,7 +6,7 @@
 _pkgname=zotero
 pkgname=zotero
 pkgver=10.0.8
-pkgrel=1
+pkgrel=2
 pkgdesc="A free, easy-to-use tool to help you collect, organize, cite, and share your research sources"
 arch=('x86_64')
 url="https://www.zotero.org"
@@ -21,7 +21,6 @@ options=(!strip !debug)
 depends=(
     'alsa-lib'
     'dbus-glib'
-    'dbusmenu-shortcut-shim'
     'gtk3'
     'libxt'
     'mime-types'
@@ -53,12 +52,12 @@ source=(
 )
 
 sha256sums=('a704cfd49f5de65507910e0cada4acf72097572201b3576583f0a92a32c1032b'
-            '04d9829e12c6eb3cb727d84072695c17ada495c1a3ee4050b06356a8b1097fcd'
-            'd8752428e47776f9700a2e448a84dc6a812b0ee03461e388e2fdd0d917ea4f03'
+            '1dfa8b3110c1a10b57277e78bde1437cc05402706738cb9c932cd5842358a3be'
+            '2db63f50f5b495342b36853dc77fb5170dc6fce9b759c309fee43eddfed0c343'
             'c7c1c942ce9e7c81d49962dadf2113884312d320fb53a60198a25343b7425897'
             'f6e7a114ee74ebcdca351feb7655b8750692541420519f53a2e0dce5c3bfd6a7'
             '3d5e384a134a473344ac4c7246f263dc47b93e5d859f178f927c129e412d3270'
-            'ac408f2d6075802512455bfceb67ddde894dcf70aac9bb0b5f1db1cbed51411e'
+            'fc6e3e6fb1fb83b26a6efba5b3e619b35b161fb1ee41f4e93e926eab7785704c'
             'e977c3d690224dd727d8761d2c0a66ba41bfd02ae0fd7850c4545d06b5a8e63c')
 
 package() {
@@ -71,14 +70,12 @@ package() {
     # Copy application files to /usr/lib/zotero
     cp -r "${srcdir}/Zotero_linux-x86_64"/* "${pkgdir}/usr/lib/${_pkgname}/"
 
-    # Patch app/omni.ja to enable global menu, native title bar & theme adaptation
+    # Patch app/omni.ja for native title bar & theme adaptation
     python3 "${srcdir}/patch-omni.py" "${pkgdir}/usr/lib/${_pkgname}/app/omni.ja"
 
     # Install system-wide default preferences for Gecko runtime
     install -dm755 "${pkgdir}/usr/lib/${_pkgname}/app/defaults/preferences"
     cat << 'PREFS' > "${pkgdir}/usr/lib/${_pkgname}/app/defaults/preferences/archrepo-zotero.js"
-pref("widget.gtk.global-menu.enabled", true);
-pref("widget.gtk.global-menu.wayland.enabled", true);
 pref("browser.tabs.inTitlebar", 0);
 pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 PREFS

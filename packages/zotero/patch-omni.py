@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """
 patch-omni.py: Patches Zotero's app/omni.ja archive for kud3n013/archrepo
-- Enables Global Menu on Wayland and X11 by default
 - Restores OS native window title bar (Server-Side Decorations)
 - Removes fake in-app CSD title bar buttons
-- Supports Alt key & F10 to reveal/toggle menubar on Hyprland (plus Ctrl+M permanent toggle)
-- Automatically hides in-window menubar on KDE Plasma in favor of KDE Global Menu
+- Supports Alt key & F10 to reveal/toggle the auto-hidden in-window menubar (plus Ctrl+M permanent toggle)
 """
 
 import os
@@ -30,9 +28,7 @@ def patch_omni(omni_path):
             if item.filename == "defaults/preferences/zotero.js":
                 text = content.decode("utf-8", errors="ignore")
                 extra_prefs = (
-                    "\n// kud3n013/archrepo: Native Title Bar, Theme Integration & KDE Global Menu\n"
-                    'pref("widget.gtk.global-menu.enabled", true);\n'
-                    'pref("widget.gtk.global-menu.wayland.enabled", true);\n'
+                    "\n// kud3n013/archrepo: Native Title Bar & Theme Integration\n"
                     'pref("browser.tabs.inTitlebar", 0);\n'
                     'pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);\n'
                 )
@@ -55,7 +51,6 @@ if (Zotero.isLinux) {
 		let currentDesktop = "";
 		let hideMenuBar = "";
 		let menuBarConfig = "";
-		let enableGlobalMenu = true;
 		try {
 			const env = (typeof Services !== "undefined" && Services.env) ? Services.env :
 			            (typeof Components !== "undefined" ? Components.classes["@mozilla.org/process/environment;1"]?.getService(Components.interfaces.nsIEnvironment) : null);
@@ -64,16 +59,13 @@ if (Zotero.isLinux) {
 				currentDesktop = (env.get("XDG_CURRENT_DESKTOP") || "").toLowerCase();
 				hideMenuBar = (env.get("ZOTERO_HIDE_MENUBAR") || "").toLowerCase();
 				menuBarConfig = (env.get("ZOTERO_MENUBAR") || "").toLowerCase();
-				const gm = (env.get("ZOTERO_GLOBAL_MENU") || "").toLowerCase();
-				if (gm === "0" || gm === "false" || gm === "off") {
-					enableGlobalMenu = false;
-				}
 			}
 		} catch (e) {}
 
+		// archrepo: earlier versions stored Global Menu prefs in the profile; drop them
 		if (typeof Services !== "undefined" && Services.prefs) {
-			Services.prefs.setBoolPref("widget.gtk.global-menu.enabled", enableGlobalMenu);
-			Services.prefs.setBoolPref("widget.gtk.global-menu.wayland.enabled", enableGlobalMenu);
+			Services.prefs.clearUserPref("widget.gtk.global-menu.enabled");
+			Services.prefs.clearUserPref("widget.gtk.global-menu.wayland.enabled");
 		}
 
 		const isKDE = desktopEnv === "kde" || currentDesktop.includes("kde") || currentDesktop.includes("plasma");
@@ -86,22 +78,6 @@ if (Zotero.isLinux) {
 			menubarMode = "visible";
 		}
 		document.documentElement.setAttribute('zotero-menubar', menubarMode);
-
-		// archrepo: Throttle popupshowing on menubar popups to break KDE Plasma D-Bus LayoutUpdated runaway loop
-		const _lastPopupShowingTimes = new WeakMap();
-		window.addEventListener("popupshowing", (event) => {
-			let popup = event.target;
-			if (!popup || !popup.id) return;
-			if (!popup.closest || !popup.closest("#main-menubar")) return;
-			let now = Date.now();
-			let last = _lastPopupShowingTimes.get(popup) || 0;
-			// Suppress rapid re-queries within 800ms triggered by D-Bus LayoutUpdated storm
-			if (now - last < 800) {
-				event.stopImmediatePropagation();
-				return;
-			}
-			_lastPopupShowingTimes.set(popup, now);
-		}, true);
 
 		// Setup Alt key, F10, and Ctrl+M menubar toggling on all desktop environments (KDE, Hyprland, etc.)
 		const initMenubarToggle = () => {
@@ -336,31 +312,7 @@ if (Zotero.isLinux) {
                 content = text.encode("utf-8")
                 print("  -> Patched chrome/content/zotero-platform/unix/zotero.css")
 
-            # 4. Patch standalone.js to prevent D-Bus LayoutUpdated storm
-            elif item.filename == "chrome/content/zotero/standalone/standalone.js":
-                text = content.decode("utf-8", errors="ignore")
-                target = "while (addMenu.hasChildNodes()) addMenu.removeChild(addMenu.firstChild);"
-                replacement = "// archrepo: Prevent D-Bus LayoutUpdated storm in KDE Global Menu\n    if (addMenu.hasChildNodes()) return;\n    " + target
-                if target in text:
-                    text = text.replace(target, replacement, 1)
-                    content = text.encode("utf-8")
-                    print("  -> Patched chrome/content/zotero/standalone/standalone.js (prevent D-Bus storm)")
-                else:
-                    print("  WARNING: target buildNewItemMenu wipe not found in standalone.js", file=sys.stderr)
-
-            # 5. Patch itemTreeMenuBar.js to prevent D-Bus LayoutUpdated storm
-            elif item.filename == "chrome/content/zotero/elements/itemTreeMenuBar.js":
-                text = content.decode("utf-8", errors="ignore")
-                target = "menu.menupopup.replaceChildren();"
-                replacement = "// archrepo: Prevent D-Bus LayoutUpdated storm in KDE Global Menu\n    if (menu.menupopup.hasChildNodes()) return;\n    " + target
-                if target in text:
-                    text = text.replace(target, replacement, 1)
-                    content = text.encode("utf-8")
-                    print("  -> Patched chrome/content/zotero/elements/itemTreeMenuBar.js (prevent D-Bus storm)")
-                else:
-                    print("  WARNING: target replaceChildren not found in itemTreeMenuBar.js", file=sys.stderr)
-
-            # 6. Patch zoteroPane.xhtml to add Ctrl+, shortcut to mainKeyset and menu_EditPreferencesItem
+            # 4. Patch zoteroPane.xhtml to add Ctrl+, shortcut to mainKeyset and menu_EditPreferencesItem
             elif item.filename == "chrome/content/zotero/zoteroPane.xhtml":
                 text = content.decode("utf-8", errors="ignore")
                 target_keyset = '<keyset id="mainKeyset">'

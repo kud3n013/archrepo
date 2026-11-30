@@ -11,7 +11,7 @@
 
 pkgname=claude-desktop
 pkgver=6.28899.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Official Claude desktop app from Anthropic (Chat, Cowork and Claude Code), repackaged from the Debian package"
 arch=('x86_64')
 url="https://claude.ai/download"
@@ -93,10 +93,10 @@ source=(
 # makepkg would unpack the .deb into $srcdir, but only data.tar.xz is needed.
 noextract=("${_deb}")
 sha256sums=('7e381601d86570149643d52e9b89c26575ab12fa788aa41ffdd4cca5b0638cf8'
-            '710b5fe6762952fda3fd057d40eaf6643fcedea90313001e7ee8dac4ffd1e258'
+            '338b853c6eb67fd1841667a65150f717c47a5670689aaff8a73ce392966d77d4'
             'dcccbdfe12b5e56d4e6a58bdb6b282fc4ce8255e4093b1e69629248bd9e3ae4f'
             'c7a3ccab0278d672335c3b1675112452c67908b3d117144675a940c99cfbc2d6'
-            '33402d076ea28a227885c7c1194aac9a3adb281cd3f3d8d8965c80a40232c52b'
+            'aafac763492c3549c434451a01971fa2e23b50580eb9ffe03451ff98fa00b7f1'
             '15f635bd4ef80a92f3f380002fa75c8e6d2275e9dd9bcf3a76a57ab4124675e7')
 
 prepare() {

@@ -1,7 +1,7 @@
 pkgbase = z-library
-	pkgdesc = Z-Library desktop app, with native title bar, KDE Global Menu and pacman-managed updates
+	pkgdesc = Z-Library desktop app, with native title bar and pacman-managed updates
 	pkgver = 3.3.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://z-lib.fm
 	install = z-library.install
 	arch = x86_64
@@ -57,10 +57,10 @@ pkgbase = z-library
 	source = patch-asar.js
 	source = z-library-bootstrap.js
 	sha256sums = 8ecb68373b96e921db95c2d2a088b2d59f051a7f31bc28c93f7eb2135a980cd9
-	sha256sums = a2e3096bb814bde7d87d7e7be7fdf7a993291281ce5a055ef3830d76bc0e14ef
+	sha256sums = bbc8b883ebb7d9b5e1f1691e5981934ea2890c4b37da7b61f539e5e58ddddb9d
 	sha256sums = 284394077013b6acc2d249a493371de4088500b6ad0192dd643cee843cf1add0
-	sha256sums = d3c24c679660aad8ead45b360ddd998e44356e958808bd782507040568d7b528
+	sha256sums = ce09de0c26ca0b28b959b45136555a87af24f24c40464d5647fe15ce6a4af669
 	sha256sums = 508aca792de5666da77457db5710ae2df3eb30a78749be723d6142beedbc7802
-	sha256sums = 3a7232deadfcb4fc207eb2e4c624ca02b2329b5a444ae30aa4b16cb48a2f2452
+	sha256sums = 7d79fcd4f940dcc200b191ba122500fd9cca616f277b940ce8f99e39b239b00d
 
 pkgname = z-library

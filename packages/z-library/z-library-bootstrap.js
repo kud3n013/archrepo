@@ -9,9 +9,7 @@
 //   2. drops the remote debugging port upstream always opens on 127.0.0.1:9222,
 //   3. gives the main window the window manager's frame, and sends the frame's
 //      close button through the app's own close flow (the "exit the app?" prompt),
-//   4. adds Quit, View, Window and Help to upstream's application menu, so the
-//      KDE Global Menu (or the Alt menu bar elsewhere) has the usual entries,
-//   5. hides the in-page window buttons, which the frame now replaces.
+//   4. hides the in-page window buttons, which the frame now replaces.
 //
 // No upstream file is modified. patch-asar.js writes this file into app.asar and
 // fills in the original entry point.
@@ -137,78 +135,8 @@ async function closeLikeInPage(win) {
 
 let quitting = false;
 
-function mainWindow(BrowserWindow) {
-  return BrowserWindow.getAllWindows().find((win) => win.archrepoMainWindow && !win.isDestroyed());
-}
-
-async function quit(electron) {
-  const win = mainWindow(electron.BrowserWindow);
-  if (!win || !(await closeLikeInPage(win))) {
-    electron.app.quit();
-  }
-}
-
-// Upstream's menu items, rebuilt as a template so items can be added to them.
-function toTemplate(item) {
-  const template = {};
-  for (const key of ["label", "type", "role", "accelerator", "enabled", "visible", "checked", "registerAccelerator"]) {
-    if (item[key] !== undefined && item[key] !== null) {
-      template[key] = item[key];
-    }
-  }
-  if (item.submenu) {
-    template.submenu = item.submenu.items.map(toTemplate);
-  } else if (!item.role) {
-    template.click = (...args) => item.click(...args);
-  }
-  return template;
-}
-
-// Upstream's menu (Library, Edit, Navigation) is kept as it is, with its items and
-// shortcuts. Before upstream sets it, during the loading window, only the added
-// entries are shown.
-function linuxMenuTemplate(electron, upstreamMenu) {
-  const { app, dialog } = electron;
-  const name = app.getName();
-  const template = (upstreamMenu?.items ?? []).map(toTemplate);
-
-  const quitItem = { label: "Quit", accelerator: "Ctrl+Q", click: () => quit(electron) };
-  const library = template.find((item) => item.label === "Library" && Array.isArray(item.submenu));
-  if (library) {
-    library.submenu.push({ type: "separator" }, quitItem);
-  } else {
-    if (upstreamMenu) {
-      log("upstream menu has no Library entry; Quit added on its own");
-    }
-    template.unshift({ label: "&Library", submenu: [quitItem] });
-  }
-
-  const about = (_item, win) => {
-    dialog.showMessageBox(win ?? undefined, {
-      type: "info",
-      title: `About ${name}`,
-      message: name,
-      detail: `Version ${app.getVersion()}\nElectron ${process.versions.electron}\nChromium ${process.versions.chrome}`,
-      buttons: ["OK"],
-    });
-  };
-
-  template.push(
-    { label: "&View", submenu: [{ role: "togglefullscreen" }] },
-    {
-      label: "&Window",
-      submenu: [
-        { label: "Minimize", click: (_item, win) => win?.minimize() },
-        { label: "Maximize", click: (_item, win) => (win?.isMaximized() ? win.unmaximize() : win?.maximize()) },
-      ],
-    },
-    { label: "&Help", submenu: [{ label: `About ${name}`, click: about }] },
-  );
-  return template;
-}
-
 function patchElectron(electron) {
-  const { app, BrowserWindow, Menu } = electron;
+  const { app, BrowserWindow } = electron;
 
   // A subclass, not a wrapper, so statics and instanceof keep working.
   class FramedBrowserWindow extends BrowserWindow {
@@ -247,28 +175,9 @@ function patchElectron(electron) {
   // constructor is named "BrowserWindow".
   Object.defineProperty(FramedBrowserWindow, "name", { value: "BrowserWindow" });
 
-  // Menu is a native class, so it is wrapped rather than subclassed: `new Menu()`
-  // and the other statics go to Electron's Menu unchanged.
-  const setApplicationMenu = (menu) => {
-    if (menu === null) {
-      return Menu.setApplicationMenu(null);
-    }
-    log(menu ? "application menu: upstream menu plus Quit, View, Window, Help" : "application menu: initial");
-    return Menu.setApplicationMenu(Menu.buildFromTemplate(linuxMenuTemplate(patchedElectron, menu)));
-  };
-  const LinuxMenu = new Proxy(Menu, {
-    get(target, property, receiver) {
-      return property === "setApplicationMenu" ? setApplicationMenu : Reflect.get(target, property, receiver);
-    },
-  });
-
   app.on("before-quit", () => {
     quitting = true;
   });
-
-  // Electron sets its default menu (with Reload and Developer Tools) when the app
-  // is ready; it is replaced until upstream sets its own after sign-in.
-  app.whenReady().then(() => setApplicationMenu(undefined));
 
   // Navigation drops inserted CSS, so it is inserted again on every page load. Only
   // the app's own pages get it, not the library's web pages shown in tabs.
@@ -297,13 +206,12 @@ function patchElectron(electron) {
   });
 
   // Every export as an own property (the ES module shim below lists them), with
-  // BrowserWindow and Menu replaced.
+  // BrowserWindow replaced.
   const patchedElectron = {};
   for (const key of Object.keys(electron)) {
     Object.defineProperty(patchedElectron, key, { enumerable: true, configurable: true, get: () => electron[key] });
   }
   Object.defineProperty(patchedElectron, "BrowserWindow", { enumerable: true, value: FramedBrowserWindow });
-  Object.defineProperty(patchedElectron, "Menu", { enumerable: true, value: LinuxMenu });
   return patchedElectron;
 }
 
@@ -355,7 +263,7 @@ if (process.platform === "linux") {
   const electron = require("electron");
   disableUpdater();
   dropRemoteDebuggingPort(electron.app);
-  // Z_LIBRARY_CSD=1 keeps upstream's frameless window, in-page buttons and menu.
+  // Z_LIBRARY_CSD=1 keeps upstream's frameless window and in-page buttons.
   if (process.env.Z_LIBRARY_CSD !== "1") {
     hookElectron(electron);
   }

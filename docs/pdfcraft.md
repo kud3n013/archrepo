@@ -40,7 +40,6 @@ Repackages upstream's Linux release tarball unmodified, plus a small launcher th
 | Check | Result |
 |---|---|
 | **Title bar** | Uses the desktop's frame. The Craft apps only draw their own title bar where the compositor leaves decorations to the app (GNOME on Wayland); KDE, Sway, Hyprland and X11 keep the system one. |
-| **Global menu** | Not available. The menus are drawn inside the window; upstream exports a native menu bar only on macOS. Neither DBusMenu nor `dbusmenu-shortcut-shim` can reach it, so KDE's Global Menu needs a Linux backend upstream. |
 | **Light/dark theme** | Follows the desktop's light/dark setting live, through the XDG portal's `org.freedesktop.appearance` `color-scheme`. Upstream starts in a fixed theme; the launcher switches PdfCraft to Appearance set to Use system setting once. |
 
 ### Packaging Details
@@ -48,7 +47,7 @@ Repackages upstream's Linux release tarball unmodified, plus a small launcher th
 - **Dependencies**: the binaries link only glibc and libgcc; Wayland, X11, Vulkan/EGL and D-Bus are loaded at run time, so the PKGBUILD lists them explicitly. Without a Vulkan driver the app falls back to OpenGL or CPU rendering.
 - **Layout**: the app binary lives in `/usr/lib/pdfcraft/bin/` with a `share` link back to `/usr/share`, so its exe-relative lookups still work. `/usr/bin/pdfcraft` is the launcher; `/usr/bin/pdfcraft-cli` is upstream's CLI as is.
 - **First-run defaults**: the launcher sets Appearance set to Use system setting in `${XDG_CONFIG_HOME:-$HOME/.config}/pdfcraft/app.ron`, then writes `~/.local/state/archrepo/pdfcraft-defaults` and never touches the file again. The file is RON, so it is only created for a new profile; an existing one is left alone. Set `PDFCRAFT_ARCHREPO_DEFAULTS=0` to skip it.
-- **Updates**: the daily check follows the latest GitHub release of `storytold/pdfcraft`.
+- **Updates**: the upstream bot follows the latest GitHub release of `storytold/pdfcraft`.
 - **Replaces** the AUR package `pdfcraft-bin` and conflicts with `pdfcraft-git` and the old PrintCraft names (`printcraft`, `printcraft-bin`, `printcraft-git`). The AUR's source-built `pdfcraft` has the same name, so only one of the two can be installed.
 
 ### Notes

@@ -25,13 +25,6 @@ function withNativeFrame(options) {
   return { ...rest, frame: true, autoHideMenuBar: true };
 }
 
-// The in-page menu button (aria-label "Menu") opens the same menu that the KDE Global
-// Menu now shows, so it is hidden while the Global Menu is active. The button is part of
-// claude.ai's own top bar, not app.asar. The signed-in page puts it in a different
-// container and its aria-label is translated, so the selector uses the button's test id.
-// The aria-label form covers the login page's top bar if the test id ever changes.
-const IN_PAGE_MENU_CSS = `[data-testid="topbar-windows-menu"], div.draggable.fixed.top-0 button[aria-label="Menu"] { display: none !important; }`;
-
 // claude.ai's top bar (.dframe-chrome-bar, the 36px row with the sidebar and back
 // buttons) keeps its end free for the window buttons that titleBarOverlay draws: its
 // padding uses env(titlebar-area-*) with a 120px fallback on Linux, and
@@ -50,16 +43,6 @@ function insertCSSOnLoad(contents, css) {
       require("fs").writeSync(2, `[archrepo] insertCSS failed: ${error}\n`);
     });
   });
-}
-
-// The launcher (claude-desktop.sh) runs the app under XWayland on KDE, which is the
-// only path where Electron exports the menu to the Plasma Global Menu.
-function globalMenuActive(electron) {
-  return (
-    process.env.CLAUDE_DESKTOP_GLOBALMENU !== "0" &&
-    /kde|plasma/i.test(process.env.XDG_CURRENT_DESKTOP ?? "") &&
-    electron.app.commandLine.getSwitchValue("ozone-platform") === "x11"
-  );
 }
 
 const nativeFrames = process.env.CLAUDE_DESKTOP_CSD !== "1";
@@ -106,12 +89,6 @@ function patchElectron(electron) {
     electron.app.on("web-contents-created", (_event, contents) => {
       insertCSSOnLoad(contents, WINDOW_CONTROLS_GAP_CSS);
     });
-
-    if (globalMenuActive(electron)) {
-      electron.app.on("web-contents-created", (_event, contents) => {
-        insertCSSOnLoad(contents, IN_PAGE_MENU_CSS);
-      });
-    }
   }
 
   // CLAUDE_DESKTOP_THEME_SYNC=0 leaves the theme and the tray icon to upstream.

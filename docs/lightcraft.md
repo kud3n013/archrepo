@@ -40,7 +40,6 @@ Repackages upstream's Linux release tarball unmodified, plus a small launcher th
 | Check | Result |
 |---|---|
 | **Title bar** | Uses the desktop's frame. The Craft apps only draw their own title bar where the compositor leaves decorations to the app (GNOME on Wayland); KDE, Sway, Hyprland and X11 keep the system one. |
-| **Global menu** | Not available. The menus are drawn inside the window; upstream exports a native menu bar only on macOS. Neither DBusMenu nor `dbusmenu-shortcut-shim` can reach it, so KDE's Global Menu needs a Linux backend upstream. |
 | **Light/dark theme** | Follows the desktop's light/dark setting live, through the XDG portal's `org.freedesktop.appearance` `color-scheme`. Upstream starts in a fixed theme; the launcher switches LightCraft to Settings › Interface › Appearance set to Auto once. |
 
 ### Packaging Details
@@ -48,7 +47,7 @@ Repackages upstream's Linux release tarball unmodified, plus a small launcher th
 - **Dependencies**: the binaries link only glibc and libgcc; Wayland, X11, Vulkan/EGL and D-Bus are loaded at run time, so the PKGBUILD lists them explicitly. Without a Vulkan driver the app falls back to OpenGL or CPU rendering.
 - **Layout**: the app binary lives in `/usr/lib/lightcraft/bin/` with a `share` link back to `/usr/share`, so its exe-relative lookups still work. `/usr/bin/lightcraft` is the launcher; `/usr/bin/lightcraft-cli` is upstream's CLI as is.
 - **First-run defaults**: the launcher sets Settings › Interface › Appearance set to Auto in `${LIGHTCRAFT_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/lightcraft}/ui.json`, then writes `~/.local/state/archrepo/lightcraft-defaults` and never touches the file again. An existing settings file is merged with `jq`, keeping everything else. Set `LIGHTCRAFT_ARCHREPO_DEFAULTS=0` to skip it.
-- **Updates**: the daily check follows the latest GitHub release of `storytold/lightcraft`.
+- **Updates**: the upstream bot follows the latest GitHub release of `storytold/lightcraft`.
 - **Replaces** the AUR package `lightcraft-bin` and conflicts with `lightcraft-git`. The AUR's source-built `lightcraft` has the same name, so only one of the two can be installed.
 
 ### Notes

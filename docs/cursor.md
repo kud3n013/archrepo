@@ -5,7 +5,7 @@
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://www.cursor.com)
 
-AI-first code editor built for pair programming with artificial intelligence, packaged from the official Debian x86_64 release with KDE Plasma Global Menu export, DBusMenu punctuation shortcut normalization, GTK3 crash prevention, and native Wayland flags support.
+AI-first code editor built for pair programming with artificial intelligence, packaged from the official Debian x86_64 release with GTK3 crash prevention, and native Wayland flags support.
 
 ---
 
@@ -23,7 +23,7 @@ sudo pacman -S cursor
 |---|---|
 | **Package Name** | `cursor` |
 | **Current Version** | `3.22.7-2` |
-| **Package Type** | **Modified (KDE Global Menu Integration)** |
+| **Package Type** | **Modified (launcher only)** |
 | **Build Status** | `passing` |
 | **Upstream Project** | [Cursor](https://www.cursor.com) |
 | **Category** | Development / IDE |
@@ -33,12 +33,10 @@ sudo pacman -S cursor
 ### Overview
 Cursor is an AI-powered code editor based on VS Code, engineered from the ground up for deep AI integration, intelligent autocomplete, conversational codebase indexing, and multi-file editing.
 
-### Desktop Environment & KDE Global Menu Integration
-- **KDE Plasma Global Menu Export**: Patched main process (`patch-globalmenu.js`) to un-gate `shouldDrawMenu` on Linux, cleanly exporting Cursor's native menus (`File`, `Edit`, `Selection`, `View`, `Go`, `Run`, `Terminal`, `Help`) to KDE Plasma's Global Menu widget over D-Bus (`com.canonical.dbusmenu`).
-- **No Visual Duplication**: Automatically suppresses the in-window menubar (`autoHideMenuBar: true`) when Global Menu is active, while preserving toggle access via `Alt` or `F10`.
-- **DBusMenu Punctuation Normalizer Shim**: Depends on the shared [`dbusmenu-shortcut-shim`](dbusmenu-shortcut-shim.md) package and preloads its `libdbusmenu-shortcut-shim.so` to intercept DBusMenu accelerator exports and convert string names (`"comma"` -> `","`, `"period"` -> `"."`, etc.) so Qt's `QKeySequence` can parse them, restoring `Ctrl+,` (Settings) and punctuation shortcuts in the KDE Global Menu.
+### Desktop Environment Integration
+- **Unmodified app**: Cursor's files are installed as shipped in the official `.deb`; its own menu bar and title bar are unchanged.
 - **GTK3 Module Pinning (Crash Prevention)**: Pins all `/usr/lib/gtk-3.0/modules/*.so` via `LD_PRELOAD` under KDE Plasma to prevent `dlclose()` unmapping segfaults (Signal 11 `SEGV_ACCERR`) during dynamic theme switches.
-- **Pure Native Wayland on Other Desktops**: On GNOME, Hyprland, and Sway, routes seamlessly via native Wayland (`--ozone-platform-hint=auto` and `--enable-wayland-ime`).
+- **Native Wayland**: In any Wayland session, runs on native Wayland (`--ozone-platform-hint=auto` and `--enable-wayland-ime`).
 - **Intelligent CLI Routing**: Commands like `cursor --help`, `cursor --version`, and `cursor agent` bypass GUI/Ozone flags to prevent spurious Chromium warnings.
 
 ---
@@ -50,7 +48,6 @@ Configuration file: `~/.config/cursor-flags.conf`
 ```bash
 # Display server backend (Wayland / X11)
 # Cursor launcher enables native Wayland automatically when WAYLAND_DISPLAY is present.
-# On KDE Plasma, it routes via XWayland to enable Global Menu integration.
 --ozone-platform-hint=auto
 --enable-wayland-ime
 

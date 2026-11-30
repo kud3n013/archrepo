@@ -9,8 +9,8 @@
 pkgname=antigravity
 pkgver=2.36.0
 _build=5596661662220288
-pkgrel=1
-pkgdesc="Google Antigravity agentic development platform, with native title bar, KDE Global Menu and system theme sync"
+pkgrel=2
+pkgdesc="Google Antigravity agentic development platform, with native title bar and system theme sync"
 arch=('x86_64')
 url="https://antigravity.google"
 license=('LicenseRef-Google-Antigravity')
@@ -23,7 +23,6 @@ depends=(
     'at-spi2-core'
     'cairo'
     'dbus'
-    'dbusmenu-shortcut-shim'
     'expat'
     'gcc-libs'
     'glib2'
@@ -72,11 +71,11 @@ source=(
     "${pkgname}-bootstrap.js"
 )
 sha256sums=('6fe418f08e760c0b7f2975df9daef6eb6cbc47c65161251349e0ce255c608fb6'
-            '75f731468b234cc7458228eb7b61f61cd356caeb0e6d803d7da76185db5ff259'
+            'eb3f2dcfa1823dcf1512ff3b5dcba247da35a72ae4cd58cab22442d125970d0d'
             'e7d4c5037fc890f36d0f509082d9b37c23ee6d8736aee577916cd7b8db513dfe'
-            '6d4700082dfdde9f3db79aae9b0f7f9c7143f92c2fb89a2f55ae3f82f9ce3684'
+            '3b8a34c23dd2eee627ad73c35f5262d00011a96e24f12966c64be7c4a6edeb8b'
             '9316e553cf2a9ffa10c370d6c00c7246d37fffc3fb3a3711341d7711138259c2'
-            '8ebeaa562ce5d78b40e4f126658513e389a023e9ecd5ede631c05602f40d4777')
+            '6027053886ca9ff5a87de6675faf00092751e8fa97af4a5f6155696557bee6e8')
 
 prepare() {
     cd "${srcdir}/Antigravity-x64"
@@ -118,7 +117,7 @@ package() {
     chmod -R u+rwX,go+rX,go-w "${pkgdir}/opt/${pkgname}"
     chmod 4755 "${pkgdir}/opt/${pkgname}/chrome-sandbox"
 
-    # 2. Launcher with the flags file, Wayland and Global Menu handling.
+    # 2. Launcher with the flags file and Wayland handling.
     install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
 
     # 3. Flags file. Listed in backup= so user edits survive upgrades.

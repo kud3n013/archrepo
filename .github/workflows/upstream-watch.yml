@@ -1,0 +1,83 @@
+name: Upstream Watch
+
+# The upstream bot: every 5 minutes it runs check-upstream.sh for every package
+# and dispatches one build.yml run for the packages with a new upstream version
+# (or a new kwin, for "rebuild_on": "kwin"). build.yml then builds only those.
+#
+# GitHub runs scheduled workflows late or skips them under load, so one run
+# sweeps every 5 minutes for about 5.5 hours and then dispatches the next run.
+# The cron restarts the chain if it ever breaks; while a run is active, the
+# concurrency group keeps at most one more waiting.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      sweeps:
+        description: "Number of 5-minute sweeps in this run (1 = a single check)"
+        required: false
+        default: "66"
+      dry_run:
+        description: "Report what would be dispatched, dispatch nothing"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  actions: write                  # dispatch build.yml and the next watcher run
+
+concurrency:
+  group: upstream-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    # Arch container: check-upstream.sh needs vercmp and pacman's sync database
+    container:
+      image: archlinux:base-devel
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Install dependencies
+        run: pacman -Syu --noconfirm git jq curl github-cli
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Sweep every 5 minutes
+        env:
+          SWEEPS: ${{ github.event.inputs.sweeps || '66' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          [[ "$SWEEPS" =~ ^[0-9]+$ ]] && [ "$SWEEPS" -ge 1 ] || { echo "::error::sweeps must be a positive number"; exit 1; }
+          # Stop well inside timeout-minutes, so the hand-over step always runs
+          deadline=$(( $(date +%s) + 330 * 60 ))
+          for ((i = 1; i <= SWEEPS; i++)); do
+            start=$(date +%s)
+            echo "::group::Sweep ${i}/${SWEEPS}"
+            # Merged bumps change main between sweeps; the kwin check reads the sync database
+            if git fetch -q origin main && git reset -q --hard FETCH_HEAD; then :; else echo "::warning::git fetch failed; checking the previous tree"; fi
+            pacman -Sy --noconfirm >/dev/null 2>&1 || echo "::warning::pacman -Sy failed; the kwin check uses the previous database"
+            # A hung upstream server must not stall the loop
+            timeout 270 bash .github/scripts/upstream-watch.sh || echo "::warning::Sweep ${i} failed or timed out"
+            echo "::endgroup::"
+            [ "$i" -lt "$SWEEPS" ] || break
+            wait_s=$(( 300 - ( $(date +%s) - start ) % 300 ))
+            [ $(( $(date +%s) + wait_s )) -lt "$deadline" ] || break
+            sleep "$wait_s"
+          done
+
+      # Long-running chain: hand over to a fresh run. Not for single checks or dry runs.
+      - name: Start the next watcher run
+        if: ${{ !cancelled() && github.event.inputs.dry_run != 'true' && (github.event.inputs.sweeps || '66') != '1' }}
+        run: gh workflow run upstream-watch.yml --ref main

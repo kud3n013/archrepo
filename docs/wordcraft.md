@@ -40,13 +40,12 @@ Repackages upstream's Linux release tarball unmodified. WordCraft already uses t
 | Check | Result |
 |---|---|
 | **Title bar** | Uses the desktop's frame. The Craft apps only draw their own title bar where the compositor leaves decorations to the app (GNOME on Wayland); KDE, Sway, Hyprland and X11 keep the system one. |
-| **Global menu** | Not available. The menus are drawn inside the window; upstream exports a native menu bar only on macOS. Neither DBusMenu nor `dbusmenu-shortcut-shim` can reach it, so KDE's Global Menu needs a Linux backend upstream. |
 | **Light/dark theme** | Its "system" theme is the default, but WordCraft only asks the portal for GNOME's `org.gnome.desktop.interface` `color-scheme` key, not `org.freedesktop.appearance`. On KDE it follows only if `xdg-desktop-portal-gtk` is installed and Plasma has synced GNOME's setting; otherwise it stays light. Needs an upstream fix. |
 
 ### Packaging Details
 - **Source**: `wordcraft-<version>-linux-x86_64.tar.gz` from the [GitHub release](https://github.com/storytold/wordcraft/releases), the same FHS tree (`bin/`, `share/`) upstream's own deb, rpm and AppImage are built from.
 - **Dependencies**: the binaries link only glibc and libgcc; Wayland, X11, Vulkan/EGL and D-Bus are loaded at run time, so the PKGBUILD lists them explicitly. Without a Vulkan driver the app falls back to OpenGL or CPU rendering.
-- **Updates**: the daily check follows the latest GitHub release of `storytold/wordcraft`.
+- **Updates**: the upstream bot follows the latest GitHub release of `storytold/wordcraft`.
 - **Replaces** the AUR package `wordcraft-bin` and conflicts with `wordcraft-git`. The AUR's source-built `wordcraft` has the same name, so only one of the two can be installed.
 
 ### Notes

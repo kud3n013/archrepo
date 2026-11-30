@@ -5,7 +5,7 @@
 _pkgname=obsidian
 pkgname=obsidian
 pkgver=1.15.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A powerful knowledge base that works on top of a local folder of plain text Markdown files (Official binary package with bundled Electron & CLI)"
 arch=('x86_64')
 url="https://obsidian.md"
@@ -21,7 +21,6 @@ depends=(
     'alsa-lib'
     'at-spi2-core'
     'cairo'
-    'dbusmenu-shortcut-shim'
     'gtk3'
     'hicolor-icon-theme'
     'libnotify'
@@ -38,7 +37,6 @@ makedepends=(
 )
 
 optdepends=(
-    'appmenu-gtk-module: for KDE Plasma Global Menu support'
     'libappindicator-gtk3: tray icon support'
     'wl-clipboard: clipboard support on Wayland'
 )
@@ -50,17 +48,15 @@ source=(
     "${pkgname}.desktop"
     "${pkgname}.png"
     "patch-portal-theme.js"
-    "patch-globalmenu.js"
     "patch-cli-register.js"
 )
 
 sha256sums=('f77b6dfc8c040214f2febad2b1b9b051b6a838a47b0f4fb90a31cfcb79b8fcec'
-            '6d8545b4d6b690efb939cec918ee4baea61c6bc4e4a6be530dacfd526bb6d492'
-            '2d34e72032d0ffd1bb9a93e8cce80dfc2ff23c88ed2f95206e27c18c1cbdb5bd'
+            'b3d3828b5f89bfc0e9a0215dafdb1a9bfeae6d7d5618e144e1c836308769eaa3'
+            '375696ffd5da0dfb1fd688b19cf498d9fc49bae67f8a60219201e21b609690d2'
             '37603b321aab2d1dfaee79e70adb6aebceb4bf5c8a1e2fdc7c09109b2dbabc9d'
             '0ce0f10af877ff6f336ba13e3c23aa6fec51f672b8607d4aaf3f54ae9b15be40'
             '5c291c9dd6f487c7551ac31625f261b2947bc54eceaac38c9d3f08201e93d59a'
-            'f31e582f3ad68239856cbeac543ca6eab551c0cd2e61f995c3a4b16df161c86e'
             '8129a7b12320b3c7ca400e4b51dbafa80465a1334e34603ae14bab6a5440345e')
 
 prepare() {
@@ -82,9 +78,6 @@ prepare() {
 
     # Unpack obsidian.asar
     ${_asar_cmd} extract "${srcdir}/deb-data/opt/Obsidian/resources/obsidian.asar" "${srcdir}/obsidian-extracted"
-
-    # Apply KDE Global Menu integration patch to app.asar
-    node "${srcdir}/patch-globalmenu.js" "${srcdir}/app-extracted/main.js"
 
     # Keep "Register CLI" from copying obsidian-cli over ~/.local/bin/obsidian
     node "${srcdir}/patch-cli-register.js" "${srcdir}/app-extracted/main.js" "${srcdir}/obsidian-extracted/main.js"

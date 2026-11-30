@@ -5,8 +5,8 @@ _pkgname=cursor
 pkgname=cursor
 pkgver=3.32.10
 _commithash=0d3b96e46ce65af82ed74bc6f14883b33e1a0597
-pkgrel=1
-pkgdesc="AI-first code editor built for pair programming with artificial intelligence (official binary release with KDE Global Menu integration)"
+pkgrel=2
+pkgdesc="AI-first code editor built for pair programming with artificial intelligence (official binary release)"
 arch=('x86_64')
 url="https://www.cursor.com"
 license=('custom:Commercial')
@@ -22,7 +22,6 @@ depends=(
     'at-spi2-core'
     'cairo'
     'dbus'
-    'dbusmenu-shortcut-shim'
     'expat'
     'gcc-libs'
     'glib2'
@@ -49,15 +48,9 @@ depends=(
     'xdg-utils'
 )
 
-makedepends=(
-    'nodejs'
-)
-
 optdepends=(
-    'appmenu-gtk-module: for KDE Plasma Global Menu export via XWayland'
     'bash-completion: bash shell completions'
     'zsh: zsh shell completions'
-    'libdbusmenu-glib: KDE Plasma Global Menu integration'
     'org.freedesktop.secrets: Keyring/Secret Service credential management'
 )
 
@@ -67,28 +60,20 @@ source=(
     "${pkgname}-flags.conf"
     "${pkgname}.desktop"
     "${pkgname}-url-handler.desktop"
-    "patch-globalmenu.js"
 )
 
 noextract=("${pkgname}_${pkgver}_amd64.deb")
 
 sha256sums=('61d621ffcbdb007efa43df8075d2ff70a77fb74af585dbc2bb8f8158f6ccee4e'
-            '2c760cf0ebb0a475bfc80578e55d9a7ed410b5a5dbc23dd910b53eacb6b826a5'
+            '148d2830bf3f5f3922f13b5de9b59cae61a4b68bca7d00cfbe851ff86c2e19e4'
             '14aa994c5a9d6bf3bad36b3e3fe5bee0cec5b50896ee6717c3f2314bf4e2ca9d'
             '1e0189f87fbe6252277e12123c23ed0760431336e012eb55dcb10289549890ec'
-            '3bc1ff3dc782de1eb3b8b2d1a5e2d879fbe4447396f8dc734001474d70ec8a02'
-            '9e105794701081a392877b7514f01f22ef16e8d296cb53ceb8e65bf91f7d124e')
+            '3bc1ff3dc782de1eb3b8b2d1a5e2d879fbe4447396f8dc734001474d70ec8a02')
 
 prepare() {
     cd "${srcdir}"
     bsdtar -xf "${pkgname}_${pkgver}_amd64.deb" data.tar.xz
     bsdtar -xf data.tar.xz
-
-    # Patch Cursor main process to export menus to DBus/KWin and auto-hide in-window menubar
-    node "${srcdir}/patch-globalmenu.js" "${srcdir}/usr/share/cursor/resources/app/out/main.js"
-
-    # Validate JavaScript syntax
-    node -c "${srcdir}/usr/share/cursor/resources/app/out/main.js"
 }
 
 package() {

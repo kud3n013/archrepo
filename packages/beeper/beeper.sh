@@ -44,27 +44,13 @@ for arg in "${ALL_ARGS[@]}"; do
     fi
 done
 
-# On Wayland, Electron lacks native org_kde_kwin_appmenu Wayland protocol support.
-# On KDE Plasma, run via XWayland (--ozone-platform=x11) so KWin can associate
-# the DBus menu with the window and display it in the KDE Global Menu widget.
-# On other Wayland compositors (Hyprland, Sway, GNOME, etc.), default to native Wayland.
+# Native Wayland on every Wayland compositor
 DEFAULT_PLATFORM_FLAGS=()
-IS_KDE=false
-if [[ "$XDG_CURRENT_DESKTOP" =~ [Kk][Dd][Ee]|plasma|Plasma ]] || [[ "$KDE_FULL_SESSION" == "true" ]]; then
-    IS_KDE=true
-fi
-
 if [[ "$HAS_OZONE" == false && -n "$WAYLAND_DISPLAY" ]]; then
-    if [[ "$IS_KDE" == true ]]; then
-        DEFAULT_PLATFORM_FLAGS+=("--ozone-platform=x11")
-    else
-        DEFAULT_PLATFORM_FLAGS+=("--ozone-platform-hint=auto" "--enable-wayland-ime")
-        # On native Wayland where Global Menu cannot be mapped, keep menu accessible in-window
-        export ELECTRON_FORCE_WINDOW_MENU_BAR="${ELECTRON_FORCE_WINDOW_MENU_BAR:-1}"
-    fi
+    DEFAULT_PLATFORM_FLAGS+=("--ozone-platform-hint=auto" "--enable-wayland-ime")
 fi
 
-# Under X11 (or XWayland), GTK loads modules specified in XSETTINGS (e.g. appmenu-gtk-module,
+# Under X11 (or XWayland), GTK loads modules specified in XSETTINGS (e.g.
 # colorreload-gtk-module, window-decorations-gtk-module) on KDE Plasma.
 # When Electron unloads GTK via dlclose(), these modules are unmapped from memory while their
 # background GIO file monitors (e.g. ~/.config/gtk-3.0/colors.css) and D-Bus callbacks remain registered.

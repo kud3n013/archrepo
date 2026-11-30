@@ -44,7 +44,7 @@ Repackages upstream's prebuilt `jbl-headphones-linux-x64.tar.gz` release (a Rust
 ### Packaging Details
 - **Dependencies**: `dbus` and `libgcc` (linked), the X11/xkbcommon/Wayland libraries `winit` loads at runtime, `bluez` for the Bluetooth link and `ttf-dejavu` for the UI font.
 - **Optional dependencies**: `gnome-shell-extension-appindicator` to show the tray icon on GNOME; `curl` for the new-release notice.
-- **Updates**: the built-in updater cannot write to `/usr/lib`, so it only reports new upstream versions; pacman installs them. The daily check follows the latest upstream GitHub release.
+- **Updates**: the built-in updater cannot write to `/usr/lib`, so it only reports new upstream versions; pacman installs them. The upstream bot follows the latest upstream GitHub release.
 - **Conflicts / provides** `jbl-headphones`, the name of upstream's `.deb` package and binary.
 
 ---
