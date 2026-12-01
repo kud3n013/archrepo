@@ -84,7 +84,6 @@ This directory contains individual documentation pages for all active packages a
 |---|---|---|---|
 | [**`dbusmenu-shortcut-shim`**](dbusmenu-shortcut-shim.md) | `1.0.0-1` | Archived | Global Menu mods removed; no package needs it any more |
 | [**`hyprmod`**](hyprmod.md) | `0.4.0-1` | Archived | Retired per maintainer request |
-| [**`ladybird`**](ladybird.md) | `20261103-1` | Archived | Archived per maintainer request |
 | [**`proton-pass-cli`**](proton-pass-cli.md) | `2.4.2-1` | Archived | Archived per maintainer request |
 | [**`steam-globalmenu`**](steam-globalmenu.md) | `1.2.0-3` | Archived | Global Menu mods removed per maintainer request |
 | [**`stirling-pdf-desktop`**](stirling-pdf-desktop.md) | `3.0.1-1` | Archived | Archived per maintainer request |
