@@ -43,6 +43,7 @@ This directory contains individual documentation pages for all active packages a
 | [**`proton-drive-cli`**](proton-drive-cli.md) | `0.9.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Official Proton Drive command-line client |
 | [**`proton-mail`**](proton-mail.md) | `1.15.1-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Proton Mail & Calendar desktop app with system tray & close-to-tray |
 | [**`proton-pass`**](proton-pass.md) | `1.42.0-2` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Proton Pass password manager desktop app, updated as soon as Proton releases |
+| [**`rust-anything`**](rust-anything.md) | `5.1.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Migrate an app to Rust one piece at a time, checked against the original's recorded behavior |
 | [**`searxng`**](searxng.md) | `r9799.12f8b65-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Privacy metasearch engine with systemd service & automated secrets |
 | [**`serein`**](serein.md) | `1.0.0pre.nightly.20261121.100-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Unofficial native Discord client written in Rust (nightly) |
 | [**`sine`**](sine.md) | `2.3.3-2` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Mod and theme manager for Firefox-based browsers (Zen, Floorp, Firefox) |

@@ -1,0 +1,47 @@
+# Maintainer: kud3n013 <kud3n.013@proton.me>
+# Upstream: https://github.com/erkamyaman/rust-anything
+# AUR Reference: https://aur.archlinux.org/packages/rust-anything-bin
+
+pkgname=rust-anything
+pkgver=5.1.0
+pkgrel=1
+pkgdesc="Migrate an app to Rust one piece at a time, checked against the original's recorded behavior"
+arch=('x86_64')
+url="https://github.com/erkamyaman/rust-anything"
+license=('MIT OR Apache-2.0')
+# The binary links only glibc (2.34+) and libgcc. It runs ps to watch the
+# processes it records.
+depends=('glibc' 'gcc-libs' 'procps-ng')
+optdepends=('rust: build ports and run gate checks (cargo, rustfmt, clippy)'
+            'rustup: toolchains and targets for ports (instead of rust)'
+            'rust-wasm: wasm32-unknown-unknown target for the Arch rust toolchain'
+            'wasm-bindgen: WebAssembly bindings for TypeScript/JavaScript ports'
+            'nodejs: record TypeScript/JavaScript originals'
+            'python: record Python and C originals'
+            'gcc: compile C originals'
+            'go: record Go originals'
+            'ruby: record Ruby originals'
+            'jdk-openjdk: record Java and Kotlin originals'
+            'kotlin: compile Kotlin originals'
+            'php: record PHP originals (FFI extension)'
+            'dotnet-sdk: record C# originals'
+            'powershell-bin: record PowerShell originals (AUR)'
+            'bubblewrap: record --sandbox (no network, read-only repository)'
+            'git: map and audit log commits'
+            'android-tools: record and diff on an Android device (adb)')
+provides=('rust-anything-bin')
+conflicts=('rust-anything-bin')
+replaces=('rust-anything-bin')
+options=(!strip !debug)
+_asset="${pkgname}-v${pkgver}-${CARCH}-unknown-linux-gnu"
+source=("${_asset}.tar.gz::${url}/releases/download/v${pkgver}/${_asset}.tar.gz")
+sha256sums=('4da065607c7f4b9e7783f5440261a0f2ddf1dd2c6efb607acb48dd000991f911')
+
+package() {
+    cd "${srcdir}/${_asset}"
+    install -Dm755 rust-anything "${pkgdir}/usr/bin/rust-anything"
+    install -Dm644 -t "${pkgdir}/usr/share/licenses/${pkgname}" LICENSE-MIT LICENSE-APACHE
+    install -Dm644 -t "${pkgdir}/usr/share/doc/${pkgname}" README.md CHANGELOG.md
+
+    chmod -R u+rwX,go+rX,go-w "${pkgdir}"
+}
