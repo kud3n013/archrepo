@@ -4,7 +4,7 @@
 [![Documentation](https://img.shields.io/badge/docs-package%20index-blue)](docs/README.md)
 [![GitHub Pages](https://img.shields.io/badge/site-GitHub%20Pages-informational)](https://kud3n013.github.io/archrepo/)
 [![GitHub Release](https://img.shields.io/github/v/release/kud3n013/archrepo?label=packages)](https://github.com/kud3n013/archrepo/releases/tag/packages)
-[![Active Packages](https://img.shields.io/badge/packages-57%20active-success)](docs/README.md)
+[![Active Packages](https://img.shields.io/badge/packages-58%20active-success)](docs/README.md)
 
 Automated, self-updating Arch Linux binary package repository. Packages are continuously built inside isolated `archlinux:base-devel` containers and published directly to pacman-compatible GitHub Release endpoints.
 
@@ -110,6 +110,8 @@ Each package entry below provides direct links to its dedicated documentation in
   - Official Proton Mail and Proton Calendar desktop app, repackaged from Proton's Debian build with a system tray icon and close-to-tray. Upstream: [Proton Mail](https://proton.me/mail)
 - [**`proton-pass`**](docs/proton-pass.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-1.42.0--2-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-original-blue)](docs/proton-pass.md) `sudo pacman -S proton-pass`
   - Official Proton Pass password manager, repackaged from Proton's Debian build and updated as soon as Proton publishes a release. Upstream: [Proton Pass](https://proton.me/pass)
+- [**`rust-anything`**](docs/rust-anything.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-5.1.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-original-blue)](docs/rust-anything.md) `sudo pacman -S rust-anything`
+  - Rust Anything ports an app to Rust one piece at a time, recording the original's behavior and switching callers over only when the port matches every recorded case. Upstream: [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything)
 - [**`searxng`**](docs/searxng.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-r9799.12f8b65--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-modified-orange)](docs/searxng.md) `sudo pacman -S searxng`
   - Privacy metasearch engine with systemd service unit, isolated venv, and auto-generated secret keys. Upstream: [searxng/searxng](https://searxng.github.io/searxng/)
 - [**`serein`**](docs/serein.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-1.0.0pre.nightly.20261121.100--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-original-blue)](docs/serein.md) `sudo pacman -S serein`
