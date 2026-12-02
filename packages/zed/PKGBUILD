@@ -1,7 +1,7 @@
 # Maintainer: kud3n013 <kud3n.013@proton.me>
 
 pkgname=zed
-pkgver=1.30.2
+pkgver=1.31.0
 pkgrel=1
 pkgdesc="A high-performance, multiplayer code editor from the creators of Atom and Tree-sitter"
 arch=('x86_64')
@@ -56,7 +56,7 @@ source=(
   "${pkgname}.sh"
   "${pkgname}-flags.conf"
 )
-sha256sums=('210e6a08dc5343123254dfa9b9dd7a6e828e6ac2b10f98cd4ed1bd7d68cca2df'
+sha256sums=('24c3e7d00b06271e9f20d71f4b9bff9809e6a02d84f4dc28c32f9aa89c322bb7'
             'e728e7e2a88be01ed0c1a6d09a5e0015b0cae4a8ebc6d865246dae629c46ee5a'
             '1fb53a07590a6d21151416b2d984134a6f7c672a1f43172df36911733384cf66')
 
