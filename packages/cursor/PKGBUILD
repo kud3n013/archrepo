@@ -3,8 +3,8 @@
 
 _pkgname=cursor
 pkgname=cursor
-pkgver=3.32.24
-_commithash=35373c21b6adbc9abeeaff77fdc78e2c008ba8a2
+pkgver=3.32.25
+_commithash=d3b7354f6e7809088c6623719f50cfbdf33a048f
 pkgrel=1
 pkgdesc="AI-first code editor built for pair programming with artificial intelligence (official binary release)"
 arch=('x86_64')
@@ -64,7 +64,7 @@ source=(
 
 noextract=("${pkgname}_${pkgver}_amd64.deb")
 
-sha256sums=('ca11c0fad055f87569c8b247cd983c1f7f0953411745d9e5170980e092409e7e'
+sha256sums=('17a136025eb9455475e2f45d7476d2494a20dc0988367fb4d731606bc2b4a150'
             '148d2830bf3f5f3922f13b5de9b59cae61a4b68bca7d00cfbe851ff86c2e19e4'
             '14aa994c5a9d6bf3bad36b3e3fe5bee0cec5b50896ee6717c3f2314bf4e2ca9d'
             '1e0189f87fbe6252277e12123c23ed0760431336e012eb55dcb10289549890ec'
