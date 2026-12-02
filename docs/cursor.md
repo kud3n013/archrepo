@@ -1,7 +1,7 @@
 # Cursor (`cursor`)
 
 [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-3.22.7--2-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![version](https://img.shields.io/badge/version-3.32.25--2-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://www.cursor.com)
 
@@ -22,10 +22,10 @@ sudo pacman -S cursor
 | Attribute | Value |
 |---|---|
 | **Package Name** | `cursor` |
-| **Current Version** | `3.22.7-2` |
+| **Current Version** | `3.32.25-2` |
 | **Package Type** | **Modified (launcher only)** |
 | **Build Status** | `passing` |
-| **Upstream Project** | [Cursor](https://www.cursor.com) |
+| **Upstream Project** | [Cursor · Download](https://cursor.com/download) |
 | **Category** | Development / IDE |
 
 ---
@@ -37,7 +37,8 @@ Cursor is an AI-powered code editor based on VS Code, engineered from the ground
 - **Unmodified app**: Cursor's files are installed as shipped in the official `.deb`; its own menu bar and title bar are unchanged.
 - **GTK3 Module Pinning (Crash Prevention)**: Pins all `/usr/lib/gtk-3.0/modules/*.so` via `LD_PRELOAD` under KDE Plasma to prevent `dlclose()` unmapping segfaults (Signal 11 `SEGV_ACCERR`) during dynamic theme switches.
 - **Native Wayland**: In any Wayland session, runs on native Wayland (`--ozone-platform-hint=auto` and `--enable-wayland-ime`).
-- **Intelligent CLI Routing**: Commands like `cursor --help`, `cursor --version`, and `cursor agent` bypass GUI/Ozone flags to prevent spurious Chromium warnings.
+- **`grok-build`**: The command shipped in the official `.deb`. `grok-build` and `grok-build editor` open the editor. `grok-build agent` runs `cursor-agent` from the `cursor-cli` package instead of downloading a copy into the home directory.
+- **Intelligent CLI routing**: `cursor --help` and `cursor --version` skip GUI flags. `cursor agent` runs the `cursor-cli` package.
 
 ---
 
@@ -60,6 +61,7 @@ Configuration file: `~/.config/cursor-flags.conf`
 
 ## 🔗 Related Links
 
-- [Upstream Website](https://www.cursor.com)
+- [Upstream download page](https://cursor.com/download)
+- [Cursor CLI package](cursor-cli.md)
 - [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
 - [Back to archrepo README](../README.md)

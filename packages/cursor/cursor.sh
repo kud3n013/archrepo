@@ -43,20 +43,25 @@ if [[ "$IS_KDE" == true ]]; then
     done
 fi
 
-# Detect CLI-only subcommands/flags that should avoid injecting Ozone platform flags
-IS_CLI_ONLY=false
-if [[ "$1" == "agent" ]]; then
-    IS_CLI_ONLY=true
-else
-    for arg in "$@"; do
-        case "$arg" in
-            -h|--help|-v|--version|--status|--list-extensions|--install-extension*|--uninstall-extension*)
-                IS_CLI_ONLY=true
-                break
-                ;;
-        esac
-    done
+# `cursor agent` is the terminal agent from the cursor-cli package.
+if [[ "${1:-}" == "agent" ]]; then
+    if [[ -x /usr/bin/cursor-agent ]]; then
+        exec /usr/bin/cursor-agent "$@"
+    fi
+    echo "cursor-agent is not installed. Install it with: sudo pacman -S cursor-cli" >&2
+    exit 1
 fi
+
+# Detect CLI-only flags that should avoid injecting Ozone platform flags
+IS_CLI_ONLY=false
+for arg in "$@"; do
+    case "$arg" in
+        -h|--help|-v|--version|--status|--list-extensions|--install-extension*|--uninstall-extension*)
+            IS_CLI_ONLY=true
+            break
+            ;;
+    esac
+done
 
 if [[ "$IS_CLI_ONLY" == true ]]; then
     exec /opt/cursor/bin/cursor "$@"

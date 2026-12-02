@@ -5,7 +5,7 @@ _pkgname=cursor
 pkgname=cursor
 pkgver=3.32.25
 _commithash=d3b7354f6e7809088c6623719f50cfbdf33a048f
-pkgrel=1
+pkgrel=2
 pkgdesc="AI-first code editor built for pair programming with artificial intelligence (official binary release)"
 arch=('x86_64')
 url="https://www.cursor.com"
@@ -65,9 +65,9 @@ source=(
 noextract=("${pkgname}_${pkgver}_amd64.deb")
 
 sha256sums=('17a136025eb9455475e2f45d7476d2494a20dc0988367fb4d731606bc2b4a150'
-            '148d2830bf3f5f3922f13b5de9b59cae61a4b68bca7d00cfbe851ff86c2e19e4'
+            '5cfbfad6b119e8b93838561af94764b6abd0c8a5d1c984b8069bd4310e81dbc9'
             '14aa994c5a9d6bf3bad36b3e3fe5bee0cec5b50896ee6717c3f2314bf4e2ca9d'
-            '1e0189f87fbe6252277e12123c23ed0760431336e012eb55dcb10289549890ec'
+            'a53bc5fda2600031fe6a101ef2c3f158f87892528d06804442b24aef04b1939f'
             '3bc1ff3dc782de1eb3b8b2d1a5e2d879fbe4447396f8dc734001474d70ec8a02')
 
 prepare() {
@@ -97,6 +97,13 @@ package() {
     # 3. Binaries and launcher in /usr/bin
     install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
     ln -sf "/opt/${_pkgname}/bin/cursor-tunnel" "${pkgdir}/usr/bin/cursor-tunnel"
+    # Upstream's command name in this release is grok-build. Keep it on PATH,
+    # and send `grok-build agent` at the pacman-owned cursor-cli binary.
+    ln -sf "/opt/${_pkgname}/bin/grok-build" "${pkgdir}/usr/bin/grok-build"
+    sed -i \
+        -e 's|~/.local/bin/cursor-agent|/usr/bin/cursor-agent|g' \
+        -e '/curl -sS https:\/\/cursor.com\/install | bash/c\echo "Install cursor-cli: sudo pacman -S cursor-cli" >&2' \
+        "${pkgdir}/opt/${_pkgname}/bin/grok-build"
 
     # 4. Configuration flags in /etc
     install -Dm644 "${srcdir}/${pkgname}-flags.conf" "${pkgdir}/etc/${pkgname}-flags.conf"
@@ -121,8 +128,12 @@ package() {
     # 7. Shell completions
     install -Dm644 usr/share/bash-completion/completions/cursor \
         "${pkgdir}/usr/share/bash-completion/completions/${pkgname}"
+    install -Dm644 usr/share/bash-completion/completions/grok-build \
+        "${pkgdir}/usr/share/bash-completion/completions/grok-build"
     install -Dm644 usr/share/zsh/vendor-completions/_cursor \
         "${pkgdir}/usr/share/zsh/site-functions/_${pkgname}"
+    install -Dm644 usr/share/zsh/vendor-completions/_grok-build \
+        "${pkgdir}/usr/share/zsh/site-functions/_grok-build"
 
     # 8. MIME package and AppStream metainfo
     install -Dm644 usr/share/mime/packages/cursor-workspace.xml \
