@@ -1,7 +1,7 @@
 pkgbase = cursor-cli
 	pkgdesc = Cursor CLI (agent), the terminal coding agent from the Cursor download page
 	pkgver = 2026.12.02
-	pkgrel = 2
+	pkgrel = 3
 	url = https://cursor.com/cli
 	install = cursor-cli.install
 	arch = x86_64
