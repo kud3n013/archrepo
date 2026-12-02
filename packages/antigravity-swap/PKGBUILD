@@ -3,7 +3,7 @@
 
 pkgname=antigravity-swap
 pkgver=0.3.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Multi-account switcher for the Antigravity CLI (agy) with quota-aware failover"
 arch=('x86_64')
 url="https://github.com/hrmasss/antigravity-swap"
@@ -11,7 +11,7 @@ license=('MIT')
 # PyInstaller bootloader built on Ubuntu 22.04. libdl and libpthread come from glibc.
 depends=('glibc' 'zlib')
 optdepends=('antigravity-cli: the agy CLI this switcher drives')
-provides=('aswap' 'antigravity-swap-bin')
+provides=('aswap' 'agy-swap' 'antigravity-swap-bin')
 conflicts=('antigravity-swap-bin')
 replaces=('antigravity-swap-bin')
 options=(!strip !debug !lto)
@@ -20,14 +20,17 @@ source=("aswap-${pkgver}::https://github.com/hrmasss/antigravity-swap/releases/d
         "aswap.sh")
 sha256sums=('cc86844c4c8164ee32f7ceb64217410a748fcd802f6afe58d202d775d028dc74'
             '5b84d9bb963320375e4c73fa7e73030290a4b979d4e5d7fc59e99f53d553d5e1'
-            '2f9a526417724942ba8ff00d118e291ea77afebce00fb1ad4b4bf9eefed9ac4d')
+            'aa2b91833c01384425227c0ef75c4ca05ba712e58c7f9b787e3bb2e526ace45a')
 
 package() {
     # The onefile binary appends its archive after the ELF. It lives off PATH
     # so the wrapper can refuse `aswap upgrade`, which would overwrite it.
     install -Dm755 "${srcdir}/aswap-${pkgver}" "${pkgdir}/usr/lib/${pkgname}/aswap"
     install -Dm755 "${srcdir}/aswap.sh" "${pkgdir}/usr/bin/aswap"
+    # Upstream's console scripts are aswap and antigravity-swap. agy-swap is
+    # the name used next to the agy CLI.
     ln -s aswap "${pkgdir}/usr/bin/antigravity-swap"
+    ln -s aswap "${pkgdir}/usr/bin/agy-swap"
     install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 
     chmod -R u+rwX,go+rX,go-w "${pkgdir}"

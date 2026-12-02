@@ -4,7 +4,7 @@
 # the pacman-managed binary. "update" and "--upgrade" are the same command.
 case "${1:-}" in
     upgrade|update|--upgrade)
-        echo "aswap is installed with pacman. Update it with: sudo pacman -Syu antigravity-swap" >&2
+        echo "$(basename "$0") is installed with pacman. Update it with: sudo pacman -Syu antigravity-swap" >&2
         exit 0
         ;;
 esac

@@ -1,7 +1,7 @@
 # Antigravity Swap (`antigravity-swap`)
 
 [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-0.3.2--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![version](https://img.shields.io/badge/version-0.3.2--2-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-github-informational)](https://github.com/hrmasss/antigravity-swap)
 
@@ -24,8 +24,8 @@ The CLI it switches is a separate package: `sudo pacman -S antigravity-cli`.
 | Attribute | Value |
 |---|---|
 | **Package Name** | `antigravity-swap` |
-| **Commands** | `aswap`, `antigravity-swap` |
-| **Current Version** | `0.3.2-1` |
+| **Commands** | `agy-swap`, `aswap`, `antigravity-swap` |
+| **Current Version** | `0.3.2-2` |
 | **Package Type** | **Modified** |
 | **Build Status** | `passing` |
 | **Upstream Project** | [hrmasss/antigravity-swap](https://github.com/hrmasss/antigravity-swap) |
@@ -35,12 +35,12 @@ The CLI it switches is a separate package: `sudo pacman -S antigravity-cli`.
 ---
 
 ### Overview
-Repackages the upstream `aswap-linux-x86_64` PyInstaller binary. `/usr/bin/aswap` and `/usr/bin/antigravity-swap` are wrappers. `aswap upgrade`, `aswap update` and `aswap --upgrade` tell you to use pacman instead of re-running upstream's `install.sh`, which would overwrite the binary.
+Repackages the upstream `aswap-linux-x86_64` PyInstaller binary. `/usr/bin/agy-swap`, `/usr/bin/aswap` and `/usr/bin/antigravity-swap` are the same wrapper. `upgrade`, `update` and `--upgrade` tell you to use pacman instead of re-running upstream's `install.sh`, which would overwrite the binary.
 
 ### Packaging Details
 - **Source**: the `aswap-linux-x86_64` asset from the GitHub release, verified with the SHA-256 in that release's `SHA256SUMS`. The MIT license is taken from the matching tag.
 - **Dependencies**: glibc and zlib, which the PyInstaller bootloader links. `antigravity-cli` is optional; every command that talks to agy needs it on `PATH`.
-- **Replaces** an `antigravity-swap-bin` package and provides `aswap`.
+- **Replaces** an `antigravity-swap-bin` package and provides `agy-swap` and `aswap`.
 - **Updates**: the upstream bot follows the latest GitHub release.
 
 ### Notes
