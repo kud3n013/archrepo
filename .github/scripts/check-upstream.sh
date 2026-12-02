@@ -134,6 +134,20 @@ case "$CHECK" in
     fi
     ;;
 
+  cursor-cli)
+    # cursor.com/install is the script the download page's CLI installer runs.
+    # It embeds https://downloads.cursor.com/lab/<date>-<hash>/linux/x64/agent-cli-package.tar.gz
+    INSTALL_SH=$(curl -fsSL "https://cursor.com/install" || true)
+    VER=$(echo "$INSTALL_SH" | grep -oP 'downloads\.cursor\.com/lab/\K[0-9]{4}\.[0-9]{2}\.[0-9]{2}(?=-[0-9a-fA-F]+/)' | head -1 || true)
+    NEW_COMMIT=$(echo "$INSTALL_SH" | grep -oP 'downloads\.cursor\.com/lab/[0-9]{4}\.[0-9]{2}\.[0-9]{2}-\K[0-9a-fA-F]+(?=/)' | head -1 || true)
+    [ -n "$VER" ] && LATEST="$VER"
+    CURRENT_COMMIT=$(grep -oP '^_commithash=\K.*' "${PKG_DIR}/PKGBUILD" || true)
+    if [ -n "$NEW_COMMIT" ] && [ "$NEW_COMMIT" != "$CURRENT_COMMIT" ]; then
+      UPDATE_NEEDED=true
+      EXTRA_INFO="commit: ${CURRENT_COMMIT} -> ${NEW_COMMIT}"
+    fi
+    ;;
+
   codeberg-release)
     if [ -n "$UPSTREAM" ]; then
       TAG=$(curl -s "https://codeberg.org/api/v1/repos/${UPSTREAM}/releases/latest" | jq -r '.tag_name // empty' 2>/dev/null || true)

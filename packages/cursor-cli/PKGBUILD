@@ -1,0 +1,37 @@
+# Maintainer: archrepo CI <ci@archrepo>
+# Upstream: https://cursor.com/download
+
+pkgname=cursor-cli
+pkgver=2026.12.02
+_commithash=5c6ebdc
+pkgrel=1
+pkgdesc="Cursor CLI (agent), the terminal coding agent from the Cursor download page"
+arch=('x86_64')
+url="https://cursor.com/cli"
+license=('LicenseRef-Cursor')
+depends=('gcc-libs' 'git' 'ca-certificates')
+provides=('cursor-agent' 'cursor-cli-bin')
+conflicts=('cursor-cli-bin')
+replaces=('cursor-cli-bin')
+options=('!strip' '!debug')
+install=${pkgname}.install
+source=("cursor-cli-${pkgver}-${_commithash}.tar.gz::https://downloads.cursor.com/lab/${pkgver}-${_commithash}/linux/x64/agent-cli-package.tar.gz"
+        "cursor-cli.sh")
+sha256sums=('1c862771d9ca8e9a41c6837f72f442d829a3883b97432100b4615ea4495ee0a0'
+            '20085a44d04aa9486d29b3327129b245bd7a5a00d6bad3d44382dbcea89fb730')
+
+package() {
+    install -dm755 "${pkgdir}/opt/${pkgname}"
+    cp -a "${srcdir}/dist-package/." "${pkgdir}/opt/${pkgname}/"
+    chmod 755 "${pkgdir}/opt/${pkgname}/cursor-agent" "${pkgdir}/opt/${pkgname}/node"
+
+    # The upstream installer puts the same binary on PATH as both `agent` and
+    # `cursor-agent`. The wrapper turns auto-update off so pacman owns upgrades.
+    install -Dm755 "${srcdir}/cursor-cli.sh" "${pkgdir}/usr/bin/cursor-agent"
+    ln -s cursor-agent "${pkgdir}/usr/bin/agent"
+
+    install -Dm644 /dev/stdin "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE" <<EOF
+Cursor CLI is proprietary software.
+Terms of service: https://cursor.com/terms-of-service
+EOF
+}

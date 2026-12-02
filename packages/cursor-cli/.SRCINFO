@@ -1,0 +1,23 @@
+pkgbase = cursor-cli
+	pkgdesc = Cursor CLI (agent), the terminal coding agent from the Cursor download page
+	pkgver = 2026.12.02
+	pkgrel = 1
+	url = https://cursor.com/cli
+	install = cursor-cli.install
+	arch = x86_64
+	license = LicenseRef-Cursor
+	depends = gcc-libs
+	depends = git
+	depends = ca-certificates
+	provides = cursor-agent
+	provides = cursor-cli-bin
+	conflicts = cursor-cli-bin
+	replaces = cursor-cli-bin
+	options = !strip
+	options = !debug
+	source = cursor-cli-2026.12.02-5c6ebdc.tar.gz::https://downloads.cursor.com/lab/2026.12.02-5c6ebdc/linux/x64/agent-cli-package.tar.gz
+	source = cursor-cli.sh
+	sha256sums = 1c862771d9ca8e9a41c6837f72f442d829a3883b97432100b4615ea4495ee0a0
+	sha256sums = 20085a44d04aa9486d29b3327129b245bd7a5a00d6bad3d44382dbcea89fb730
+
+pkgname = cursor-cli

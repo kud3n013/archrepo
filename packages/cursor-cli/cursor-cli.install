@@ -1,0 +1,19 @@
+post_install() {
+    post_upgrade
+}
+
+post_upgrade() {
+    cat <<EOF
+
+==> cursor-agent updates are installed with pacman.
+    If a copy from https://cursor.com/install is still on PATH, remove it:
+
+    rm -f ~/.local/bin/agent ~/.local/bin/cursor-agent
+    rm -rf ~/.local/share/cursor-agent
+
+EOF
+}
+
+post_remove() {
+    true
+}
