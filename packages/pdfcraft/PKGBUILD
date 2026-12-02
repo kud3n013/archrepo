@@ -3,7 +3,7 @@
 # AUR Reference: https://aur.archlinux.org/packages/pdfcraft-bin
 
 pkgname=pdfcraft
-pkgver=0.23.1
+pkgver=0.23.2
 pkgrel=1
 pkgdesc="PdfCraft, an open-source PDF reader and editor (Acrobat alternative) from the ArtCraft suite"
 arch=('x86_64')
@@ -22,7 +22,7 @@ replaces=('pdfcraft-bin')
 options=(!strip !debug)
 source=("${pkgname}-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}-linux-x86_64.tar.gz"
         "pdfcraft.sh")
-sha256sums=('cba2b9f42538ed808bd07e3a4f526d7ebbd73a3f695b0b5d49232eefc8cd9435'
+sha256sums=('82285d45bd9ca450ac4531328d45bb25f1a6063ce9a8ef3e80ca76578ea4857e'
             'b29d8003aaa6778cfb57200e1a4d146b68c6cda269df38d7b6533d17db7fd37f')
 
 package() {
