@@ -1,0 +1,25 @@
+pkgbase = antigravity-swap
+	pkgdesc = Multi-account switcher for the Antigravity CLI (agy) with quota-aware failover
+	pkgver = 0.3.2
+	pkgrel = 1
+	url = https://github.com/hrmasss/antigravity-swap
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = zlib
+	optdepends = antigravity-cli: the agy CLI this switcher drives
+	provides = aswap
+	provides = antigravity-swap-bin
+	conflicts = antigravity-swap-bin
+	replaces = antigravity-swap-bin
+	options = !strip
+	options = !debug
+	options = !lto
+	source = aswap-0.3.2::https://github.com/hrmasss/antigravity-swap/releases/download/v0.3.2/aswap-linux-x86_64
+	source = LICENSE-0.3.2::https://raw.githubusercontent.com/hrmasss/antigravity-swap/v0.3.2/LICENSE
+	source = aswap.sh
+	sha256sums = cc86844c4c8164ee32f7ceb64217410a748fcd802f6afe58d202d775d028dc74
+	sha256sums = 5b84d9bb963320375e4c73fa7e73030290a4b979d4e5d7fc59e99f53d553d5e1
+	sha256sums = 2f9a526417724942ba8ff00d118e291ea77afebce00fb1ad4b4bf9eefed9ac4d
+
+pkgname = antigravity-swap
