@@ -1,0 +1,34 @@
+# Maintainer: kud3n013 <kud3n.013@proton.me>
+# Upstream: https://github.com/aklkbqx/agy-swap
+
+pkgname=agy-swap
+pkgver=2.27.0
+pkgrel=1
+pkgdesc="Switch Antigravity accounts across the CLI and IDE, with quota monitoring"
+arch=('x86_64')
+url="https://github.com/aklkbqx/agy-swap"
+license=('MIT')
+# The release binary is a static Go executable.
+optdepends=('antigravity-cli: the agy CLI this switcher drives'
+            'antigravity: the Antigravity IDE this switcher can retarget'
+            'org.freedesktop.secrets: store the account vault in the Secret Service')
+provides=('agy-swap-bin')
+conflicts=('agy-swap-bin')
+replaces=('agy-swap-bin')
+options=(!strip !debug !lto)
+source=("https://github.com/aklkbqx/agy-swap/releases/download/v${pkgver}/agy-swap_v${pkgver}_linux_amd64"
+        "LICENSE-${pkgver}::https://raw.githubusercontent.com/aklkbqx/agy-swap/v${pkgver}/LICENSE"
+        "agy-swap.sh")
+sha256sums=('0431fd57a19d24f81199c37722f6be783a3fc1e6affa7fc6d1e13ad9228a9d9e'
+            '7e5ddb7739892dffe83fa58060fc6e717d3b07fdec6d5e66f5090e24d119e18c'
+            '03cfb945bf4a9354723fe7e8643c35a870c53c15ae22dc1812a7a3f5689937d7')
+
+package() {
+    # The binary lives off PATH so the wrapper can refuse `agy-swap update`,
+    # which would replace it with a copy pacman does not own.
+    install -Dm755 "${srcdir}/agy-swap_v${pkgver}_linux_amd64" "${pkgdir}/usr/lib/${pkgname}/agy-swap"
+    install -Dm755 "${srcdir}/agy-swap.sh" "${pkgdir}/usr/bin/agy-swap"
+    install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+
+    chmod -R u+rwX,go+rX,go-w "${pkgdir}"
+}

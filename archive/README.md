@@ -15,6 +15,7 @@ Packages in this directory:
 
 | Package | Original Upstream | Reason for Archiving |
 |---|---|---|
+| [`antigravity-swap`](./antigravity-swap/) | [hrmasss/antigravity-swap](https://github.com/hrmasss/antigravity-swap) | Wrong upstream; the package to use is `agy-swap`. |
 | [`dbusmenu-shortcut-shim`](./dbusmenu-shortcut-shim/) | [kud3n013/dbusmenu-shortcut-shim](https://github.com/kud3n013/dbusmenu-shortcut-shim) | Global Menu mods removed; no package needs it any more. |
 | [`hyprmod`](./hyprmod/) | [BlueManCZ/hyprmod](https://github.com/BlueManCZ/hyprmod) | Archived per maintainer request. |
 | [`proton-pass-cli`](./proton-pass-cli/) | [Proton Pass CLI](https://protonpass.github.io/pass-cli) | Archived per maintainer request. |
