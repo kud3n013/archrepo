@@ -11,9 +11,9 @@ This directory contains individual documentation pages for all active packages a
 | Package | Version | Type | Status | Description |
 |---|---|---|---|---|
 | [**`ab-download-manager`**](ab-download-manager.md) | `1.11.4-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Download manager with multi-connection acceleration, software rendering by default, fractional HiDPI scaling & pacman-managed updates |
+| [**`agy-swap`**](agy-swap.md) | `2.27.0-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Switch Antigravity accounts across the CLI and IDE, with quota monitoring |
 | [**`antigravity`**](antigravity.md) | `2.36.0-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Google Antigravity with native title bar & live system theme |
 | [**`antigravity-cli`**](antigravity-cli.md) | `1.4.4-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Google Antigravity CLI (`agy`) with pacman-managed updates |
-| [**`antigravity-swap`**](antigravity-swap.md) | `0.3.2-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Multi-account switcher for the Antigravity CLI (`agy`) with quota-aware failover |
 | [**`beeper`**](beeper.md) | `4.3.366-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Unified messaging client with portal theme sync & Wayland auto-hinting |
 | [**`cadcraft`**](cadcraft.md) | `0.11.0-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | CADCraft, ArtCraft's open-source 2D CAD and drafting app (AutoCAD alternative) with live light/dark switching through the XDG portal |
 | [**`claude-desktop`**](claude-desktop.md) | `6.28899.6-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Official Claude desktop app repackaged for Arch with Wayland launcher, Cowork VM shims & native window title bar |
@@ -84,6 +84,7 @@ This directory contains individual documentation pages for all active packages a
 
 | Package | Last Version | Status | Reason |
 |---|---|---|---|
+| [**`antigravity-swap`**](antigravity-swap.md) | `0.3.2-1` | Archived | Wrong upstream; use `agy-swap` |
 | [**`dbusmenu-shortcut-shim`**](dbusmenu-shortcut-shim.md) | `1.0.0-1` | Archived | Global Menu mods removed; no package needs it any more |
 | [**`hyprmod`**](hyprmod.md) | `0.4.0-1` | Archived | Retired per maintainer request |
 | [**`proton-pass-cli`**](proton-pass-cli.md) | `2.4.2-1` | Archived | Archived per maintainer request |

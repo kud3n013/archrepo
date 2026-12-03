@@ -1,0 +1,24 @@
+pkgbase = agy-swap
+	pkgdesc = Switch Antigravity accounts across the CLI and IDE, with quota monitoring
+	pkgver = 2.27.0
+	pkgrel = 1
+	url = https://github.com/aklkbqx/agy-swap
+	arch = x86_64
+	license = MIT
+	optdepends = antigravity-cli: the agy CLI this switcher drives
+	optdepends = antigravity: the Antigravity IDE this switcher can retarget
+	optdepends = org.freedesktop.secrets: store the account vault in the Secret Service
+	provides = agy-swap-bin
+	conflicts = agy-swap-bin
+	replaces = agy-swap-bin
+	options = !strip
+	options = !debug
+	options = !lto
+	source = https://github.com/aklkbqx/agy-swap/releases/download/v2.27.0/agy-swap_v2.27.0_linux_amd64
+	source = LICENSE-2.27.0::https://raw.githubusercontent.com/aklkbqx/agy-swap/v2.27.0/LICENSE
+	source = agy-swap.sh
+	sha256sums = 0431fd57a19d24f81199c37722f6be783a3fc1e6affa7fc6d1e13ad9228a9d9e
+	sha256sums = 7e5ddb7739892dffe83fa58060fc6e717d3b07fdec6d5e66f5090e24d119e18c
+	sha256sums = 03cfb945bf4a9354723fe7e8643c35a870c53c15ae22dc1812a7a3f5689937d7
+
+pkgname = agy-swap
