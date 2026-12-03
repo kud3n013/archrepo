@@ -4,7 +4,7 @@
 pkgname=cursor-cli
 pkgver=2026.12.02
 _commithash=8b70b6c
-pkgrel=3
+pkgrel=4
 pkgdesc="Cursor CLI (agent), the terminal coding agent from the Cursor download page"
 arch=('x86_64')
 url="https://cursor.com/cli"
@@ -29,7 +29,6 @@ package() {
     # `cursor-agent`. The wrapper turns auto-update off so pacman owns upgrades.
     install -Dm755 "${srcdir}/cursor-cli.sh" "${pkgdir}/usr/bin/cursor-agent"
     ln -s cursor-agent "${pkgdir}/usr/bin/agent"
-    ln -s cursor-agent "${pkgdir}/usr/bin/cursor-cli"
 
     install -Dm644 /dev/stdin "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE" <<EOF
 Cursor CLI is proprietary software.
