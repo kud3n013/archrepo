@@ -1,0 +1,71 @@
+# Maintainer: kud3n013 <kud3n.013@proton.me>
+# Upstream: https://github.com/sudo-py-dev/reclaim
+
+pkgname=reclaim
+pkgver=0.2.8
+pkgrel=1
+pkgdesc="Read-only disk image carving and file recovery"
+arch=('x86_64')
+url='https://github.com/sudo-py-dev/reclaim'
+license=('MIT')
+# fontconfig and glibc are linked. The X11, Wayland and GL libraries are
+# loaded at runtime (winit and tiny-xlib), so namcap does not see them as NEEDED.
+depends=(
+	'fontconfig'
+	'glibc'
+	'hicolor-icon-theme'
+	'libglvnd'
+	'libx11'
+	'libxcb'
+	'libxcursor'
+	'libxi'
+	'libxkbcommon'
+	'libxkbcommon-x11'
+	'libxrandr'
+	'wayland'
+)
+makedepends=(
+	'cargo'
+	'rust'
+)
+optdepends=(
+	'udisks2: read a drive that the user cannot open directly'
+	'polkit: password prompt for that UDisks2 read'
+	'xdg-desktop-portal: native folder picker'
+	'xdg-desktop-portal-gtk: GTK folder picker backend'
+)
+# Cargo already LTO-links the release binary. makepkg LTO breaks cc-rs crates.
+# CI packages only the first entry of makepkg --packagelist.
+options=(!debug !lto)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('11bf6ba9c85c3a30b03fd336229af22b9e7460887eaba14572ed0abdd2cbbb37')
+
+prepare() {
+	cd "${srcdir}/${pkgname}-${pkgver}"
+	export CARGO_HOME="${srcdir}/cargo-home"
+	cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+	cd "${srcdir}/${pkgname}-${pkgver}"
+	export CARGO_HOME="${srcdir}/cargo-home"
+	# Drop the build directory from panic paths so the binary does not reference $srcdir.
+	export RUSTFLAGS="${RUSTFLAGS:+${RUSTFLAGS} }--remap-path-prefix=${srcdir}=/usr/src/${pkgname}"
+	# Upstream release profile: opt-level z, fat LTO, one codegen unit, strip symbols.
+	cargo build --frozen --release --locked
+}
+
+package() {
+	cd "${srcdir}/${pkgname}-${pkgver}"
+	install -Dm755 "target/release/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
+	install -Dm644 "packaging/linux/io.github.reclaim.Reclaim.desktop" \
+		"${pkgdir}/usr/share/applications/io.github.reclaim.Reclaim.desktop"
+	install -Dm644 "assets/icons/reclaim.png" \
+		"${pkgdir}/usr/share/icons/hicolor/256x256/apps/io.github.reclaim.Reclaim.png"
+	install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+	install -Dm644 assets/fonts/DejaVu-LICENSE.txt \
+		"${pkgdir}/usr/share/licenses/${pkgname}/DejaVu-LICENSE.txt"
+
+	# Fix directory and file permissions
+	chmod -R u+rwX,go+rX,go-w "${pkgdir}"
+}
