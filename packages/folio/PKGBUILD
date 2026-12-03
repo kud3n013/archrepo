@@ -1,0 +1,70 @@
+# Maintainer: kud3n013 <kud3n.013@proton.me>
+# Upstream: https://github.com/omacom/folio
+# Reference: https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/folio/PKGBUILD
+
+pkgname=folio
+pkgver=0.8.1
+pkgrel=1
+pkgdesc="Files: Omarchy's file manager, quiet, keyboard-first and following the theme"
+arch=('x86_64')
+url='https://github.com/omacom/folio'
+license=('MIT')
+# libarchive is not linked; Folio runs `bsdtar` to compress, extract and preview archives.
+# sh runs the bundled plugin scripts (#!/bin/sh). Qt imageformats, svg and wayland
+# are runtime plugins, so namcap does not see them as linked libraries.
+depends=(
+	'fontconfig'
+	'glib2'
+	'hicolor-icon-theme'
+	'libarchive'
+	'qt6-base'
+	'qt6-declarative'
+	'qt6-imageformats'
+	'qt6-multimedia'
+	'qt6-svg'
+	'qt6-wayland'
+	'sh'
+	'wayland'
+	'zlib'
+)
+makedepends=('cmake')
+optdepends=(
+	'qt6-webengine: PDF previews (Qt PDF)'
+	'ffmpegthumbnailer: video thumbnails'
+	'papers: PDF thumbnails'
+	'poppler: PDF thumbnails without Papers'
+	'glycin: HEIC, JPEG XL and other image thumbnails'
+	'gvfs: browsing remote and tailnet folders (SFTP, SMB and other GVfs backends)'
+	'tailscale: listing tailnet machines and Taildrop'
+	'jq: the Tailscale plugin, which reads tailscale status with it'
+	'dropbox-cli: Dropbox sync status and share links'
+	'localsend: sharing with nearby devices'
+	'xdg-terminal-exec: Open Terminal Here'
+	'udisks2: mount, eject, format and burn drives'
+)
+# Both packages install org.freedesktop.FileManager1.service ("Show in folder").
+conflicts=('nautilus')
+# CI packages only the first entry of makepkg --packagelist; no -debug split package
+options=(!debug)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('162d982be255d3a5bfb11b77eafd696f4b0bc71da35b28a95ae0f5b5ccf8552b')
+
+build() {
+	# -DBUILD_TESTING=OFF skips Qt Test binaries. CMAKE_BUILD_TYPE=None keeps
+	# makepkg's CFLAGS/CXXFLAGS; Folio's default otherwise forces Release.
+	cmake \
+		-S "${srcdir}/${pkgname}-${pkgver}" \
+		-B "${srcdir}/build" \
+		-DCMAKE_BUILD_TYPE=None \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DBUILD_TESTING=OFF
+
+	cmake --build "${srcdir}/build"
+}
+
+package() {
+	DESTDIR="${pkgdir}" cmake --install "${srcdir}/build"
+
+	# Fix directory and file permissions
+	chmod -R u+rwX,go+rX,go-w "${pkgdir}"
+}
