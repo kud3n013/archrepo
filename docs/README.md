@@ -46,6 +46,7 @@ This directory contains individual documentation pages for all active packages a
 | [**`proton-drive-cli`**](proton-drive-cli.md) | `0.9.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Official Proton Drive command-line client |
 | [**`proton-mail`**](proton-mail.md) | `1.15.1-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Proton Mail & Calendar desktop app with system tray & close-to-tray |
 | [**`proton-pass`**](proton-pass.md) | `1.42.0-2` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Proton Pass password manager desktop app, updated as soon as Proton releases |
+| [**`reclaim`**](reclaim.md) | `0.2.8-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Read-only file recovery for drives and disk images |
 | [**`rust-anything`**](rust-anything.md) | `5.1.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Migrate an app to Rust one piece at a time, checked against the original's recorded behavior |
 | [**`searxng`**](searxng.md) | `r9799.12f8b65-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Privacy metasearch engine with systemd service & automated secrets |
 | [**`serein`**](serein.md) | `1.0.0pre.nightly.20261121.100-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Unofficial native Discord client written in Rust (nightly) |
