@@ -5,8 +5,8 @@
 
 _pkgname=zotero
 pkgname=zotero
-pkgver=10.0.8
-pkgrel=2
+pkgver=10.0.10
+pkgrel=1
 pkgdesc="A free, easy-to-use tool to help you collect, organize, cite, and share your research sources"
 arch=('x86_64')
 url="https://www.zotero.org"
@@ -51,7 +51,7 @@ source=(
     "policies.json"
 )
 
-sha256sums=('a704cfd49f5de65507910e0cada4acf72097572201b3576583f0a92a32c1032b'
+sha256sums=('2b2fbf300b3264e62a8acb5d944696001c3ff6631934620ce5f0b9621e85354d'
             '1dfa8b3110c1a10b57277e78bde1437cc05402706738cb9c932cd5842358a3be'
             '2db63f50f5b495342b36853dc77fb5170dc6fce9b759c309fee43eddfed0c343'
             'c7c1c942ce9e7c81d49962dadf2113884312d320fb53a60198a25343b7425897'
