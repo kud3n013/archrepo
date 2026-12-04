@@ -1,0 +1,12 @@
+# Configuration: readable by the service user, writable by root only.
+d /etc/odysseus 0750 root odysseus -
+z /etc/odysseus/odysseus.env 0640 root odysseus -
+
+# State: database, settings, uploads, workspace, logs.
+d /var/lib/odysseus 0750 odysseus odysseus -
+d /var/lib/odysseus/data 0750 odysseus odysseus -
+d /var/lib/odysseus/logs 0750 odysseus odysseus -
+Z /var/lib/odysseus - odysseus odysseus -
+
+# Caches: fastembed / Hugging Face models (safe to delete).
+d /var/cache/odysseus 0750 odysseus odysseus -

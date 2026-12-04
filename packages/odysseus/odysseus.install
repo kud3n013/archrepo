@@ -1,0 +1,18 @@
+post_install() {
+    echo ":: Odysseus installed."
+    echo ":: Configuration: /etc/odysseus/odysseus.env"
+    echo ":: Start the service: systemctl enable --now odysseus"
+    echo ":: Then open http://127.0.0.1:7000 and sign in as 'admin'."
+    echo ":: The first start prints a temporary admin password to the journal:"
+    echo "::   journalctl -u odysseus | grep -i 'temporary password'"
+    echo ":: (or set ODYSSEUS_ADMIN_PASSWORD in the env file before the first start)"
+    echo ":: Web search: install searxng and enable its JSON output (see the env file)."
+}
+
+post_upgrade() {
+    echo ":: Odysseus upgraded. Restart the service if running: systemctl restart odysseus"
+}
+
+post_remove() {
+    echo ":: Data is kept in /var/lib/odysseus and /var/cache/odysseus; remove them by hand if unwanted."
+}

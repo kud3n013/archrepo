@@ -1,0 +1,58 @@
+[Unit]
+Description=Odysseus self-hosted AI workspace
+Documentation=https://odysseusai.dev/
+After=network-online.target searxng.service ollama.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=odysseus
+Group=odysseus
+WorkingDirectory=/var/lib/odysseus
+Environment=LANG=C.UTF-8
+Environment=PYTHONUNBUFFERED=1
+Environment=UVICORN_HOST=127.0.0.1
+Environment=UVICORN_PORT=7000
+Environment=ODYSSEUS_DATA_DIR=/var/lib/odysseus/data
+Environment=FASTEMBED_CACHE_PATH=/var/cache/odysseus/fastembed
+Environment=HF_HOME=/var/cache/odysseus/huggingface
+Environment=ODYSSEUS_BROWSER_MCP_CACHE=/var/cache/odysseus/playwright-mcp
+Environment=ODYSSEUS_SOURCE_COMMIT=@COMMIT@
+EnvironmentFile=-/etc/odysseus/odysseus.env
+
+# First-run setup: data dirs, database schema and the initial admin account.
+# Idempotent, so it runs on every start like the upstream Docker image does.
+# With no ODYSSEUS_ADMIN_PASSWORD set, the generated temporary password is
+# printed once to the journal: journalctl -u odysseus | grep -i password
+ExecStartPre=/usr/lib/odysseus/venv/bin/python /usr/lib/odysseus/app/setup.py
+ExecStart=/usr/lib/odysseus/venv/bin/uvicorn app:app \
+    --app-dir /usr/lib/odysseus/app
+
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=300
+
+# Hardening. Odysseus has an admin-only shell tool that runs commands as this
+# user, so no SystemCallFilter/RestrictNamespaces: they would break it while
+# adding little. Keep the bind on loopback and put a reverse proxy in front.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+CapabilityBoundingSet=
+UMask=0027
+ReadWritePaths=/var/lib/odysseus /var/cache/odysseus
+ReadOnlyPaths=/etc/odysseus
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,84 @@
+# Maintainer: kud3n013 <https://github.com/kud3n013>
+
+pkgname=odysseus
+pkgver=r2594.9d0d372
+pkgrel=1
+pkgdesc="Self-hosted AI workspace (chat, agents, research, RAG) running as a systemd service"
+arch=('x86_64')
+url="https://odysseusai.dev/"
+license=('AGPL-3.0-or-later')
+depends=('python' 'git' 'tmux' 'openssh' 'curl')
+makedepends=('git')
+optdepends=(
+    'searxng: web search backend'
+    'ollama: local LLM backend'
+    'nodejs: npx for the built-in browser MCP server'
+    'chromium: browser for the built-in browser MCP server'
+    'nginx: reverse proxy'
+    'caddy: reverse proxy'
+)
+provides=('odysseus-ai')
+conflicts=('odysseus-ai' 'odysseus-ai-git')
+backup=('etc/odysseus/odysseus.env')
+install=odysseus.install
+options=(!debug !strip)
+
+_giturl="https://github.com/odysseus-dev/odysseus"
+_gitbranch="main"
+source=("git+${_giturl}#branch=${_gitbranch}"
+        'odysseus.env'
+        'odysseus.service'
+        'odysseus.sysusers'
+        'odysseus.tmpfiles')
+b2sums=('SKIP'
+        'cc73023a177ea63063a8ee1c6ddbe2fee7477bd0f7b19373d4d138aa71c23b3402e35b3f95533ab93f2075ba1d7aa86a97d72919fe5e665429d596bf45812e34'
+        '530eebf42d916a66809d2f1c41db40575f7a5bc81b03251bc9d6f2f133bf3f006df8efb98d8fa3147c771f2a945f74801f0825b498a7ac92cad81ba34d95217d'
+        'a90f79e7a16b9bff87af4e82df02b4c227b82ea9810aebae9d7f7bc8e2bc3b148a1d63f793f307bb6d96803612237ad1567bcc37632a1b49eb982c46b273eb95'
+        'f34097b88c7521c26acd909afc01a56f9624e4ff61970e6bd1cbdfc66a035b7281075b5c58e44a5148bff3785b9314d9bfa5c53f70ddd55148d3f87f9eeced05')
+
+pkgver() {
+    cd "${srcdir}/${pkgname}"
+    printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+package() {
+    cd "${srcdir}/${pkgname}"
+
+    local _root="${pkgdir}/usr/lib/odysseus"
+    local _commit
+    _commit="$(git rev-parse HEAD)"
+
+    # App source, read-only. State goes to /var/lib/odysseus via ODYSSEUS_DATA_DIR.
+    install -dm755 "${_root}/app"
+    git archive --format=tar HEAD | tar -xf - -C "${_root}/app"
+    rm -rf "${_root}/app"/{.github,docker,docs,specs,plans,tests,website,swift} \
+        "${_root}/app"/{.dockerignore,.gitattributes,.gitignore,.gitleaks.toml,Dockerfile,docker-compose*.yml} \
+        "${_root}/app"/{build-*,*.ps1,*.bat,*.spec,start-macos.sh,install-service.sh,odysseus-ui.service}
+    # The two paths upstream writes next to the code point at writable places.
+    ln -s /var/lib/odysseus/logs "${_root}/app/logs"
+    ln -s /etc/odysseus/odysseus.env "${_root}/app/.env"
+
+    # Python dependencies in a private venv (test-only requirements dropped).
+    python -m venv "${_root}/venv"
+    grep -vE '^(pytest|pytest-asyncio|httpx2)\s*$' requirements.txt > "${srcdir}/requirements.txt"
+    "${_root}/venv/bin/pip" install --no-cache-dir --disable-pip-version-check \
+        -r "${srcdir}/requirements.txt"
+    "${_root}/venv/bin/pip" uninstall -y pip
+    # Python 3.14's joke alias; its non-ASCII name trips bsdtar in a C locale.
+    rm -f "${_root}/venv/bin/"$'\U0001D70B'"thon"
+
+    # Point the venv's scripts and config at the installed location.
+    find "${_root}/venv/bin" -maxdepth 1 -type f -exec sed -i "s|${pkgdir}/|/|g" {} +
+    sed -i "s|${pkgdir}/|/|g" "${_root}/venv/pyvenv.cfg"
+
+    # Byte-compile against the final paths; the tree is read-only at runtime.
+    find "${_root}" -name '__pycache__' -type d -prune -exec rm -rf {} +
+    python -m compileall -q -j0 -s "${pkgdir}" -p / "${_root}" >/dev/null || true
+
+    install -Dm644 "${srcdir}/odysseus.env" "${pkgdir}/etc/odysseus/odysseus.env"
+    install -Dm644 "${srcdir}/odysseus.service" "${pkgdir}/usr/lib/systemd/system/odysseus.service"
+    sed -i "s|@COMMIT@|${_commit}|" "${pkgdir}/usr/lib/systemd/system/odysseus.service"
+    install -Dm644 "${srcdir}/odysseus.sysusers" "${pkgdir}/usr/lib/sysusers.d/odysseus.conf"
+    install -Dm644 "${srcdir}/odysseus.tmpfiles" "${pkgdir}/usr/lib/tmpfiles.d/odysseus.conf"
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

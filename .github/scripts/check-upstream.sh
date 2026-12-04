@@ -276,11 +276,16 @@ case "$CHECK" in
     [ -n "$VER" ] && LATEST="$VER"
     ;;
 
-  searxng-commit)
+  searxng-commit|github-commit)
+    # r<commit count>.<short sha> of a branch head (default branch unless
+    # upstream.json sets "branch"), matching a `git rev-list --count` pkgver().
     if [ -n "$UPSTREAM" ]; then
-      COMMITS_RESP=$(curl -sI "${AUTH_HEADER[@]}" -H "User-Agent: curl/8" "https://api.github.com/repos/${UPSTREAM}/commits?per_page=1" || true)
-      COUNT=$(echo "$COMMITS_RESP" | grep -i '^link:' | grep -oP 'page=\K[0-9]+(?=>;\s*rel="last")' | head -1 || true)
-      SHA_JSON=$(curl -s "${AUTH_HEADER[@]}" -H "User-Agent: curl/8" "https://api.github.com/repos/${UPSTREAM}/commits?per_page=1" || true)
+      BRANCH=""
+      [ -f "$CONFIG_FILE" ] && BRANCH=$(jq -r '.branch // ""' "$CONFIG_FILE")
+      COMMITS_URL="https://api.github.com/repos/${UPSTREAM}/commits?per_page=1${BRANCH:+&sha=${BRANCH}}"
+      COMMITS_RESP=$(curl -sI "${AUTH_HEADER[@]}" -H "User-Agent: curl/8" "$COMMITS_URL" || true)
+      COUNT=$(echo "$COMMITS_RESP" | grep -i '^link:' | grep -oP '[?&]page=\K[0-9]+(?=>;\s*rel="last")' | head -1 || true)
+      SHA_JSON=$(curl -s "${AUTH_HEADER[@]}" -H "User-Agent: curl/8" "$COMMITS_URL" || true)
       SHORT_SHA=$(echo "$SHA_JSON" | jq -r '.[0].sha[0:7] // empty' 2>/dev/null || true)
       if [ -n "$COUNT" ] && [ -n "$SHORT_SHA" ] && [ "$SHORT_SHA" != "null" ]; then
         LATEST="r${COUNT}.${SHORT_SHA}"

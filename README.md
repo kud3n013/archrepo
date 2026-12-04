@@ -4,7 +4,7 @@
 [![Documentation](https://img.shields.io/badge/docs-package%20index-blue)](docs/README.md)
 [![GitHub Pages](https://img.shields.io/badge/site-GitHub%20Pages-informational)](https://kud3n013.github.io/archrepo/)
 [![GitHub Release](https://img.shields.io/github/v/release/kud3n013/archrepo?label=packages)](https://github.com/kud3n013/archrepo/releases/tag/packages)
-[![Active Packages](https://img.shields.io/badge/packages-62%20active-success)](docs/README.md)
+[![Active Packages](https://img.shields.io/badge/packages-63%20active-success)](docs/README.md)
 
 Automated, self-updating Arch Linux binary package repository. Packages are continuously built inside isolated `archlinux:base-devel` containers and published directly to pacman-compatible GitHub Release endpoints.
 
@@ -104,6 +104,8 @@ Each package entry below provides direct links to its dedicated documentation in
   - Steam Client modding framework for custom skins, themes, and community plugins. Upstream: [SteamClientHomebrew/Millennium](https://github.com/SteamClientHomebrew/Millennium)
 - [**`obsidian`**](docs/obsidian.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-1.15.1--2-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-modified-orange)](docs/obsidian.md) `sudo pacman -S obsidian`
   - Powerful Markdown knowledge base with XDG portal dark/light theme switching. Upstream: [Obsidian](https://obsidian.md)
+- [**`odysseus`**](docs/odysseus.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-r2594.9d0d372--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-modified-orange)](docs/odysseus.md) `sudo pacman -S odysseus`
+  - Self-hosted AI workspace (chat, agents, research, RAG) as a hardened systemd service with an isolated venv. Upstream: [odysseus-dev/odysseus](https://odysseusai.dev/)
 - [**`openheadphones`**](docs/openheadphones.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-0.3.1--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-modified-orange)](docs/openheadphones.md) `sudo pacman -S openheadphones`
   - Unofficial open-source tray app for JBL earbuds and headphones (battery, noise cancelling, equalizer, touch gestures, settings), with its UI font found on Arch. Upstream: [edsuuu/OpenHeadphones](https://github.com/edsuuu/OpenHeadphones)
 - [**`pdfcraft`**](docs/pdfcraft.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-0.12.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-modified-orange)](docs/pdfcraft.md) `sudo pacman -S pdfcraft`
