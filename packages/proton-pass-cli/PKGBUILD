@@ -1,0 +1,61 @@
+# Maintainer: kud3n013 <kud3n.013@proton.me>
+# Upstream: https://protonpass.github.io/pass-cli
+# AUR Reference: https://aur.archlinux.org/packages/proton-pass-cli-bin
+#                https://aur.archlinux.org/packages/proton-pass-cli
+# Contributor: Nguyễn Quang Minh <minhnbnt at gmail dot com>
+# Contributor: AlphaLynx <alphalynx at alphalynx dot dev>
+
+pkgname=proton-pass-cli
+pkgver=2.8.1
+pkgrel=1
+pkgdesc="Official Proton Pass command-line client for managing vaults, items and secrets"
+arch=('x86_64')
+url="https://protonpass.github.io/pass-cli"
+license=('GPL-3.0-or-later')
+depends=('glibc' 'libgcc')
+optdepends=('org.freedesktop.secrets: keep the session across reboots (gnome-keyring, kwallet, keepassxc)')
+provides=("proton-pass-cli-bin=${pkgver}")
+# AUR pass-cli is an unrelated password manager that also installs /usr/bin/pass-cli.
+conflicts=('proton-pass-cli-bin' 'pass-cli')
+replaces=('proton-pass-cli-bin')
+backup=('etc/proton-pass-cli.conf')
+options=(!strip !debug)
+# Same binaries and SHA-256s as the GitHub release; the upstream check reads this feed's versions.json.
+source=("pass-cli-${pkgver}::https://proton.me/download/pass-cli/${pkgver}/pass-cli-linux-x86_64"
+        "LICENSE-${pkgver}::https://raw.githubusercontent.com/protonpass/pass-cli/${pkgver}/LICENSE"
+        "proton-pass-cli.sh"
+        "proton-pass-cli.conf")
+sha256sums=('d7589cee24326cb8cf839636e979afcfcbbe6518ac6c8d5d903ec613104b1bfe'
+            'c7900f97f653a7f70ff78acd49d25078807c60eec1cc860df23b9f44043977ba'
+            'c76a902dfd054345e90c142666844a97cf07e442bce7cd7969a9cb9b867a5e8c'
+            '32169e650da4ace1f75e5560e91b6793b7eab34225b5aa7a41ecc03bbce63963')
+
+build() {
+    # Completions come from the binary itself. Run a copy from /tmp, since the
+    # build tree may sit on a filesystem that cannot execute files.
+    local _tmp
+    _tmp=$(mktemp -d)
+    install -m755 "${srcdir}/pass-cli-${pkgver}" "${_tmp}/pass-cli"
+    local _sh
+    for _sh in bash zsh fish; do
+        PROTON_PASS_NO_UPDATE_CHECK=1 "${_tmp}/pass-cli" completions "${_sh}" > "${srcdir}/pass-cli.${_sh}"
+    done
+    rm -rf "${_tmp}"
+}
+
+package() {
+    # The real binary lives in a private directory; /usr/bin/pass-cli is the launcher.
+    install -Dm755 "${srcdir}/pass-cli-${pkgver}" "${pkgdir}/usr/lib/${pkgname}/pass-cli"
+    install -Dm755 "${srcdir}/proton-pass-cli.sh" "${pkgdir}/usr/bin/pass-cli"
+    ln -s pass-cli "${pkgdir}/usr/bin/proton-pass-cli"
+
+    install -Dm644 "${srcdir}/proton-pass-cli.conf" "${pkgdir}/etc/proton-pass-cli.conf"
+
+    install -Dm644 "${srcdir}/pass-cli.bash" "${pkgdir}/usr/share/bash-completion/completions/pass-cli"
+    install -Dm644 "${srcdir}/pass-cli.zsh" "${pkgdir}/usr/share/zsh/site-functions/_pass-cli"
+    install -Dm644 "${srcdir}/pass-cli.fish" "${pkgdir}/usr/share/fish/vendor_completions.d/pass-cli.fish"
+
+    install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+
+    chmod -R u+rwX,go+rX,go-w "${pkgdir}"
+}

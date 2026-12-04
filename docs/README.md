@@ -47,6 +47,7 @@ This directory contains individual documentation pages for all active packages a
 | [**`proton-drive-cli`**](proton-drive-cli.md) | `0.9.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Official Proton Drive command-line client |
 | [**`proton-mail`**](proton-mail.md) | `1.15.1-2` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Proton Mail & Calendar desktop app with system tray & close-to-tray |
 | [**`proton-pass`**](proton-pass.md) | `1.42.0-2` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Proton Pass password manager desktop app, updated as soon as Proton releases |
+| [**`proton-pass-cli`**](proton-pass-cli.md) | `2.8.1-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Official Proton Pass command-line client with Secret Service session storage |
 | [**`reclaim`**](reclaim.md) | `0.2.8-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Read-only file recovery for drives and disk images |
 | [**`rust-anything`**](rust-anything.md) | `5.1.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Migrate an app to Rust one piece at a time, checked against the original's recorded behavior |
 | [**`searxng`**](searxng.md) | `r9799.12f8b65-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Privacy metasearch engine with systemd service & automated secrets |
@@ -90,7 +91,6 @@ This directory contains individual documentation pages for all active packages a
 | [**`antigravity-swap`**](antigravity-swap.md) | `0.3.2-1` | Archived | Wrong upstream; use `agy-swap` |
 | [**`dbusmenu-shortcut-shim`**](dbusmenu-shortcut-shim.md) | `1.0.0-1` | Archived | Global Menu mods removed; no package needs it any more |
 | [**`hyprmod`**](hyprmod.md) | `0.4.0-1` | Archived | Retired per maintainer request |
-| [**`proton-pass-cli`**](proton-pass-cli.md) | `2.4.2-1` | Archived | Archived per maintainer request |
 | [**`steam-globalmenu`**](steam-globalmenu.md) | `1.2.0-3` | Archived | Global Menu mods removed per maintainer request |
 | [**`stirling-pdf-desktop`**](stirling-pdf-desktop.md) | `3.0.1-1` | Archived | Archived per maintainer request |
 | [**`zed-globalmenu`**](zed-globalmenu.md) | `1.21.0-2` | Archived | Global Menu mods removed; replaced by `zed` |

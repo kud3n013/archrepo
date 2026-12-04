@@ -1,0 +1,27 @@
+pkgbase = proton-pass-cli
+	pkgdesc = Official Proton Pass command-line client for managing vaults, items and secrets
+	pkgver = 2.8.1
+	pkgrel = 1
+	url = https://protonpass.github.io/pass-cli
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = glibc
+	depends = libgcc
+	optdepends = org.freedesktop.secrets: keep the session across reboots (gnome-keyring, kwallet, keepassxc)
+	provides = proton-pass-cli-bin=2.8.1
+	conflicts = proton-pass-cli-bin
+	conflicts = pass-cli
+	replaces = proton-pass-cli-bin
+	options = !strip
+	options = !debug
+	backup = etc/proton-pass-cli.conf
+	source = pass-cli-2.8.1::https://proton.me/download/pass-cli/2.8.1/pass-cli-linux-x86_64
+	source = LICENSE-2.8.1::https://raw.githubusercontent.com/protonpass/pass-cli/2.8.1/LICENSE
+	source = proton-pass-cli.sh
+	source = proton-pass-cli.conf
+	sha256sums = d7589cee24326cb8cf839636e979afcfcbbe6518ac6c8d5d903ec613104b1bfe
+	sha256sums = c7900f97f653a7f70ff78acd49d25078807c60eec1cc860df23b9f44043977ba
+	sha256sums = c76a902dfd054345e90c142666844a97cf07e442bce7cd7969a9cb9b867a5e8c
+	sha256sums = 32169e650da4ace1f75e5560e91b6793b7eab34225b5aa7a41ecc03bbce63963
+
+pkgname = proton-pass-cli
