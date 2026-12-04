@@ -1,6 +1,6 @@
 pkgbase = wordcraft
 	pkgdesc = WordCraft, an open-source word processor (Word alternative) from the ArtCraft suite
-	pkgver = 0.19.1
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://github.com/storytold/wordcraft
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = wordcraft
 	replaces = wordcraft-bin
 	options = !strip
 	options = !debug
-	source = wordcraft-0.19.1-linux-x86_64.tar.gz::https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-linux-x86_64.tar.gz
-	sha256sums = ec8d8cc2b9204ac03d1380cec910defdf2e8850d93e9b87d6184eafef61968b4
+	source = wordcraft-0.20.0-linux-x86_64.tar.gz::https://github.com/storytold/wordcraft/releases/download/v0.20.0/wordcraft-0.20.0-linux-x86_64.tar.gz
+	sha256sums = f6087e7b4ae3b1ecd4ef9fe9e32db107ca23717cece1a11b7b6140d41ea716af
 
 pkgname = wordcraft
