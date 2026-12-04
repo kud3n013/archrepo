@@ -1,0 +1,5 @@
+{
+  "check": "github-commit",
+  "repo": "odysseus-dev/odysseus",
+  "branch": "main"
+}
