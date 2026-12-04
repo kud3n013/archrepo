@@ -81,17 +81,19 @@ import sys, os, re, subprocess
 
 main_dir = sys.argv[1]
 main_file = None
-for f in os.listdir(main_dir):
-    if f.startswith("main-entry-") and f.endswith(".mjs"):
+# The defining chunk's name changes between releases (main-entry-*, app-*), so
+# search every top-level chunk for the method definition.
+for f in sorted(os.listdir(main_dir)):
+    if f.endswith(".mjs"):
         p = os.path.join(main_dir, f)
         with open(p, "r", encoding="utf-8") as fp:
             content = fp.read()
-        if "setNativeThemeSource" in content:
+        if re.search(r'setNativeThemeSource\s*\([a-zA-Z0-9_]+\)\s*\{', content):
             main_file = p
             break
 
 if not main_file:
-    sys.exit("Error: setNativeThemeSource not found in main-entry files")
+    sys.exit("Error: setNativeThemeSource definition not found in main chunks")
 
 m_nt = re.search(r'nativeTheme\s+as\s+([a-zA-Z0-9_]+)', content)
 nt_var = m_nt.group(1) if m_nt else "rm"
