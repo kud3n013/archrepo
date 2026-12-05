@@ -3,8 +3,8 @@
 
 _pkgname=beeper
 pkgname=beeper
-pkgver=4.3.366
-pkgrel=2
+pkgver=4.3.386
+pkgrel=1
 pkgdesc="The ultimate messaging app (formerly Beeper v4)"
 arch=('x86_64')
 url="https://www.beeper.com/changelog"
@@ -31,7 +31,7 @@ source=(
     "beeper.desktop"
     "beeper-flags.conf"
 )
-sha256sums=('aa1d919b74d722debd1bdcd61e14e639fd4439994df5e433ab902bd3f43347ee'
+sha256sums=('09ab14c727903418015a22e7ee50078c899df9caaf86c48a926b5563d89a5837'
             '5e58bba59bc8073b313b961b13719e05f8cf30c10cb69f2540b9c26f574e0806'
             '690219ebbdde65466ca17b01e3b3c215ae94210ea89f71d084b2edb12c20ba32'
             '912533fc533f80b4a8d2a2f54566185b0cb0c402df3386fc4e4899c7eaa72304')
