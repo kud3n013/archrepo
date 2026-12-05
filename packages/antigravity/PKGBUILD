@@ -8,8 +8,8 @@
 
 pkgname=antigravity
 pkgver=2.38.0
-_build=6251994718011392
-pkgrel=1
+_build=4725664708952064
+pkgrel=2
 pkgdesc="Google Antigravity agentic development platform, with native title bar and system theme sync"
 arch=('x86_64')
 url="https://antigravity.google"
@@ -70,7 +70,7 @@ source=(
     "patch-asar.js"
     "${pkgname}-bootstrap.js"
 )
-sha256sums=('09d3d563c25432fc64ab512514858abeb43c0b0535070e0ff16e72da07abc5c9'
+sha256sums=('7e4ab69b1e5074faf438ec66916bc5a1ece3405447fe1d3815b20ebdee4fe07b'
             'eb3f2dcfa1823dcf1512ff3b5dcba247da35a72ae4cd58cab22442d125970d0d'
             'e7d4c5037fc890f36d0f509082d9b37c23ee6d8736aee577916cd7b8db513dfe'
             '3b8a34c23dd2eee627ad73c35f5262d00011a96e24f12966c64be7c4a6edeb8b'
