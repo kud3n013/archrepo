@@ -8,8 +8,8 @@
 pkgname=zalo-for-linux
 pkgver=26.11.20
 _zadarkver=26.3
-_commithash=8ed95a3
-pkgrel=7
+_commithash=4cbd6bf
+pkgrel=8
 pkgdesc="Zalo for Linux (unofficial port with ZaDark)"
 arch=('x86_64')
 url="https://github.com/VN-Linux-Family/zalo-for-linux"
@@ -76,7 +76,7 @@ source=(
     "zalo-flags.conf"
     "zalo.desktop"
 )
-sha256sums=('c4a30539147a1ffed75d2eb6ca09c1fac380f651256949ce96286dbccf7ada44'
+sha256sums=('cc02a663d40bbd90e41445a1e975b704b67465df304590a3c5f80c6909b099ef'
             '70e76cf0196efc535e1f4d611bbacba825091868abf0d5fde8424c195e60811d'
             '0d4012c6a461fb2fc4d7d2cd29a269781507bb36b644f6c104101b49286f220d'
             '6003f1ded1519a8a9be21a91f231bd59f5341efc20858fcf84f4f401b12b0ec2')
