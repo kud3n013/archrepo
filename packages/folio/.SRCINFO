@@ -1,6 +1,6 @@
 pkgbase = folio
 	pkgdesc = Files: Omarchy's file manager, quiet, keyboard-first and following the theme
-	pkgver = 0.8.5
+	pkgver = 0.8.6
 	pkgrel = 1
 	url = https://github.com/omacom/folio
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = folio
 	optdepends = udisks2: mount, eject, format and burn drives
 	conflicts = nautilus
 	options = !debug
-	source = folio-0.8.5.tar.gz::https://github.com/omacom/folio/archive/refs/tags/v0.8.5.tar.gz
-	sha256sums = 50827a54fe2f8a8c9e4bdb25cfa1cadb81fb83e8e068356fcc49790be82455ea
+	source = folio-0.8.6.tar.gz::https://github.com/omacom/folio/archive/refs/tags/v0.8.6.tar.gz
+	sha256sums = 4ac00d82126274fd3dd0e2e5fe7ebdd01515610bfc76dcfc1c1dbdd3d9beb8e0
 
 pkgname = folio
