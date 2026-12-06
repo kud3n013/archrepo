@@ -3,7 +3,7 @@
 # AUR Reference: https://aur.archlinux.org/packages/figcraft-bin
 
 pkgname=figcraft
-pkgver=0.19.0
+pkgver=0.20.0
 pkgrel=1
 pkgdesc="FigCraft, an open-source interface design and prototyping tool (Figma alternative) from the ArtCraft suite"
 arch=('x86_64')
@@ -21,7 +21,7 @@ conflicts=('figcraft-bin' 'figcraft-git')
 replaces=('figcraft-bin')
 options=(!strip !debug)
 source=("${pkgname}-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('fd640e7b3af81a5a8661c808f353ce4f0902d2e05af111f61af9e8d603433b60')
+sha256sums=('f94ac94d4415ed53d8807207d9cc4506162fec7dd57809c4a19904457f2af826')
 
 package() {
     local _root="${srcdir}/${pkgname}-${pkgver}-linux-x86_64"
