@@ -3,7 +3,7 @@
 # AUR Reference: https://aur.archlinux.org/packages/photocraft-bin
 
 pkgname=photocraft
-pkgver=0.24.1
+pkgver=0.24.2
 pkgrel=1
 pkgdesc="PhotoCraft, an open-source layered image and photo editor (Photoshop alternative) from the ArtCraft suite"
 arch=('x86_64')
@@ -22,7 +22,7 @@ replaces=('photocraft-bin')
 options=(!strip !debug)
 source=("${pkgname}-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}-linux-x86_64.tar.gz"
         "photocraft.sh")
-sha256sums=('4fb3c548c8c1590252e174730659258c03ba31f1272a33ff146685d373720d4f'
+sha256sums=('ec4dd0d51abbe89921ceea5af77e6d14f1799ecbac081df30d0eb43670a1276b'
             '67d56e146a5b2c812f14fe95f98c0e35bc635e591f88df82ea0638e5f47b40fb')
 
 package() {
