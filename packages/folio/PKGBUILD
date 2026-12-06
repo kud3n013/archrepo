@@ -3,7 +3,7 @@
 # Reference: https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/folio/PKGBUILD
 
 pkgname=folio
-pkgver=0.8.5
+pkgver=0.8.6
 pkgrel=1
 pkgdesc="Files: Omarchy's file manager, quiet, keyboard-first and following the theme"
 arch=('x86_64')
@@ -47,7 +47,7 @@ conflicts=('nautilus')
 # CI packages only the first entry of makepkg --packagelist; no -debug split package
 options=(!debug)
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('50827a54fe2f8a8c9e4bdb25cfa1cadb81fb83e8e068356fcc49790be82455ea')
+sha256sums=('4ac00d82126274fd3dd0e2e5fe7ebdd01515610bfc76dcfc1c1dbdd3d9beb8e0')
 
 build() {
 	# -DBUILD_TESTING=OFF skips Qt Test binaries. CMAKE_BUILD_TYPE=None keeps
