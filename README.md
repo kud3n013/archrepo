@@ -4,7 +4,7 @@
 [![Documentation](https://img.shields.io/badge/docs-package%20index-blue)](docs/README.md)
 [![GitHub Pages](https://img.shields.io/badge/site-GitHub%20Pages-informational)](https://kud3n013.github.io/archrepo/)
 [![GitHub Release](https://img.shields.io/github/v/release/kud3n013/archrepo?label=packages)](https://github.com/kud3n013/archrepo/releases/tag/packages)
-[![Active Packages](https://img.shields.io/badge/packages-64%20active-success)](docs/README.md)
+[![Active Packages](https://img.shields.io/badge/packages-65%20active-success)](docs/README.md)
 
 Automated, self-updating Arch Linux binary package repository. Packages are continuously built inside isolated `archlinux:base-devel` containers and published directly to pacman-compatible GitHub Release endpoints.
 
@@ -70,6 +70,8 @@ Each package entry below provides direct links to its dedicated documentation in
   - DesignCraft, ArtCraft's open-source page layout and publishing app (InDesign alternative). Upstream: [storytold/designcraft](https://github.com/storytold/designcraft)
 - [**`effectcraft`**](docs/effectcraft.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-0.15.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-modified-orange)](docs/effectcraft.md) `sudo pacman -S effectcraft`
   - EffectCraft, ArtCraft's open-source motion graphics and visual effects compositor (After Effects alternative) with live light/dark switching through the XDG portal. Upstream: [storytold/effectcraft](https://github.com/storytold/effectcraft)
+- [**`ente-desktop`**](docs/ente-desktop.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-2.0.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-modified-orange)](docs/ente-desktop.md) `sudo pacman -S ente-desktop`
+  - Ente Photos, the end-to-end encrypted photo backup app, with the window manager's title bar in place of the app's frameless one and its self-updater turned off so pacman handles updates. Upstream: [ente/ente](https://github.com/ente/ente/tree/main/desktop)
 - [**`figcraft`**](docs/figcraft.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-0.10.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-original-blue)](docs/figcraft.md) `sudo pacman -S figcraft`
   - FigCraft, ArtCraft's open-source interface design and prototyping tool (Figma alternative). Upstream: [storytold/figcraft](https://github.com/storytold/figcraft)
 - [**`filmcraft`**](docs/filmcraft.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-0.11.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-modified-orange)](docs/filmcraft.md) `sudo pacman -S filmcraft`

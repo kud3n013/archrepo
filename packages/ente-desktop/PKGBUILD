@@ -1,0 +1,148 @@
+# Maintainer: kud3n013 <kud3n.013@proton.me>
+# Upstream: https://github.com/ente/ente/tree/main/desktop
+# AUR Reference: https://aur.archlinux.org/packages/ente-desktop-bin (runs on system electron42)
+
+# Ente publishes the desktop app's builds, including an electron-builder pacman
+# package, on ente/photos-desktop. This recipe takes that package's files, keeps
+# the bundled Electron (ffmpeg, libvips and ONNX Runtime are bundled too and built
+# against it), and adds Linux desktop integration. The only change inside
+# app.asar is a bootstrap that runs before the app's entry point (see
+# ente-desktop-bootstrap.js); no upstream file is edited.
+
+pkgname=ente-desktop
+pkgver=2.0.0
+pkgrel=1
+pkgdesc="Ente Photos desktop app, end-to-end encrypted photo backup, with native title bar"
+arch=('x86_64')
+url="https://ente.com"
+license=('AGPL-3.0-only')
+makedepends=('asar' 'nodejs')
+
+# Libraries the Electron binary links directly (objdump -p). The bundled ffmpeg
+# and vips are static, and the native addons only need glibc and libstdc++.
+depends=(
+    'alsa-lib'
+    'at-spi2-core'
+    'cairo'
+    'dbus'
+    'expat'
+    'gcc-libs'
+    'glib2'
+    'glibc'
+    'gtk3'
+    'hicolor-icon-theme'
+    'libcups'
+    'libx11'
+    'libxcb'
+    'libxcomposite'
+    'libxdamage'
+    'libxext'
+    'libxfixes'
+    'libxkbcommon'
+    'libxrandr'
+    'mesa'
+    'nspr'
+    'nss'
+    'pango'
+    'systemd-libs'
+    'xdg-utils'
+)
+optdepends=(
+    'gnome-shell-extension-appindicator: tray icon on GNOME Shell'
+    'org.freedesktop.secrets: key storage via Secret Service (gnome-keyring or kwallet)'
+    'xdg-desktop-portal-kde: system light/dark theme on KDE Plasma'
+    'xdg-desktop-portal-gtk: system light/dark theme on GTK desktops'
+)
+
+# Other packagings of the same app. Upstream's own pacman package is named "ente"
+# and installs to /opt/ente; it is not listed because ente-cli uses that name on
+# the AUR for a different program.
+provides=("${pkgname}-bin" 'ente-photos-bin')
+conflicts=("${pkgname}-bin" 'ente-photos-bin')
+replaces=("${pkgname}-bin")
+
+backup=("etc/${pkgname}-flags.conf")
+# Electron binaries break if stripped, and !debug is only meaningful for compiled packages.
+options=('!strip' '!debug')
+
+_pkg="ente-${pkgver}-x64.pacman"
+source=(
+    "${_pkg}::https://github.com/ente/photos-desktop/releases/download/v${pkgver}/ente-${pkgver}-x64.pacman"
+    "${pkgname}.sh"
+    "${pkgname}.desktop"
+    "${pkgname}-flags.conf"
+    "patch-asar.js"
+    "${pkgname}-bootstrap.js"
+)
+# makepkg would unpack upstream's package metadata and scriptlet into $srcdir too.
+noextract=("${_pkg}")
+sha256sums=('d8153cce606a09752fe210b18351a278e4027cfe4cba10206e5b88a1f8bece78'
+            'c2561aaa974ec97b25dd74d059c01b338be1df00fd7b54a5f95849b44a1532c7'
+            '869746d6bb5df2fe61a330258aa72bb31d4d39548c407d0181cafec4b38daaca'
+            'fc9c45106ab561e24f2a1196f329ab953431af1e0dc45a67f75be041f8529c77'
+            'ae224571a3503264220c3d8bbca9f49115485167d96dbb77c3c1b684fa2a9e40'
+            'c6fdf733a4d9848b69bfc75b16a723f807bd857ef4f7d3ed25d9d7759a4ff5fc')
+
+prepare() {
+    cd "${srcdir}"
+
+    rm -rf data
+    mkdir -p data
+    bsdtar -xf "${_pkg}" -C data opt usr
+
+    cd data/opt/ente
+    if [ -e resources/app.asar.unpacked ]; then
+        echo "upstream now ships app.asar.unpacked; repack it with --unpack" >&2
+        return 1
+    fi
+
+    # Add the bootstrap to app.asar. Only the entry point in package.json changes.
+    rm -rf "${srcdir}/app-src"
+    asar extract resources/app.asar "${srcdir}/app-src"
+    node "${srcdir}/patch-asar.js" "${srcdir}/app-src" "${srcdir}/${pkgname}-bootstrap.js"
+    node --check "${srcdir}/app-src/archrepo-bootstrap.js"
+    asar pack "${srcdir}/app-src" resources/app.asar
+    rm -rf "${srcdir}/app-src"
+}
+
+package() {
+    cd "${srcdir}/data"
+
+    # 1. Application tree. The Electron binary finds its resources relative to
+    #    its own path, so the tree is kept whole under /opt.
+    install -dm755 "${pkgdir}/opt/${pkgname}"
+    cp -a opt/ente/. "${pkgdir}/opt/${pkgname}/"
+
+    # 2. Launcher with the flags file and Wayland handling.
+    install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
+
+    # 3. Flags file. Listed in backup= so user edits survive upgrades.
+    install -Dm644 "${srcdir}/${pkgname}-flags.conf" "${pkgdir}/etc/${pkgname}-flags.conf"
+
+    # 4. Desktop entry, also the ente:// handler used for passkey sign-in.
+    install -Dm644 "${srcdir}/${pkgname}.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
+
+    # 5. Icons, upstream's hicolor set under this package's name.
+    local _icon _size
+    for _icon in usr/share/icons/hicolor/*/apps/ente.png; do
+        _size="$(basename "$(dirname "$(dirname "${_icon}")")")"
+        install -Dm644 "${_icon}" "${pkgdir}/usr/share/icons/hicolor/${_size}/apps/${pkgname}.png"
+    done
+    install -Dm644 opt/ente/resources/icon.png "${pkgdir}/usr/share/pixmaps/${pkgname}.png"
+
+    # 6. AppStream metadata, pointed at this package's desktop entry.
+    sed -e "s|<launchable type=\"desktop-id\">ente.desktop<|<launchable type=\"desktop-id\">${pkgname}.desktop<|" \
+        opt/ente/resources/io.ente.photos.appdata.xml \
+        > "${srcdir}/${pkgname}.metainfo.xml"
+    install -Dm644 "${srcdir}/${pkgname}.metainfo.xml" "${pkgdir}/usr/share/metainfo/io.ente.photos.metainfo.xml"
+
+    # 7. Licenses shipped next to the binary.
+    install -Dm644 opt/ente/LICENSE.electron.txt opt/ente/LICENSES.chromium.html \
+        -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+
+    chmod -R u+rwX,go+rX,go-w "${pkgdir}"
+
+    # Chromium's setuid sandbox helper. It only matters when unprivileged user
+    # namespaces are unavailable.
+    chmod 4755 "${pkgdir}/opt/${pkgname}/chrome-sandbox"
+}
