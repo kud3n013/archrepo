@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Ente Photos
+GenericName=Photo Backup
+Comment=End-to-end encrypted photo storage and backup
+Exec=/usr/bin/ente-desktop %U
+Icon=ente-desktop
+Type=Application
+Terminal=false
+StartupNotify=true
+StartupWMClass=ente
+Categories=Graphics;Photography;
+Keywords=Ente;Photos;Backup;Gallery;Encrypted;
+MimeType=x-scheme-handler/ente;
