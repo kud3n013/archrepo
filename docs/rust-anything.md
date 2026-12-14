@@ -1,7 +1,7 @@
 # Rust Anything (`rust-anything`)
 
 [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-5.1.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![version](https://img.shields.io/badge/version-6.0.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-original-blue)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-github-informational)](https://github.com/erkamyaman/rust-anything)
 
@@ -23,11 +23,11 @@ sudo pacman -S rust-anything
 |---|---|
 | **Package Name** | `rust-anything` |
 | **Commands** | `rust-anything` |
-| **Current Version** | `5.1.0-1` |
+| **Current Version** | `6.0.0-1` |
 | **Package Type** | **Original** |
 | **Build Status** | `passing` |
 | **Upstream Project** | [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) ([rustanything.ai](https://rustanything.ai/)) |
-| **License** | MIT OR Apache-2.0 |
+| **License** | MIT |
 | **Category** | Development / CLI Tool |
 
 ---
