@@ -294,12 +294,12 @@ case "$CHECK" in
     ;;
 
   proton-mail-json)
-    VER=$(curl -s "https://proton.me/download/mail/linux/version.json" | jq -r '.Releases[0].Version // empty' 2>/dev/null || true)
+    VER=$(curl -s "https://proton.me/download/mail/linux/version.json" | jq -r '[.Releases[] | select(.CategoryName == "Stable")][0].Version // empty' 2>/dev/null || true)
     [ -n "$VER" ] && [ "$VER" != "null" ] && LATEST="$VER"
     ;;
 
   proton-pass-json)
-    VER=$(curl -s "https://proton.me/download/pass/linux/version.json" | jq -r '.Releases[0].Version // empty' 2>/dev/null || true)
+    VER=$(curl -s "https://proton.me/download/pass/linux/version.json" | jq -r '[.Releases[] | select(.CategoryName == "Stable")][0].Version // empty' 2>/dev/null || true)
     [ -n "$VER" ] && [ "$VER" != "null" ] && LATEST="$VER"
     ;;
 

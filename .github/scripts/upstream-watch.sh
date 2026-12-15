@@ -24,6 +24,7 @@ set -euo pipefail
 #   DRY_RUN=1     report what would be dispatched, dispatch nothing
 #   GH_REPO       owner/repo for gh (default: kud3n013/archrepo)
 #   RETRY_HOURS   hours before a failed bump is retried (default: 6)
+#   STALE_HOURS   build.yml runs older than this don't block dispatch (default: 12)
 #   PACKAGES      space-separated package names to check (default: all)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -32,6 +33,7 @@ cd "${SCRIPT_DIR}/../.."
 DRY_RUN="${DRY_RUN:-0}"
 GH_REPO="${GH_REPO:-kud3n013/archrepo}"
 RETRY_HOURS="${RETRY_HOURS:-6}"
+STALE_HOURS="${STALE_HOURS:-12}"
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/null}"
 
 WORK="$(mktemp -d)"
@@ -96,12 +98,20 @@ if [ ${#NEW[@]} -eq 0 ]; then
 fi
 
 build_active() {
-  local status n
+  local status n stale cutoff
+  # GitHub sometimes leaves a run "queued" forever with no jobs, and it can be
+  # neither cancelled nor deleted. Runs older than STALE_HOURS are ignored: a
+  # real build is long finished by then (jobs time out after 6 hours).
+  cutoff=$(date -u -d "-${STALE_HOURS} hours" +%Y-%m-%dT%H:%M:%SZ)
   for status in queued in_progress waiting pending requested; do
-    if ! n=$(gh run list --repo "$GH_REPO" --workflow build.yml --status "$status" --json databaseId --jq length 2>"$WORK/gh.err"); then
+    if ! n=$(gh run list --repo "$GH_REPO" --workflow build.yml --status "$status" --json databaseId,createdAt \
+        --jq "[.[] | select(.createdAt >= \"${cutoff}\")] | length" 2>"$WORK/gh.err"); then
       echo "::warning::Could not list ${status} build.yml runs ($(head -c 200 "$WORK/gh.err")); not dispatching"
       return 0
     fi
+    stale=$(gh run list --repo "$GH_REPO" --workflow build.yml --status "$status" --json databaseId,createdAt \
+        --jq "[.[] | select(.createdAt < \"${cutoff}\") | .databaseId] | join(\" \")" 2>/dev/null || true)
+    [ -n "$stale" ] && echo "::warning::Ignoring stale ${status} build.yml run(s) older than ${STALE_HOURS}h: ${stale}"
     [ "${n:-0}" -gt 0 ] && return 0
   done
   return 1
