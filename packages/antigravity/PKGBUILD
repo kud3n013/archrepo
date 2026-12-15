@@ -97,7 +97,8 @@ prepare() {
     local _executables
     _executables=$(cd "${_unpacked}" && find . -type f -perm -u+x | sort)
     rm -rf "${_unpacked}"
-    asar pack "${srcdir}/app-src" resources/app.asar --unpack-dir 'node_modules/chrome-devtools-mcp'
+    # Upstream unpacks node_modules/chrome-devtools-mcp and, since 2.41, icon.ico.
+    asar pack "${srcdir}/app-src" resources/app.asar --unpack-dir 'node_modules/chrome-devtools-mcp' --unpack 'icon.ico'
     rm -rf "${srcdir}/app-src"
 
     # asar writes the unpacked files without their modes. Restore the execute bits.

@@ -150,6 +150,9 @@ package() {
     install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
     install -Dm644 "${pkgdir}/opt/${_pkgname}/resources/app/LICENSE.txt" \
         "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.txt"
-    install -Dm644 "${pkgdir}/opt/${_pkgname}/LICENSES.chromium.html" \
-        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSES.chromium.html"
+    # Upstream dropped LICENSES.chromium.html from the .deb in 3.34.x.
+    if [ -f "${pkgdir}/opt/${_pkgname}/LICENSES.chromium.html" ]; then
+        install -Dm644 "${pkgdir}/opt/${_pkgname}/LICENSES.chromium.html" \
+            "${pkgdir}/usr/share/licenses/${pkgname}/LICENSES.chromium.html"
+    fi
 }
