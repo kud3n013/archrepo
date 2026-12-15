@@ -2,8 +2,8 @@
 # Upstream: https://cursor.com/download
 
 pkgname=cursor-cli
-pkgver=2026.12.14
-_commithash=b001b4d
+pkgver=2026.12.15
+_commithash=99da7c2
 pkgrel=1
 pkgdesc="Cursor CLI (agent), the terminal coding agent from the Cursor download page"
 arch=('x86_64')
@@ -17,7 +17,7 @@ options=('!strip' '!debug')
 install=${pkgname}.install
 source=("cursor-cli-${pkgver}-${_commithash}.tar.gz::https://downloads.cursor.com/lab/${pkgver}-${_commithash}/linux/x64/agent-cli-package.tar.gz"
         "cursor-cli.sh")
-sha256sums=('0459f82c985ffd352d80fcdcfd0bd2eb2e7b6de430a99d18e836d4b8c0581aa0'
+sha256sums=('af67770ce88e20bd9271acf9f72f2b734aa8a1b4d2d3b557691358ced1c46343'
             '20085a44d04aa9486d29b3327129b245bd7a5a00d6bad3d44382dbcea89fb730')
 
 package() {
