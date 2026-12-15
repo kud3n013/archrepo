@@ -1,6 +1,6 @@
 pkgbase = reclaim
 	pkgdesc = Read-only disk image carving and file recovery
-	pkgver = 0.2.8
+	pkgver = 0.2.9
 	pkgrel = 1
 	url = https://github.com/sudo-py-dev/reclaim
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = reclaim
 	optdepends = xdg-desktop-portal-gtk: GTK folder picker backend
 	options = !debug
 	options = !lto
-	source = reclaim-0.2.8.tar.gz::https://github.com/sudo-py-dev/reclaim/archive/refs/tags/v0.2.8.tar.gz
-	sha256sums = 11bf6ba9c85c3a30b03fd336229af22b9e7460887eaba14572ed0abdd2cbbb37
+	source = reclaim-0.2.9.tar.gz::https://github.com/sudo-py-dev/reclaim/archive/refs/tags/v0.2.9.tar.gz
+	sha256sums = 8ae9c3425d936249727b0eb5d6892057099987b3e5e0fd5bac4dd6fb77590426
 
 pkgname = reclaim
