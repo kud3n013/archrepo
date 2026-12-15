@@ -50,6 +50,14 @@ package() {
 
     install -Dm755 "${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
 
+    # The agent binaries: Settings › MCP points agents at the katlendar-mcp
+    # beside the app (/usr/bin/katlendar-mcp). Tarballs up to 0.1.0-beta.7
+    # lack them, so each is installed only when the tarball has it.
+    local _bin
+    for _bin in katlendar-mcp katlendar-cli; do
+        [ -f "${_bin}" ] && install -Dm755 "${_bin}" "${pkgdir}/usr/bin/${_bin}"
+    done
+
     # Upstream's desktop entry (Exec=katlendar, StartupWMClass=katlendar).
     install -Dm644 "${pkgname}.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
     install -Dm644 "${pkgname}.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${pkgname}.png"
