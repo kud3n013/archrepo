@@ -3,7 +3,7 @@
 pkgname=zotero-better-bibtex
 _pkgname=zotero-better-bibtex
 _ext_id="better-bibtex@iris-advies.com"
-pkgver=9.0.77
+pkgver=9.0.81
 pkgrel=1
 pkgdesc="Make Zotero useful for us LaTeX holdouts (Better BibTeX for Zotero)"
 arch=('any')
@@ -15,7 +15,7 @@ source=(
   "${pkgname}-${pkgver}.xpi::https://github.com/retorquere/${_pkgname}/releases/download/v${pkgver}/${_pkgname}-${pkgver}.xpi"
   "LICENSE-${pkgver}::https://raw.githubusercontent.com/retorquere/${_pkgname}/v${pkgver}/LICENSE"
 )
-sha256sums=('a5f1d2baf8ff42c85761b7a3d8f6799ffc306f082e8024d5b83ce80e8592bd0b'
+sha256sums=('f48816c005362408a9ac0ea3510fb0964aba5de92330f9887e5295f33bc6526c'
             '829c0a6fa9ab50eadd02f0696cd3a2deb6906bdbb4b1eb78cec09fa99ce29603')
 
 package() {
