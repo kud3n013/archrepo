@@ -1,6 +1,6 @@
 pkgbase = rust-anything
 	pkgdesc = Migrate an app to Rust one piece at a time, checked against the original's recorded behavior
-	pkgver = 6.0.0
+	pkgver = 6.1.0
 	pkgrel = 1
 	url = https://github.com/erkamyaman/rust-anything
 	arch = x86_64
@@ -30,7 +30,7 @@ pkgbase = rust-anything
 	replaces = rust-anything-bin
 	options = !strip
 	options = !debug
-	source = rust-anything-v6.0.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/erkamyaman/rust-anything/releases/download/v6.0.0/rust-anything-v6.0.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = d12e0e0793440e3834c71ca003a9f449d32ad38ca1df45129904272d49a2f61f
+	source = rust-anything-v6.1.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/erkamyaman/rust-anything/releases/download/v6.1.0/rust-anything-v6.1.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = c4977e905bc798a7cb33a76b256a806df1af1aa6632e75b84fc00cd600dad28c
 
 pkgname = rust-anything
