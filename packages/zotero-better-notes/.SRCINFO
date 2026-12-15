@@ -1,6 +1,6 @@
 pkgbase = zotero-better-notes
 	pkgdesc = Everything about note management. All in Zotero (Better Notes for Zotero)
-	pkgver = 3.3.5
+	pkgver = 3.3.6
 	pkgrel = 1
 	url = https://github.com/windingwind/zotero-better-notes
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = zotero-better-notes
 	depends = zotero
 	options = !strip
 	options = !debug
-	source = zotero-better-notes-3.3.5.xpi::https://github.com/windingwind/zotero-better-notes/releases/download/v3.3.5/better-notes-for-zotero.xpi
-	sha256sums = 7dbe38c994608c5864ac76a33c500315db3361904b9f6f92bd5f78565c32c390
+	source = zotero-better-notes-3.3.6.xpi::https://github.com/windingwind/zotero-better-notes/releases/download/v3.3.6/better-notes-for-zotero.xpi
+	sha256sums = 9e99f827bf505d60997fb1d1c36195a89fc14c3c0a8321da6d3a2836cb1e0f68
 
 pkgname = zotero-better-notes
