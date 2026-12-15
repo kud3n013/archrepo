@@ -2,7 +2,7 @@
 # Upstream: https://github.com/sudo-py-dev/reclaim
 
 pkgname=reclaim
-pkgver=0.2.8
+pkgver=0.2.9
 pkgrel=1
 pkgdesc="Read-only disk image carving and file recovery"
 arch=('x86_64')
@@ -38,7 +38,7 @@ optdepends=(
 # CI packages only the first entry of makepkg --packagelist.
 options=(!debug !lto)
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('11bf6ba9c85c3a30b03fd336229af22b9e7460887eaba14572ed0abdd2cbbb37')
+sha256sums=('8ae9c3425d936249727b0eb5d6892057099987b3e5e0fd5bac4dd6fb77590426')
 
 prepare() {
 	cd "${srcdir}/${pkgname}-${pkgver}"
