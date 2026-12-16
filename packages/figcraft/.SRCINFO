@@ -1,6 +1,6 @@
 pkgbase = figcraft
 	pkgdesc = FigCraft, an open-source interface design and prototyping tool (Figma alternative) from the ArtCraft suite
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/storytold/figcraft
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = figcraft
 	replaces = figcraft-bin
 	options = !strip
 	options = !debug
-	source = figcraft-0.20.0-linux-x86_64.tar.gz::https://github.com/storytold/figcraft/releases/download/v0.20.0/figcraft-0.20.0-linux-x86_64.tar.gz
-	sha256sums = f94ac94d4415ed53d8807207d9cc4506162fec7dd57809c4a19904457f2af826
+	source = figcraft-0.21.0-linux-x86_64.tar.gz::https://github.com/storytold/figcraft/releases/download/v0.21.0/figcraft-0.21.0-linux-x86_64.tar.gz
+	sha256sums = 89efe1ee3cfdd1db99afe319428045041509a1dec1e64addcdd3e06662e567b7
 
 pkgname = figcraft
