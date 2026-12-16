@@ -33,7 +33,7 @@ sudo pacman -S katlendar
 ### Overview
 Katlendar is a calendar and task planner with time blocking, frames, an automatic planner, `.ics` subscriptions and two-way sync with Google, Microsoft 365, Nextcloud, CalDAV and Proton. Everything stays in one local JSON data file (`~/.local/share/katlendar/data.json`); no account is needed.
 
-Each upstream release carries `katlendar-<version>-linux-x86_64.tar.gz`, which holds the binary, desktop entry, 512 px icon, README and license. This package installs them without changes. The UI is drawn with egui over OpenGL and runs natively on Wayland and X11.
+Each upstream release carries `katlendar-<version>-linux-x86_64.tar.gz`, which holds the binary, desktop entry, 512 px icon, README and license. This package installs them without changes. Newer tarballs also hold the agent binaries `katlendar-mcp` (the local MCP server that Settings › MCP tells agents to start as `/usr/bin/katlendar-mcp`) and `katlendar-cli`; they go to `/usr/bin` when the tarball has them, and tarballs up to 0.1.0-beta.7 do not. The UI is drawn with egui over OpenGL and runs natively on Wayland and X11.
 
 Upstream is in beta and every release is a prerelease, so the `katlendar-prerelease` check in `check-upstream.sh` takes the newest release instead of `/releases/latest`. The tag `v0.1.0-beta.2` becomes `pkgver` `0.1.0beta.2`, so the final `0.1.0` sorts as newer. If the newest release lacks the Linux tarball, the check fails instead of falling back to an older one.
 
