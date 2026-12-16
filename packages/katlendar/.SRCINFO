@@ -1,6 +1,6 @@
 pkgbase = katlendar
 	pkgdesc = Fast, local-first desktop calendar and task planner
-	pkgver = 0.1.0beta.7
+	pkgver = 0.1.0beta.8
 	pkgrel = 1
 	url = https://github.com/kud3n013/katlendar
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = katlendar
 	conflicts = katlendar-git
 	options = !strip
 	options = !debug
-	source = katlendar-0.1.0beta.7.tar.gz::https://github.com/kud3n013/katlendar/releases/download/v0.1.0-beta.7/katlendar-0.1.0-beta.7-linux-x86_64.tar.gz
-	sha256sums = 6af529d4c004c75b5dfd6284b38cb0131ef1c85b0d21c433f9f5f335f7ac7f1e
+	source = katlendar-0.1.0beta.8.tar.gz::https://github.com/kud3n013/katlendar/releases/download/v0.1.0-beta.8/katlendar-0.1.0-beta.8-linux-x86_64.tar.gz
+	sha256sums = 4e094b6013376b2b9e9957af2ddd20aa703fdd5ee568c6fd23aac7110af10047
 
 pkgname = katlendar
