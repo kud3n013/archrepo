@@ -4,7 +4,7 @@
 [![Documentation](https://img.shields.io/badge/docs-package%20index-blue)](docs/README.md)
 [![GitHub Pages](https://img.shields.io/badge/site-GitHub%20Pages-informational)](https://kud3n013.github.io/archrepo/)
 [![GitHub Release](https://img.shields.io/github/v/release/kud3n013/archrepo?label=packages)](https://github.com/kud3n013/archrepo/releases/tag/packages)
-[![Active Packages](https://img.shields.io/badge/packages-65%20active-success)](docs/README.md)
+[![Active Packages](https://img.shields.io/badge/packages-66%20active-success)](docs/README.md)
 
 Automated, self-updating Arch Linux binary package repository. Packages are continuously built inside isolated `archlinux:base-devel` containers and published directly to pacman-compatible GitHub Release endpoints.
 
@@ -52,6 +52,8 @@ Each package entry below provides direct links to its dedicated documentation in
   - Google's agentic development platform with the window manager's title bar and live light/dark theme following the desktop. Upstream: [Google Antigravity](https://antigravity.google)
 - [**`antigravity-cli`**](docs/antigravity-cli.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-1.4.4--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-modified-orange)](docs/antigravity-cli.md) `sudo pacman -S antigravity-cli`
   - Google Antigravity CLI (`agy`) terminal coding agent, with its self-updater turned off so pacman handles updates. Upstream: [Google Antigravity](https://antigravity.google/product/antigravity-cli)
+- [**`bbctl`**](docs/bbctl.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-0.15.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-original-blue)](docs/bbctl.md) `sudo pacman -S bbctl`
+  - Beeper Bridge Manager: run official Beeper bridges or any 3rd-party Matrix application service on your own machine, connected to your beeper.com account. The command is `bbctl`. Upstream: [beeper/bridge-manager](https://github.com/beeper/bridge-manager)
 - [**`beeper`**](docs/beeper.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-4.3.366--2-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-modified-orange)](docs/beeper.md) `sudo pacman -S beeper`
   - Unified multi-network messaging client with XDG desktop portal dark theme sync and Wayland auto-hinting. Upstream: [Automattic / Beeper](https://www.beeper.com/changelog)
 - [**`cadcraft`**](docs/cadcraft.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-0.11.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages) [![type](https://img.shields.io/badge/type-modified-orange)](docs/cadcraft.md) `sudo pacman -S cadcraft`

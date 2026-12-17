@@ -1,0 +1,27 @@
+# Maintainer: kud3n013 <kud3n.013@proton.me>
+# Upstream: https://github.com/beeper/bridge-manager
+
+pkgname=bbctl
+pkgver=0.15.0
+pkgrel=1
+pkgdesc="Beeper Bridge Manager: run official and 3rd-party Matrix bridges self-hosted against your Beeper account"
+arch=('x86_64')
+url="https://github.com/beeper/bridge-manager"
+license=('Apache-2.0')
+# The release binary is a static Go executable.
+optdepends=('python: run the Python bridges (heisenbridge, googlechat)'
+            'ffmpeg: media conversion in bridges that need it (e.g. sending GIFs)'
+            'go: build bridges from source with bbctl run --local-dev'
+            'git: build bridges from source with bbctl run --local-dev')
+provides=('beeper-bridge-manager')
+conflicts=('beeper-bridge-manager')
+options=(!strip !debug !lto)
+source=("bbctl-${pkgver}::https://github.com/beeper/bridge-manager/releases/download/v${pkgver}/bbctl-linux-amd64"
+        "LICENSE-${pkgver}::https://raw.githubusercontent.com/beeper/bridge-manager/v${pkgver}/LICENSE")
+sha256sums=('ff3091816429d41aeb51871445f8ccd77864ebe479a57a4b4a5981fd5051a73e'
+            '0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594')
+
+package() {
+    install -Dm755 "${srcdir}/bbctl-${pkgver}" "${pkgdir}/usr/bin/bbctl"
+    install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
