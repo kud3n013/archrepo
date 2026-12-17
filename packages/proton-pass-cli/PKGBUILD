@@ -6,7 +6,7 @@
 # Contributor: AlphaLynx <alphalynx at alphalynx dot dev>
 
 pkgname=proton-pass-cli
-pkgver=2.8.1
+pkgver=2.8.2
 pkgrel=1
 pkgdesc="Official Proton Pass command-line client for managing vaults, items and secrets"
 arch=('x86_64')
@@ -25,7 +25,7 @@ source=("pass-cli-${pkgver}::https://proton.me/download/pass-cli/${pkgver}/pass-
         "LICENSE-${pkgver}::https://raw.githubusercontent.com/protonpass/pass-cli/${pkgver}/LICENSE"
         "proton-pass-cli.sh"
         "proton-pass-cli.conf")
-sha256sums=('d7589cee24326cb8cf839636e979afcfcbbe6518ac6c8d5d903ec613104b1bfe'
+sha256sums=('c23dd5acb5acbc66a6a19741c2e3f36080e949c2e753e23ecf4ced95b8cbe555'
             'c7900f97f653a7f70ff78acd49d25078807c60eec1cc860df23b9f44043977ba'
             'c76a902dfd054345e90c142666844a97cf07e442bce7cd7969a9cb9b867a5e8c'
             '32169e650da4ace1f75e5560e91b6793b7eab34225b5aa7a41ecc03bbce63963')
