@@ -4,8 +4,8 @@
 
 _pkgname=galaxybudsclient
 pkgname=galaxybudsclient
-pkgver=5.2.1
-pkgrel=3
+pkgver=6.0.0
+pkgrel=1
 pkgdesc="Unofficial manager for Samsung Galaxy Buds (Buds, Buds+, Buds Live, Buds Pro, Buds2, Buds2 Pro, Buds FE, Buds3, Buds3 Pro)"
 arch=('x86_64')
 url="https://github.com/timschneeb/GalaxyBudsClient"
@@ -45,7 +45,7 @@ source=(
     "${_pkgname}.png"
     "EnsureTrayMenu.cs"
 )
-sha256sums=('fa3b0889c2142821f10a2df2b359c7573106c2e0559c9465dd32d983ef1f9ae3'
+sha256sums=('fc13827c1be2d25dfee3614ff183f65ab8fe48f42e11fb095b2bf532a2bfbb89'
             '087afad8e44a61d14d6871233a5c75b8e4238d78d75206f4e269aba3afb57521'
             'fd2c84ee4e4259b78f9e15e4c3d499726c6ae5bba47ff9cca33c2b9f52dae4ad'
             '66f8142fdd119a30e05427fbacd4d00a829d21f94ed907dec00296bb7c4a8cf4'
