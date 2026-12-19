@@ -9,7 +9,7 @@
 pkgname=antigravity
 pkgver=2.42.0
 _build=6194469217894400
-pkgrel=1
+pkgrel=2
 pkgdesc="Google Antigravity agentic development platform, with native title bar and system theme sync"
 arch=('x86_64')
 url="https://antigravity.google"
@@ -71,7 +71,7 @@ source=(
     "${pkgname}-bootstrap.js"
 )
 sha256sums=('3d676365baf5620584ddd81e14f25b62d6886f8dd75305ec06d2827cbf8987b2'
-            'eb3f2dcfa1823dcf1512ff3b5dcba247da35a72ae4cd58cab22442d125970d0d'
+            '63fc09aa60d4bfc77c64721235742f898a88e620eb014aa31f0ab831b4212b4c'
             'e7d4c5037fc890f36d0f509082d9b37c23ee6d8736aee577916cd7b8db513dfe'
             '3b8a34c23dd2eee627ad73c35f5262d00011a96e24f12966c64be7c4a6edeb8b'
             '9316e553cf2a9ffa10c370d6c00c7246d37fffc3fb3a3711341d7711138259c2'
@@ -120,6 +120,16 @@ package() {
 
     # 2. Launcher with the flags file and Wayland handling.
     install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
+
+    # The bump bot only changes version and checksums, so an upstream rename of
+    # the Electron binary (2.42: antigravity -> antigravity-app) would otherwise
+    # ship a launcher that does nothing. Fail if its exec target is missing.
+    local _target
+    _target=$(sed -n 's|^exec \(/opt/[^ ]*\) .*|\1|p' "${srcdir}/${pkgname}.sh")
+    if [[ -z "${_target}" || ! -x "${pkgdir}${_target}" || -d "${pkgdir}${_target}" ]]; then
+        echo "launcher exec target '${_target}' is missing from the package" >&2
+        return 1
+    fi
 
     # 3. Flags file. Listed in backup= so user edits survive upgrades.
     install -Dm644 "${srcdir}/${pkgname}-flags.conf" "${pkgdir}/etc/${pkgname}-flags.conf"

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Launcher for Google Antigravity, installed as /usr/bin/antigravity.
-# The real binary is /opt/antigravity/antigravity.
+# The real binary is /opt/antigravity/antigravity-app (renamed upstream in 2.42).
 
 # Stop Electron from writing per-user desktop files. The package ships its own.
 export DESKTOPINTEGRATION=0
@@ -67,4 +67,4 @@ if [[ "$USE_X11" == true ]]; then
     done
 fi
 
-exec /opt/antigravity/antigravity "${PLATFORM_FLAGS[@]}" "${FLAGS[@]}" "$@"
+exec /opt/antigravity/antigravity-app "${PLATFORM_FLAGS[@]}" "${FLAGS[@]}" "$@"
