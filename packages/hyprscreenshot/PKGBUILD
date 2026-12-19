@@ -1,0 +1,51 @@
+# Maintainer: kud3n013 <kud3n.013@proton.me>
+# Upstream: https://github.com/hyprwm/hyprscreenshot
+
+pkgname=hyprscreenshot
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Screenshot utility for Wayland compositors, built on hyprtoolkit"
+arch=('x86_64')
+url='https://github.com/hyprwm/hyprscreenshot'
+license=('BSD-3-Clause')
+# Linked libraries. CMake requires hyprtoolkit>=0.8.0 and hyprutils>=0.14.3.
+# libdrm headers are only needed at build time and come with hyprtoolkit.
+depends=(
+	'cairo'
+	'gcc-libs'
+	'glibc'
+	'hyprtoolkit>=0.8.0'
+	'hyprutils>=0.14.3'
+	'libpng'
+	'libxkbcommon'
+	'pixman'
+)
+makedepends=(
+	'cmake'
+	'ninja'
+)
+# wl-copy, notify-send and tesseract are run by name; libtesseract.so.5 is dlopen()ed for OCR.
+optdepends=(
+	'wl-clipboard: copy the screenshot to the clipboard'
+	'libnotify: notification after a capture'
+	'tesseract: OCR preview of the text in the selection'
+	'tesseract-data-eng: English language data for OCR'
+)
+provides=('hyprscreenshot-bin')
+conflicts=('hyprscreenshot-bin' 'hyprscreenshot-git')
+replaces=('hyprscreenshot-bin')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('f29cdf1f0ab87f61841500e218107a6b56a51efdc2c77e77de254d8a44ecb180')
+
+build() {
+	# Build type None uses makepkg's CFLAGS. Upstream still adds -O3 to every non-Debug build.
+	cmake -B build -S "${pkgname}-${pkgver}" -G Ninja -W no-dev \
+		-DCMAKE_BUILD_TYPE=None \
+		-DCMAKE_INSTALL_PREFIX=/usr
+	cmake --build build
+}
+
+package() {
+	DESTDIR="${pkgdir}" cmake --install build
+	install -Dm644 "${pkgname}-${pkgver}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+}
