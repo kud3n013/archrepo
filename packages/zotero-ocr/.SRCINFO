@@ -1,6 +1,6 @@
 pkgbase = zotero-ocr
 	pkgdesc = Zotero Plugin for OCR (Optical Character Recognition)
-	pkgver = 0.9.7
+	pkgver = 0.9.7.1
 	pkgrel = 1
 	url = https://github.com/UB-Mannheim/zotero-ocr
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = zotero-ocr
 	conflicts = zotero-extension-ocr
 	options = !strip
 	options = !debug
-	source = zotero-ocr-0.9.7.xpi::https://github.com/UB-Mannheim/zotero-ocr/releases/download/0.9.7/zotero-ocr-0.9.7.xpi
-	sha256sums = 89da10d26977a5e316d1264b31bf934fc7e72c02786a796a28f45d8d705aae38
+	source = zotero-ocr-0.9.7.1.xpi::https://github.com/UB-Mannheim/zotero-ocr/releases/download/0.9.7.1/zotero-ocr-0.9.7.1.xpi
+	sha256sums = a43a7e16ef6c1f188dded6685692d019771b6abe1361271d5a168449f9500fbe
 
 pkgname = zotero-ocr

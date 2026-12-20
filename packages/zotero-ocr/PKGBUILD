@@ -3,7 +3,7 @@
 pkgname=zotero-ocr
 _pkgname=zotero-ocr
 _ext_id="zotero-ocr@bib.uni-mannheim.de"
-pkgver=0.9.7
+pkgver=0.9.7.1
 pkgrel=1
 pkgdesc="Zotero Plugin for OCR (Optical Character Recognition)"
 arch=('any')
@@ -17,7 +17,7 @@ options=('!strip' '!debug')
 source=(
   "${pkgname}-${pkgver}.xpi::https://github.com/UB-Mannheim/${_pkgname}/releases/download/${pkgver}/${_pkgname}-${pkgver}.xpi"
 )
-sha256sums=('89da10d26977a5e316d1264b31bf934fc7e72c02786a796a28f45d8d705aae38')
+sha256sums=('a43a7e16ef6c1f188dded6685692d019771b6abe1361271d5a168449f9500fbe')
 
 prepare() {
   cp -f "${pkgname}-${pkgver}.xpi" "${_ext_id}.xpi"
