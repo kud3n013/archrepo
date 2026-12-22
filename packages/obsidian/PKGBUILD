@@ -4,8 +4,8 @@
 
 _pkgname=obsidian
 pkgname=obsidian
-pkgver=1.15.1
-pkgrel=2
+pkgver=1.16.2
+pkgrel=1
 pkgdesc="A powerful knowledge base that works on top of a local folder of plain text Markdown files (Official binary package with bundled Electron & CLI)"
 arch=('x86_64')
 url="https://obsidian.md"
@@ -51,7 +51,7 @@ source=(
     "patch-cli-register.js"
 )
 
-sha256sums=('f77b6dfc8c040214f2febad2b1b9b051b6a838a47b0f4fb90a31cfcb79b8fcec'
+sha256sums=('e9423adc37eda5fd60abb335a4c3b5e008c204ec90dfb59b7ab68dc557bcaeaf'
             'b3d3828b5f89bfc0e9a0215dafdb1a9bfeae6d7d5618e144e1c836308769eaa3'
             '375696ffd5da0dfb1fd688b19cf498d9fc49bae67f8a60219201e21b609690d2'
             '37603b321aab2d1dfaee79e70adb6aebceb4bf5c8a1e2fdc7c09109b2dbabc9d'
