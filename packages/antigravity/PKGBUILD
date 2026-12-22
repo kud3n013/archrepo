@@ -7,9 +7,9 @@
 # antigravity-bootstrap.js); no upstream file is edited.
 
 pkgname=antigravity
-pkgver=2.42.0
-_build=6194469217894400
-pkgrel=2
+pkgver=2.43.0
+_build=5263520628080640
+pkgrel=1
 pkgdesc="Google Antigravity agentic development platform, with native title bar and system theme sync"
 arch=('x86_64')
 url="https://antigravity.google"
@@ -70,7 +70,7 @@ source=(
     "patch-asar.js"
     "${pkgname}-bootstrap.js"
 )
-sha256sums=('3d676365baf5620584ddd81e14f25b62d6886f8dd75305ec06d2827cbf8987b2'
+sha256sums=('33bbb3033bc1eb97157d122200b7a6bfdf0b5fc50e0e55c5a3eca4b197f3b1f6'
             '63fc09aa60d4bfc77c64721235742f898a88e620eb014aa31f0ab831b4212b4c'
             'e7d4c5037fc890f36d0f509082d9b37c23ee6d8736aee577916cd7b8db513dfe'
             '3b8a34c23dd2eee627ad73c35f5262d00011a96e24f12966c64be7c4a6edeb8b'
