@@ -1,11 +1,15 @@
 # Maintainer: archrepo CI <ci@archrepo>
 # Upstream: https://www.cursor.com
 
+# The official .deb, rearranged for Arch. A bootstrap makes the app use the window
+# manager's title bar (see cursor-bootstrap.js). The only upstream file changed for
+# it is resources/app/package.json, whose "main" points at the bootstrap.
+
 _pkgname=cursor
 pkgname=cursor
 pkgver=3.36.4
 _commithash=5bc9968f8fd296fb222e9752a5194c9ae05aa76c
-pkgrel=1
+pkgrel=2
 pkgdesc="AI-first code editor built for pair programming with artificial intelligence (official binary release)"
 arch=('x86_64')
 url="https://www.cursor.com"
@@ -16,6 +20,7 @@ replaces=("${pkgname}-bin")
 backup=("etc/${pkgname}-flags.conf")
 install=${pkgname}.install
 options=(!strip !debug)
+makedepends=('nodejs')
 
 depends=(
     'alsa-lib'
@@ -60,20 +65,31 @@ source=(
     "${pkgname}-flags.conf"
     "${pkgname}.desktop"
     "${pkgname}-url-handler.desktop"
+    "patch-titlebar.js"
+    "${pkgname}-bootstrap.js"
 )
 
 noextract=("${pkgname}_${pkgver}_amd64.deb")
 
 sha256sums=('d2a02b428b7b0ec73a6b3910dd07a67d884ed2a0837e8b4816ddbce8478e63b3'
             '5cfbfad6b119e8b93838561af94764b6abd0c8a5d1c984b8069bd4310e81dbc9'
-            '14aa994c5a9d6bf3bad36b3e3fe5bee0cec5b50896ee6717c3f2314bf4e2ca9d'
+            '7cdc4882b82b67d592a8ace6ee5f64bb804f78330cfa868fae5e1330b212fe61'
             'a53bc5fda2600031fe6a101ef2c3f158f87892528d06804442b24aef04b1939f'
-            '3bc1ff3dc782de1eb3b8b2d1a5e2d879fbe4447396f8dc734001474d70ec8a02')
+            '3bc1ff3dc782de1eb3b8b2d1a5e2d879fbe4447396f8dc734001474d70ec8a02'
+            'b418fc56c9df43388a36907e68f7c4b60787718e20989ff0c0b28b796b7d9730'
+            '2de738d7923cad390348ab97b66362a9c47906dc793826f6068b1fc03cdcfb62')
 
 prepare() {
     cd "${srcdir}"
     bsdtar -xf "${pkgname}_${pkgver}_amd64.deb" data.tar.xz
+    # Start from a clean tree, or a second prepare() would find it already patched.
+    rm -rf usr
     bsdtar -xf data.tar.xz
+
+    # Native title bar.
+    local _app="usr/share/cursor/resources/app"
+    node patch-titlebar.js "${_app}" "${pkgname}-bootstrap.js"
+    node --check "${_app}/archrepo-bootstrap.js"
 }
 
 package() {

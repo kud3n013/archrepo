@@ -1,7 +1,7 @@
 pkgbase = antigravity
 	pkgdesc = Google Antigravity agentic development platform, with native title bar and system theme sync
 	pkgver = 2.43.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://antigravity.google
 	arch = x86_64
 	license = LicenseRef-Google-Antigravity
@@ -53,7 +53,7 @@ pkgbase = antigravity
 	sha256sums = 63fc09aa60d4bfc77c64721235742f898a88e620eb014aa31f0ab831b4212b4c
 	sha256sums = e7d4c5037fc890f36d0f509082d9b37c23ee6d8736aee577916cd7b8db513dfe
 	sha256sums = 3b8a34c23dd2eee627ad73c35f5262d00011a96e24f12966c64be7c4a6edeb8b
-	sha256sums = 9316e553cf2a9ffa10c370d6c00c7246d37fffc3fb3a3711341d7711138259c2
-	sha256sums = 6027053886ca9ff5a87de6675faf00092751e8fa97af4a5f6155696557bee6e8
+	sha256sums = c10c8d0f5a029674f236fded35bff5515b3a0217997a344c94f2c9001e8763a1
+	sha256sums = 9ebfc94f1047f1d8692d10087a02b107738c64bb77cdfd0261fdaebfba6c793d
 
 pkgname = antigravity

@@ -1,9 +1,10 @@
 // patch-asar.js <extracted app.asar dir> <antigravity-bootstrap.js>
 //
 // Adds the bootstrap to an extracted app.asar and points package.json "main" at it.
-// It fails if the entry point is missing, the tree is already patched, or the
-// template placeholder is not found exactly once. A version bump that changes the
-// layout then breaks the build instead of shipping a window that silently misbehaves.
+// It fails if the entry point is missing, the tree is already patched, the template
+// placeholder is not found exactly once, or upstream's window button module changed. A
+// version bump that changes these then breaks the build instead of shipping a window
+// that silently misbehaves.
 "use strict";
 
 const fs = require("fs");
@@ -11,6 +12,14 @@ const path = require("path");
 
 const BOOTSTRAP_NAME = "archrepo-bootstrap.js";
 const PLACEHOLDER = '"__ORIGINAL_MAIN__"';
+
+// File next to the entry point -> text the bootstrap depends on.
+const MARKERS = [
+  ["customWindowControls.js", "exports.CUSTOM_WINDOW_CONTROLS_ARG = '--agy-custom-window-controls=1'"],
+  ["customWindowControls.js", "exports.windowControlsHtml = windowControlsHtml"],
+  ["preload.js", "const CUSTOM_WINDOW_CONTROLS_ARG = '--agy-custom-window-controls=1'"],
+  ["utils.js", "customWindowControls_1.CUSTOM_WINDOW_CONTROLS_ARG"],
+];
 
 function fail(message) {
   console.error(`patch-asar: ${message}`);
@@ -34,6 +43,13 @@ if (original === BOOTSTRAP_NAME) {
 }
 if (!fs.existsSync(path.join(appDir, original))) {
   fail(`main entry not found: ${original}`);
+}
+
+for (const [file, text] of MARKERS) {
+  const target = path.join(appDir, path.dirname(original), file);
+  if (!fs.existsSync(target) || !fs.readFileSync(target, "utf8").includes(text)) {
+    fail(`${file} no longer contains ${text}`);
+  }
 }
 
 const source = fs.readFileSync(template, "utf8");

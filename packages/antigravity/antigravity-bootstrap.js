@@ -1,11 +1,12 @@
 // Linux desktop integration for Google Antigravity.
 //
-// Upstream creates its windows frameless with a Window Controls Overlay and draws
-// its own menu bar (Antigravity / File / View / Window) inside the page. This file
-// runs before the app's entry point, from app.asar, and on Linux:
+// Upstream creates its windows frameless and draws its own menu bar (Antigravity /
+// File / View / Window) and minimize, maximize and close buttons inside the page.
+// This file runs before the app's entry point, from app.asar, and on Linux:
 //
 //   1. gives app windows the window manager's frame (the in-page menu bar stays),
-//   2. keeps the window background in step with the system light/dark setting.
+//   2. stops the page from drawing its own window buttons,
+//   3. keeps the window background in step with the system light/dark setting.
 //
 // No upstream file is modified. patch-asar.js writes this file into app.asar and
 // fills in the original entry point.
@@ -40,15 +41,19 @@ function systemBackground(nativeTheme) {
   return nativeTheme.shouldUseDarkColors ? BACKGROUND.dark : BACKGROUND.light;
 }
 
-// Upstream's native frame is Windows-only through titleBarOverlay; on Linux the page
-// would otherwise draw a frameless window with Chromium's overlay controls.
-function withNativeFrame(options, nativeTheme) {
+function withNativeFrame(options) {
   const { titleBarStyle, titleBarOverlay, trafficLightPosition, ...rest } = options;
-  const framed = { ...rest, frame: true, autoHideMenuBar: true };
-  if (followsSystemTheme()) {
-    framed.backgroundColor = systemBackground(nativeTheme);
-  }
-  return framed;
+  return { ...rest, frame: true, autoHideMenuBar: true };
+}
+
+// Upstream decides here whether the page draws window buttons (dist/customWindowControls.js).
+// Windows get a switch that the page's preload script compares with its own copy, so any
+// other value turns the buttons off. The loading and "disconnected" screens get their
+// buttons as markup instead. patch-asar.js checks that both names still exist.
+function removePageControls() {
+  const controls = appModule("customWindowControls");
+  controls.CUSTOM_WINDOW_CONTROLS_ARG = "--agy-custom-window-controls=0";
+  controls.windowControlsHtml = () => ({ style: "", markup: "" });
 }
 
 let patchedElectron = null;
@@ -57,21 +62,43 @@ function patchElectron(electron) {
   if (patchedElectron) {
     return patchedElectron;
   }
-  const { BrowserWindow, nativeTheme } = electron;
+  const { BaseWindow, BrowserWindow, nativeTheme } = electron;
 
-  // A subclass, not a wrapper, so statics and instanceof keep working.
-  class FramedBrowserWindow extends BrowserWindow {
+  // Subclasses, not wrappers, so statics and instanceof keep working.
+  //
+  // The main window is a BaseWindow holding web views. Its page sends the background
+  // color to upstream's main process, so only the frame changes here.
+  class FramedBaseWindow extends BaseWindow {
     constructor(options = {}) {
-      super(options.frame === false ? options : withNativeFrame(options, nativeTheme));
+      super(options.frame === false ? options : withNativeFrame(options));
     }
 
     // Only meaningful with a Window Controls Overlay.
     setTitleBarOverlay() {}
   }
+
+  // SSH windows and dialogs.
+  class FramedBrowserWindow extends BrowserWindow {
+    constructor(options = {}) {
+      if (options.frame === false) {
+        super(options);
+        return;
+      }
+      const framed = withNativeFrame(options);
+      if (followsSystemTheme()) {
+        framed.backgroundColor = systemBackground(nativeTheme);
+      }
+      super(framed);
+    }
+
+    setTitleBarOverlay() {}
+  }
+
   // Electron's getAllWindows() and getFocusedWindow() keep only windows whose
   // constructor is named "BrowserWindow". Without this they return nothing, and
   // upstream's tray "Open" and IPC handlers stop finding the window.
   Object.defineProperty(FramedBrowserWindow, "name", { value: "BrowserWindow" });
+  Object.defineProperty(FramedBaseWindow, "name", { value: "BaseWindow" });
 
   // The page follows the desktop theme by itself: Chromium reads the XDG portal's
   // color-scheme and updates prefers-color-scheme live. The window background is
@@ -87,6 +114,7 @@ function patchElectron(electron) {
   });
 
   patchedElectron = Object.create(electron, {
+    BaseWindow: { value: FramedBaseWindow, enumerable: true },
     BrowserWindow: { value: FramedBrowserWindow, enumerable: true },
   });
   return patchedElectron;
@@ -99,6 +127,7 @@ if (process.platform === "linux" && process.env.ANTIGRAVITY_CSD !== "1") {
     const loaded = load.apply(this, arguments);
     return request === "electron" ? patchElectron(loaded) : loaded;
   };
+  removePageControls();
 }
 
 require(path.join(__dirname, ORIGINAL_MAIN));

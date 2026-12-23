@@ -1,7 +1,7 @@
 # Google Antigravity (`antigravity`)
 
 [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-2.22.0--2-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![version](https://img.shields.io/badge/version-2.43.0--2-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#modifications-in-archrepo)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://antigravity.google)
 
@@ -22,7 +22,7 @@ sudo pacman -S antigravity
 | Attribute | Value |
 |---|---|
 | **Package Name** | `antigravity` |
-| **Current Version** | `2.22.0-2` |
+| **Current Version** | `2.43.0-2` |
 | **Package Type** | **Modified** |
 | **Upstream Project** | [Google Antigravity](https://antigravity.google) |
 | **Install Path** | `/opt/antigravity` |
@@ -32,13 +32,13 @@ sudo pacman -S antigravity
 
 ## Modifications in `archrepo`
 
-No upstream file is edited. `patch-asar.js` adds `antigravity-bootstrap.js` to `app.asar` and points `package.json`'s `main` at it; the bootstrap then loads the original `dist/main.js`. The build fails if the entry point moves or if `app.asar.unpacked` comes out different from upstream's.
+No upstream file is edited. `patch-asar.js` adds `antigravity-bootstrap.js` to `app.asar` and points `package.json`'s `main` at it; the bootstrap then loads the original `dist/main.js`. The build fails if the entry point moves, if upstream's window button code changes, or if `app.asar.unpacked` comes out different from upstream's.
 
 On Linux the bootstrap:
 
-- **Title bar.** App windows get the window manager's frame instead of upstream's frameless window with Chromium's overlay buttons.
+- **Title bar.** App windows get the window manager's frame instead of upstream's frameless window, and the page no longer draws its own minimize, maximize and close buttons.
 - **Menu.** The app's own in-page menu bar is kept as upstream draws it.
-- **Theme.** The page already follows the desktop: Electron 44 reads the XDG portal's `color-scheme` and updates `prefers-color-scheme` live. When the app's theme is set to follow the system (the default), the window background is kept in step too, so resizing shows no wrong-colored strip.
+- **Theme.** The page already follows the desktop: Electron 44 reads the XDG portal's `color-scheme` and updates `prefers-color-scheme` live. The main window's background color comes from the page. For SSH windows and dialogs the bootstrap keeps it in step when the app's theme is set to follow the system (the default).
 
 The launcher (`antigravity.sh`):
 
@@ -64,7 +64,7 @@ Environment variables:
 
 | Variable | Effect |
 |---|---|
-| `ANTIGRAVITY_CSD=1` | Keep upstream's frameless window |
+| `ANTIGRAVITY_CSD=1` | Keep upstream's frameless window and in-page buttons |
 
 ---
 
