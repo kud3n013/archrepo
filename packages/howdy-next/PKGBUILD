@@ -3,7 +3,7 @@
 
 pkgname=howdy-next
 _pkgname=howdy-next
-pkgver=3.5.0
+pkgver=3.5.1
 pkgrel=1
 pkgdesc="C++ rewrite of Howdy facial-recognition authentication on Linux (patched: no OpenCV WARN spam)"
 arch=('x86_64')
@@ -46,7 +46,7 @@ source=(
 	# archrepo
 	"0001-fix-opencv-suppress-noisy-dnn-warnings.patch"
 )
-sha256sums=('54d8830f51d947636e4d30aa02503072181dce376f750bd30d4a33d6a62bc0e4'
+sha256sums=('355257c79790be431f0d98124d5a434383989b468d2adab4e5d71e8f27b64abe'
             '3757c297b916b1fa3f9881781812c9fd8d574a8364fe5826ee38faa83cc7964e'
             '91b59d282bb5df34b083e18d3b09e7f783c36f287c0724246ff73dc0e62cc792')
 
