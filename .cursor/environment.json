@@ -1,0 +1,9 @@
+{
+  "name": "archrepo Arch Linux",
+  "user": "builder",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "install": "command -v makepkg >/dev/null && command -v updpkgsums >/dev/null && command -v vercmp >/dev/null && command -v node >/dev/null && command -v asar >/dev/null && command -v kwin_wayland >/dev/null"
+}
