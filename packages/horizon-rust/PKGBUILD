@@ -8,7 +8,7 @@
 # the desktop entries, icons and licenses come from the repository at the same tag.
 
 pkgname=horizon-rust
-pkgver=0.2.114
+pkgver=0.2.115
 pkgrel=1
 pkgdesc="Launcher for Horizon, Minecraft: Java Edition rewritten in Rust"
 arch=('x86_64')
@@ -60,9 +60,9 @@ for _s in "${_sizes[@]}"; do
     source+=("${pkgname}-${pkgver}-horizon-${_s}.png::${_raw}/packaging/icons/hicolor/${_s}/apps/horizon.png")
 done
 source+=("horizon-launcher.sh")
-sha256sums=('a3881cb00cbfeca1e2b7723d8f7b9993589496085510432ebe0bc404a759e5fc'
-            '436447e5ce86e144d744cf8f0e57aaeb2fe7f16e35cf62f4a3c7a56b0b0ddf31'
-            'f0121d7dbed19084e799d6628628115b4e7140f984e078c058ddc35c179b7518'
+sha256sums=('c822d04af759dd2caa9868f832b9484deee9fac4c887b2fdb6652b3cb59e0cfd'
+            '5eae71e2917033db6841a604ec9a061386b279fd37cc978c12a2a0a0a2c555b4'
+            'a4a8b47cb01e4d48287a9d0bbde5144ce0e1da407d687f7176de5c60f56db71f'
             'a491b0409de749041b92677686c180ce67a511896de999839ace73a6f9e7ccf0'
             '0b60b28d153796544720e9d68df0997b6289ca2db67359102d2b8e61e57f455e'
             '2a8c0871ae8a1fc4d3be47c8ce187ee5411d9553da241411ddd7e75c61373eb3'
