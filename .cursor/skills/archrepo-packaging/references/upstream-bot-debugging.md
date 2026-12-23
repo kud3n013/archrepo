@@ -10,7 +10,7 @@ Pipeline: `upstream-watch.yml` (scheduled/dispatched, long-running, sweeps every
 5. Open bump PR for that version (`gh pr list --head bump/<pkg>`): the build ran and failed; the watcher retries only after RETRY_HOURS of PR inactivity. Read the PR's build log.
 
 ## Ghost build runs
-- Try `gh run cancel <id>`, then `gh api -X POST repos/<o>/<r>/actions/runs/<id>/force-cancel`, then `gh api -X DELETE .../runs/<id>`. A job-less ghost can refuse all three (409 / 403).
+- Supervised sessions only: try `gh run cancel <id>`, then `gh api -X POST repos/<o>/<r>/actions/runs/<id>/force-cancel`, then `gh api -X DELETE .../runs/<id>`. A job-less ghost can refuse all three (409 / 403). Unattended runs report the stuck run and do not cancel or dispatch workflows.
 - The durable fix is in `upstream-watch.sh` `build_active()`: ignore runs whose `createdAt` is older than `STALE_HOURS` (default 12; jobs time out at 6h, so such a run can't be a real build) and print a `::warning::` naming them. Check whether that guard is already there before adding it.
 - Verify locally without dispatching: `DRY_RUN=1 PACKAGES=<pkg> GITHUB_TOKEN=$(gh auth token) bash .github/scripts/upstream-watch.sh` — expect the stale-run warning plus `DRY_RUN: would run: gh workflow run build.yml ...`.
-- A watcher run already in progress keeps the script it checked out; a pushed fix takes effect on the next watcher run. Offer a manual `gh workflow run build.yml -f package='<pkg>' -f check_upstream=true` for an immediate update. Workflow dispatches and pushes are remote side effects: ask first.
+- A watcher run already in progress keeps the script it checked out; a pushed fix takes effect on the next watcher run. Supervised sessions only: a manual `gh workflow run build.yml -f package='<pkg>' -f check_upstream=true` for an immediate update, and only after asking. Unattended runs never dispatch workflows, merge, or push to `main`; they open a `fix/<pkg>-<version>` PR and stop.
