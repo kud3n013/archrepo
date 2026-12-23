@@ -17,4 +17,4 @@ Use for anything compiled in `build()` instead of repacking a release asset. Sib
 
 ## Smoke test
 - CLI: run `pkg/<pkg>/usr/bin/<bin> --help` (many C++ tools have no `--version`).
-- Wayland GUI against the user's live session: the agent shell has no session env, so `export WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/$(id -u)` (check `ls /run/user/$(id -u)` for the socket name) and run a non-interactive mode, e.g. `hyprscreenshot --all --stdout > $TMPDIR/x.png; file $TMPDIR/x.png`. Delete any capture of the user's screen without viewing it.
+- Maintainer machine only: Wayland GUI against the user's live session. The agent shell has no session env, so `export WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/$(id -u)` (check `ls /run/user/$(id -u)` for the socket name) and run a non-interactive mode, e.g. `hyprscreenshot --all --stdout > $TMPDIR/x.png; file $TMPDIR/x.png`. Delete any capture of the user's screen without viewing it. A cloud VM has no live session; use references/headless-gui-verification.md, or mark the PR `[not runtime-tested]`.
