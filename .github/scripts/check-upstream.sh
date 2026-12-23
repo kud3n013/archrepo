@@ -433,11 +433,15 @@ case "$CHECK" in
     # Launcher releases are tagged launcher@X.Y.Z and never marked latest (the game's
     # Nightlies fill /releases), so the tags are listed with git instead. The older
     # launcher-vX.Y.Z series (up to launcher-v0.9.0) is left out: it sorts above 0.2.x.
-    # The release is created with its tag, so a tag implies the tarball is published.
+    # The tag can precede the release by over an hour (0.2.117), so a version is taken
+    # only once the tarball the PKGBUILD downloads is published.
     if [ -n "$UPSTREAM" ]; then
       TAG=$(git ls-remote --tags --refs "https://github.com/${UPSTREAM}.git" 'launcher@*' 2>/dev/null | \
         grep -oP 'refs/tags/launcher@\K[0-9]+(\.[0-9]+)+$' | sort -V | tail -n 1 || true)
-      [ -n "$TAG" ] && LATEST="$TAG"
+      if [ -n "$TAG" ] && curl -sfIL -m 30 -o /dev/null \
+        "https://github.com/${UPSTREAM}/releases/download/launcher%40${TAG}/horizon-launcher-linux-x86_64.tar.gz"; then
+        LATEST="$TAG"
+      fi
     fi
     ;;
 
