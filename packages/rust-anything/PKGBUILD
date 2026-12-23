@@ -3,7 +3,7 @@
 # AUR Reference: https://aur.archlinux.org/packages/rust-anything-bin
 
 pkgname=rust-anything
-pkgver=6.3.0
+pkgver=6.4.0
 pkgrel=1
 pkgdesc="Migrate an app to Rust one piece at a time, checked against the original's recorded behavior"
 arch=('x86_64')
@@ -35,7 +35,7 @@ replaces=('rust-anything-bin')
 options=(!strip !debug)
 _asset="${pkgname}-v${pkgver}-${CARCH}-unknown-linux-gnu"
 source=("${_asset}.tar.gz::${url}/releases/download/v${pkgver}/${_asset}.tar.gz")
-sha256sums=('5222c9e87721f2cbe0a1c60b402c1127ecfac03551133c30d3ed3f62a78b6b46')
+sha256sums=('bbf569b887b68f2d213bddf6865c844d3970a5fe105dd3f52177f82f7c9284ad')
 
 package() {
     cd "${srcdir}/${_asset}"

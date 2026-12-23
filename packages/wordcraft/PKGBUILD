@@ -3,7 +3,7 @@
 # AUR Reference: https://aur.archlinux.org/packages/wordcraft-bin
 
 pkgname=wordcraft
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="WordCraft, an open-source word processor (Word alternative) from the ArtCraft suite"
 arch=('x86_64')
@@ -21,7 +21,7 @@ conflicts=('wordcraft-bin' 'wordcraft-git')
 replaces=('wordcraft-bin')
 options=(!strip !debug)
 source=("${pkgname}-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('c2528a92a18eed37bd19439323cf86fb67d05088b5c9ef925a5105c2e9b5dde7')
+sha256sums=('44e619c10939af38dc94b10a5092f3d427899b1dafad6119a5b82aea800d6293')
 
 package() {
     local _root="${srcdir}/${pkgname}-${pkgver}-linux-x86_64"
