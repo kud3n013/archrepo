@@ -12,7 +12,7 @@ license=('GPL-3.0-or-later')
 depends=(
 	'acl'
 	'curl>=7.85.0'
-	'glibc>=2.34'
+	'glibc>=2.36'
 	'libevdev'
 	'libinih>=59'
 	'openssl'
@@ -48,7 +48,7 @@ source=(
 )
 sha256sums=('355257c79790be431f0d98124d5a434383989b468d2adab4e5d71e8f27b64abe'
             '3757c297b916b1fa3f9881781812c9fd8d574a8364fe5826ee38faa83cc7964e'
-            '91b59d282bb5df34b083e18d3b09e7f783c36f287c0724246ff73dc0e62cc792')
+            'b65562eab7da12d30fc36b4974655d62c878cf792ad17bacbde057eb2134bc39')
 
 prepare() {
 	cd "$srcdir/howdy-next-$pkgver"

@@ -1,95 +1,58 @@
-diff --git a/howdy/CMakeLists.txt b/howdy/CMakeLists.txt
-index d0763a1..5661715 100644
---- a/howdy/CMakeLists.txt
-+++ b/howdy/CMakeLists.txt
-@@ -253,7 +253,7 @@ target_link_libraries(
+--- a/bin/howdy/CMakeLists.txt
++++ b/bin/howdy/CMakeLists.txt
+@@ -3,5 +3,5 @@
  
- add_executable(howdy_compare src/bin/compare.cpp)
- howdy_configure_native_target(howdy_compare)
--target_link_libraries(howdy_compare PRIVATE howdy_compare_entrypoint)
-+target_link_libraries(howdy_compare PRIVATE howdy_compare_entrypoint howdy_opencv)
+ add_executable(howdy main.cpp)
+ howdy_configure_common_target(howdy)
+-target_link_libraries(howdy PRIVATE howdy_cli howdy_app)
++target_link_libraries(howdy PRIVATE howdy_cli howdy_app howdy_opencv)
+ howdy_install(TARGETS howdy RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+--- a/bin/howdy/main.cpp
++++ b/bin/howdy/main.cpp
+@@ -1,8 +1,11 @@
+ #include "app/howdy.hpp"
+ #include "cli/command_table.hpp"
+ 
++#include <opencv2/core/utils/logger.hpp>
++
+ // app dispatches and cli implements the commands; only this composition sees both.
+ auto main(int argc, char **argv) -> int {
++	cv::utils::logging::setLogLevel(cv::utils::logging::LOG_LEVEL_ERROR);
+ 	return howdy::native::RunHowdyEntrypoint(argc, argv, [](int count, char **values) -> int {
+ 		return howdy::native::HowdyMainWithDependencies(
+ 		    count, values,
+--- a/bin/howdy_compare/CMakeLists.txt
++++ b/bin/howdy_compare/CMakeLists.txt
+@@ -3,7 +3,7 @@
+ 
+ add_executable(howdy_compare main.cpp)
+ howdy_configure_common_target(howdy_compare)
+-target_link_libraries(howdy_compare PRIVATE howdy_compare_core)
++target_link_libraries(howdy_compare PRIVATE howdy_compare_core howdy_opencv)
  set_target_properties(howdy_compare PROPERTIES OUTPUT_NAME "howdy-compare")
  howdy_install(
   TARGETS howdy_compare
-@@ -366,7 +366,7 @@ target_link_libraries(
+--- a/bin/howdy_compare/main.cpp
++++ b/bin/howdy_compare/main.cpp
+@@ -2,9 +2,11 @@
  
- add_executable(howdy src/bin/howdy_main.cpp)
- howdy_configure_native_target(howdy)
--target_link_libraries(howdy PRIVATE howdy_cli)
-+target_link_libraries(howdy PRIVATE howdy_cli howdy_opencv)
- howdy_install(TARGETS howdy RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+ #include <cstdlib>
  
- include(cmake/docs.cmake)
-diff --git a/howdy/src/bin/compare.cpp b/howdy/src/bin/compare.cpp
-index b48fcfc..f132585 100644
---- a/howdy/src/bin/compare.cpp
-+++ b/howdy/src/bin/compare.cpp
-@@ -1,10 +1,12 @@
- #include "compare/entrypoint.hpp"
- 
- #include <unistd.h>
 +#include <opencv2/core/utils/logger.hpp>
- 
  #include <sys/types.h>
  
  auto main(int argc, char **argv) -> int {
 +	cv::utils::logging::setLogLevel(cv::utils::logging::LOG_LEVEL_ERROR);
  	// RunCompareEntrypoint flushes the output and then reports the verdict PAM may rely on as its
  	// last step. Skip static teardown, which could still end compare abnormally after that.
- 	_exit(howdy::native::RunCompareEntrypoint(argc, argv, static_cast<uid_t>(0)));
-diff --git a/howdy/src/bin/howdy_main.cpp b/howdy/src/bin/howdy_main.cpp
-index 7d76589..3429a12 100644
---- a/howdy/src/bin/howdy_main.cpp
-+++ b/howdy/src/bin/howdy_main.cpp
-@@ -1,6 +1,8 @@
- #include "app/howdy.hpp"
- #include "app/howdy_entrypoint.hpp"
-+#include <opencv2/core/utils/logger.hpp>
- 
- auto main(int argc, char **argv) -> int {
-+	cv::utils::logging::setLogLevel(cv::utils::logging::LOG_LEVEL_ERROR);
- 	return howdy::native::RunHowdyEntrypoint(argc, argv, HowdyMain);
- }
-diff --git a/howdy/src/vision/face_model.cpp b/howdy/src/vision/face_model.cpp
-index 2eddb6c..f0e2082 100644
---- a/howdy/src/vision/face_model.cpp
-+++ b/howdy/src/vision/face_model.cpp
-@@ -22,6 +22,7 @@
- #include <opencv2/core/exception.hpp>
- #include <opencv2/core/hal/interface.h>
- #include <opencv2/core/mat.hpp>
-+#include <opencv2/core/utils/logger.hpp>
- #include <opencv2/core/types.hpp>
- #include <opencv2/imgproc.hpp>
- #include <opencv2/objdetect/face.hpp>
-@@ -71,10 +72,12 @@ namespace howdy::native {
- 		backend_->create_detector = [](const std::string &path, const cv::Size &size,
- 		                               float score_threshold, float nms_threshold,
- 		                               int top_k) -> cv::Ptr<cv::FaceDetectorYN> {
-+			cv::utils::logging::setLogLevel(cv::utils::logging::LOG_LEVEL_ERROR);
- 			return cv::FaceDetectorYN::create(path, "", size, score_threshold, nms_threshold,
- 			                                  top_k);
- 		};
- 		backend_->create_recognizer = [](const std::string &path) -> cv::Ptr<cv::FaceRecognizerSF> {
-+			cv::utils::logging::setLogLevel(cv::utils::logging::LOG_LEVEL_ERROR);
- 			return cv::FaceRecognizerSF::create(path, "");
- 		};
- 		Initialize(config);
-diff --git a/howdy/src/vision/face_model/environment.cpp b/howdy/src/vision/face_model/environment.cpp
-index 144568e..80f7f40 100644
---- a/howdy/src/vision/face_model/environment.cpp
-+++ b/howdy/src/vision/face_model/environment.cpp
-@@ -97,11 +97,13 @@ namespace howdy::native {
+ 	std::_Exit(howdy::native::RunCompareEntrypoint(argc, argv, static_cast<uid_t>(0)));
+--- a/src/vision/src/face_model/environment.cpp
++++ b/src/vision/src/face_model/environment.cpp
+@@ -99,6 +99,7 @@
  
  	auto ConfigureFaceModelEnvironment() -> bool {
  		InstallOpenCvLogFilter();
 +		cv::utils::logging::setLogLevel(cv::utils::logging::LOG_LEVEL_ERROR);
  		// Avoid environment mutation when compare has configured it before its worker starts.
- 		const auto *engine = getenv("OPENCV_FORCE_DNN_ENGINE");
- 		if (engine != nullptr && std::string_view(engine) == ForcedDnnEngine()) {
- 			return true;
- 		}
-+		setenv("OPENCV_LOG_LEVEL", "ERROR", 1);
- 		// Pin the intended engine: OpenCV 5.0 would otherwise fall back to the Classic engine,
- 		// and an inherited value could select another engine such as ONNX Runtime.
- 		return setenv("OPENCV_FORCE_DNN_ENGINE", ForcedDnnEngine(), 1) == 0;
+ 		const auto engine = environment::GetEnv("OPENCV_FORCE_DNN_ENGINE");
+ 		if (engine == ForcedDnnEngine()) {

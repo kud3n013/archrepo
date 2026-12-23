@@ -1,7 +1,7 @@
 # Howdy Next (`howdy-next`)
 
 [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-3.4.2--2-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![version](https://img.shields.io/badge/version-3.5.1--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://github.com/nathawatc/howdy-next)
 
@@ -22,7 +22,7 @@ sudo pacman -S howdy-next
 | Attribute | Value |
 |---|---|
 | **Package Name** | `howdy-next` |
-| **Current Version** | `3.4.2-2` |
+| **Current Version** | `3.5.1-1` |
 | **Package Type** | **Modified** |
 | **Build Status** | `passing` |
 | **Upstream Project** | [nathawatc/howdy-next](https://github.com/nathawatc/howdy-next) |
@@ -34,8 +34,7 @@ sudo pacman -S howdy-next
 Howdy Next brings Windows Hello-style infrared facial recognition to Linux, written in native C++ for rapid authentication speeds during `sudo`, lockscreen unlock, and Polkit prompts.
 
 ### Modifications in `archrepo`
-- **Upstream backports for OpenCV 5.1 (`0001-…pkg-config-…`, `0002-…pin-DNN-engine-…`)**: Taken from the AUR `howdy-next` 3.4.2-4. They fail configure on unresolvable pkg-config `Requires` (CMake 4.5), and pin the DNN engine by OpenCV version (5.1 removed the Classic engine and renumbered the enum).
-- **OpenCV DNN Warning Suppression Patch (`0003-fix-opencv-suppress-noisy-dnn-warnings.patch`)**: Upstream Howdy-Next produces persistent `[WARN:0@...] ... dnn ...` log spam on modern OpenCV 5 libraries whenever an authentication prompt is triggered. This patch suppresses irrelevant internal OpenCV debugging messages, keeping terminal output and PAM prompts clean.
+- **OpenCV DNN Warning Suppression Patch (`0001-fix-opencv-suppress-noisy-dnn-warnings.patch`)**: Upstream Howdy-Next produces persistent `[WARN:0@...] ... dnn ...` log spam on modern OpenCV 5 libraries whenever an authentication prompt is triggered. This patch suppresses irrelevant internal OpenCV debugging messages, keeping terminal output and PAM prompts clean.
 - Includes pre-configured Polkit agent helper configuration.
 
 ---
