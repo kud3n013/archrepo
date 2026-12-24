@@ -2,7 +2,7 @@
 # Upstream: https://github.com/aklkbqx/agy-swap
 
 pkgname=agy-swap
-pkgver=3.2.0
+pkgver=3.2.1
 pkgrel=1
 pkgdesc="Switch Antigravity accounts across the CLI and IDE, with quota monitoring"
 arch=('x86_64')
@@ -19,7 +19,7 @@ options=(!strip !debug !lto)
 source=("https://github.com/aklkbqx/agy-swap/releases/download/v${pkgver}/agy-swap_v${pkgver}_linux_amd64"
         "LICENSE-${pkgver}::https://raw.githubusercontent.com/aklkbqx/agy-swap/v${pkgver}/LICENSE"
         "agy-swap.sh")
-sha256sums=('680750ec4c487b6f62aab4c3c8665482ad11eef501f19614fde1d7b9176084cb'
+sha256sums=('a915b2f6b79f9257b291f59b1b6474d86b3683118ccff5b03fce2f0d275b5bbe'
             '7e5ddb7739892dffe83fa58060fc6e717d3b07fdec6d5e66f5090e24d119e18c'
             '03cfb945bf4a9354723fe7e8643c35a870c53c15ae22dc1812a7a3f5689937d7')
 
