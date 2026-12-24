@@ -1,7 +1,7 @@
 pkgbase = cursor
 	pkgdesc = AI-first code editor built for pair programming with artificial intelligence (official binary release)
 	pkgver = 3.36.4
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.cursor.com
 	install = cursor.install
 	arch = x86_64
@@ -57,7 +57,7 @@ pkgbase = cursor
 	sha256sums = 7cdc4882b82b67d592a8ace6ee5f64bb804f78330cfa868fae5e1330b212fe61
 	sha256sums = a53bc5fda2600031fe6a101ef2c3f158f87892528d06804442b24aef04b1939f
 	sha256sums = 3bc1ff3dc782de1eb3b8b2d1a5e2d879fbe4447396f8dc734001474d70ec8a02
-	sha256sums = b418fc56c9df43388a36907e68f7c4b60787718e20989ff0c0b28b796b7d9730
-	sha256sums = 2de738d7923cad390348ab97b66362a9c47906dc793826f6068b1fc03cdcfb62
+	sha256sums = 951caf0c4ed47988d0e187b9c09bba672a5cf048f0694d5b2eefcd50760b39d9
+	sha256sums = 1102457d1e2dcccaab9bfaf0806746656cc7e59300b0e911329b5c0b1c3ee4c7
 
 pkgname = cursor

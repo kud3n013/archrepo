@@ -12,22 +12,30 @@
 // No upstream file is edited apart from "main" in package.json, which
 // patch-titlebar.js points here. It also fills in the original entry point.
 import fs from "node:fs";
-import { createRequire, registerHooks } from "node:module";
+import Module, { createRequire, registerHooks } from "node:module";
 
 const ORIGINAL_MAIN = "__ORIGINAL_MAIN__";
 
-// .window-controls-container is the editor window's (VS Code's title bar), and
-// glass-window-controls is the Agents window's. PKGBUILD checks that both names
-// still exist upstream.
+// .window-controls-container is the editor window's (VS Code's title bar).
+// The Agents window comes in two versions, and the signed-in account decides which
+// one opens: the built-in one (glass-window-controls) or "Molten", a separate app in
+// resources/app/molten (window-controls). patch-titlebar.js checks that all three
+// names still exist upstream.
+//
+// Molten drops the end padding of a header that holds the buttons, so an empty 12px
+// box, its usual padding, keeps the last toolbar icon off the window edge.
 const HIDE_WINDOW_BUTTONS_CSS = `
 .monaco-workbench .part.titlebar .window-controls-container,
-[data-component="glass-window-controls"] { display: none !important; }`;
+[data-component="glass-window-controls"],
+[data-component="window-controls"] > * { display: none !important; }
+[data-component="window-controls"] { box-sizing: border-box !important; width: 12px !important; }`;
 
-// Every window with a title bar goes through one upstream function that sets
-// titleBarStyle "hidden". Windows without it (chrome://gpu, the process explorer)
-// are framed already, and frameless overlays don't set it.
+// The editor and the built-in Agents window set titleBarStyle "hidden". Molten's main
+// window only sets frame: false. The hidden windows Cursor renders images in are
+// frameless too, but they skip the taskbar. Other windows are framed already.
 function hidesTitleBar(options) {
-  return options?.titleBarStyle === "hidden" && !options.transparent;
+  return (options?.titleBarStyle === "hidden" || options?.frame === false)
+    && !options.transparent && !options.skipTaskbar;
 }
 
 function withNativeFrame(options) {
@@ -45,6 +53,15 @@ function patchElectron(electron) {
     }
 
     // Throws on a window without a Window Controls Overlay.
+    setTitleBarOverlay() {}
+  }
+
+  // Molten's main window is a BaseWindow holding web views.
+  class BaseWindow extends electron.BaseWindow {
+    constructor(options = {}) {
+      super(hidesTitleBar(options) ? withNativeFrame(options) : options);
+    }
+
     setTitleBarOverlay() {}
   }
 
@@ -72,12 +89,13 @@ function patchElectron(electron) {
 
   return Object.create(electron, {
     BrowserWindow: { value: BrowserWindow, enumerable: true },
+    BaseWindow: { value: BaseWindow, enumerable: true },
   });
 }
 
 // The app is an ES module, so its `import ... from "electron"` doesn't go through
 // Module._load. A resolve hook sends those imports to a generated module that
-// re-exports the patched object. require("electron") is left alone.
+// re-exports the patched object.
 function redirectElectronImports(patched, names) {
   const key = Symbol.for("archrepo.electron");
   const moduleURL = "archrepo-electron:main";
@@ -101,10 +119,22 @@ function redirectElectronImports(patched, names) {
   });
 }
 
+// Molten is CommonJS and calls require("electron").
+function redirectElectronRequires(patched) {
+  const load = Module._load;
+  Module._load = function (request, ...args) {
+    return request === "electron" || request === "electron/main"
+      ? patched
+      : load.call(this, request, ...args);
+  };
+}
+
 // CURSOR_CSD=1 keeps upstream's frameless windows.
 if (process.platform === "linux" && process.env.CURSOR_CSD !== "1") {
   const electron = createRequire(import.meta.url)("electron");
-  redirectElectronImports(patchElectron(electron), Object.keys(electron).filter((name) => name !== "default"));
+  const patched = patchElectron(electron);
+  redirectElectronImports(patched, Object.keys(electron).filter((name) => name !== "default"));
+  redirectElectronRequires(patched);
 }
 
 await import(new URL(ORIGINAL_MAIN, import.meta.url).href);

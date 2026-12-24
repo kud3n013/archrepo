@@ -9,7 +9,7 @@ _pkgname=cursor
 pkgname=cursor
 pkgver=3.36.4
 _commithash=5bc9968f8fd296fb222e9752a5194c9ae05aa76c
-pkgrel=2
+pkgrel=3
 pkgdesc="AI-first code editor built for pair programming with artificial intelligence (official binary release)"
 arch=('x86_64')
 url="https://www.cursor.com"
@@ -76,8 +76,8 @@ sha256sums=('d2a02b428b7b0ec73a6b3910dd07a67d884ed2a0837e8b4816ddbce8478e63b3'
             '7cdc4882b82b67d592a8ace6ee5f64bb804f78330cfa868fae5e1330b212fe61'
             'a53bc5fda2600031fe6a101ef2c3f158f87892528d06804442b24aef04b1939f'
             '3bc1ff3dc782de1eb3b8b2d1a5e2d879fbe4447396f8dc734001474d70ec8a02'
-            'b418fc56c9df43388a36907e68f7c4b60787718e20989ff0c0b28b796b7d9730'
-            '2de738d7923cad390348ab97b66362a9c47906dc793826f6068b1fc03cdcfb62')
+            '951caf0c4ed47988d0e187b9c09bba672a5cf048f0694d5b2eefcd50760b39d9'
+            '1102457d1e2dcccaab9bfaf0806746656cc7e59300b0e911329b5c0b1c3ee4c7')
 
 prepare() {
     cd "${srcdir}"
