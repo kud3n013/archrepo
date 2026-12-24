@@ -1,7 +1,7 @@
 # Cursor (`cursor`)
 
 [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-3.36.4--2-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![version](https://img.shields.io/badge/version-3.36.4--3-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#desktop-environment-integration)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://www.cursor.com)
 
@@ -22,7 +22,7 @@ sudo pacman -S cursor
 | Attribute | Value |
 |---|---|
 | **Package Name** | `cursor` |
-| **Current Version** | `3.36.4-2` |
+| **Current Version** | `3.36.4-3` |
 | **Package Type** | **Modified** |
 | **Build Status** | `passing` |
 | **Upstream Project** | [Cursor · Download](https://cursor.com/download) |
@@ -34,7 +34,7 @@ sudo pacman -S cursor
 Cursor is an AI-powered code editor based on VS Code, engineered from the ground up for deep AI integration, intelligent autocomplete, conversational codebase indexing, and multi-file editing.
 
 ### Desktop Environment Integration
-- **Title bar**: Windows get the window manager's frame, and the minimize, maximize and close buttons Cursor draws in the page are hidden. This covers the editor, the Agents window and editors moved to their own window. The in-page bar with the menu and layout buttons stays. Cursor treats `"window.titleBarStyle": "native"` as `custom`, so a setting can't do this. No upstream file is edited apart from `main` in `package.json`, which `patch-titlebar.js` points at `cursor-bootstrap.js`; the build fails if upstream changes the code the bootstrap relies on.
+- **Title bar**: Windows get the window manager's frame, and the minimize, maximize and close buttons Cursor draws in the page are hidden. This covers the editor, editors moved to their own window, and both versions of the Agents window: the built-in one and the newer "Molten" one (`resources/app/molten`), which Cursor turns on per account. The in-page bar with the menu and layout buttons stays. Cursor treats `"window.titleBarStyle": "native"` as `custom`, so a setting can't do this. No upstream file is edited apart from `main` in `package.json`, which `patch-titlebar.js` points at `cursor-bootstrap.js`; the build fails if upstream changes the code the bootstrap relies on.
 - **GTK3 Module Pinning (Crash Prevention)**: Pins all `/usr/lib/gtk-3.0/modules/*.so` via `LD_PRELOAD` under KDE Plasma to prevent `dlclose()` unmapping segfaults (Signal 11 `SEGV_ACCERR`) during dynamic theme switches.
 - **Native Wayland**: In any Wayland session, runs on native Wayland (`--ozone-platform-hint=auto` and `--enable-wayland-ime`).
 - **`grok-build`**: The command shipped in the official `.deb`. `grok-build` and `grok-build editor` open the editor. `grok-build agent` runs `cursor-agent` from the `cursor-cli` package instead of downloading a copy into the home directory.

@@ -13,16 +13,29 @@ const path = require("path");
 const BOOTSTRAP_NAME = "archrepo-bootstrap.js";
 const PLACEHOLDER = '"__ORIGINAL_MAIN__"';
 
-// File -> text the bootstrap depends on.
+// File, or directory of .js files with hashed names -> text the bootstrap depends on.
 const MARKERS = [
   ["out/main.js", 'titleBarStyle="hidden"'],
   ["out/vs/workbench/workbench.desktop.main.js", "window-controls-container"],
   ["out/vs/workbench/workbench.glass.main.js", '"data-component":"glass-window-controls"'],
+  ["molten/dist/electron-main/host.cjs", 'require("electron")'],
+  ["molten/dist/electron-main/host.cjs", "{frame:!1,backgroundColor:"],
+  ["molten/dist/renderer/assets", '"data-component":`window-controls`'],
 ];
 
 function fail(message) {
   console.error(`patch-titlebar: ${message}`);
   process.exit(1);
+}
+
+function contains(target, text) {
+  if (!fs.existsSync(target)) {
+    return false;
+  }
+  const files = fs.statSync(target).isDirectory()
+    ? fs.readdirSync(target).filter((name) => name.endsWith(".js")).map((name) => path.join(target, name))
+    : [target];
+  return files.some((file) => fs.readFileSync(file).includes(text));
 }
 
 const [appDir, template] = process.argv.slice(2);
@@ -47,7 +60,7 @@ if (!fs.existsSync(path.join(appDir, original))) {
   fail(`main entry not found: ${original}`);
 }
 for (const [file, text] of MARKERS) {
-  if (!fs.readFileSync(path.join(appDir, file)).includes(text)) {
+  if (!contains(path.join(appDir, file), text)) {
     fail(`${file} no longer contains ${text}`);
   }
 }
