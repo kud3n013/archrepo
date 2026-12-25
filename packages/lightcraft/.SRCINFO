@@ -1,6 +1,6 @@
 pkgbase = lightcraft
 	pkgdesc = LightCraft, an open-source photo library and raw developer (Lightroom alternative) from the ArtCraft suite
-	pkgver = 0.23.0
+	pkgver = 0.24.0
 	pkgrel = 1
 	url = https://github.com/storytold/lightcraft
 	arch = x86_64
@@ -30,9 +30,9 @@ pkgbase = lightcraft
 	replaces = lightcraft-bin
 	options = !strip
 	options = !debug
-	source = lightcraft-0.23.0-linux-x86_64.tar.gz::https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-linux-x86_64.tar.gz
+	source = lightcraft-0.24.0-linux-x86_64.tar.gz::https://github.com/storytold/lightcraft/releases/download/v0.24.0/lightcraft-0.24.0-linux-x86_64.tar.gz
 	source = lightcraft.sh
-	sha256sums = 228e148d98f8efc39ff762b5266d44aea65a302778018f871b617c5ce017f16b
+	sha256sums = d350154b80d9f28b03f3f7df3d3d252c425a5934005fcee23aed6d1609739f87
 	sha256sums = ddce65463b1f6f6fef59435a909d8e42de930580374d5b93017830feb6a3ebc9
 
 pkgname = lightcraft
