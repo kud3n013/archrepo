@@ -509,6 +509,8 @@ jobs:
           fi
           for asset in $(gh release view packages --json assets --jq '.assets[].name'); do
             [[ "$asset" == *.pkg.tar.zst || "$asset" == *.pkg.tar.zst.sig ]] || continue
+            # katlendar.db may name an older one; its own step prunes these
+            [[ "$asset" == katlendar-[0-9]* ]] && continue
             base="${asset%.sig}"
             base="${base%.pkg.tar.zst}"
             if ! grep -qxF "${base%-*}" <<< "$DB_ENTRIES"; then
@@ -543,3 +545,8 @@ jobs:
             sleep 3
           done
           [ "$pushed" = true ] || { echo "::error::Failed to push to gh-pages"; exit 1; }
+
+      # Last, so a failure here leaves everything above published
+      - name: Update the Katlendar-only database
+        run: |
+          main_src/.github/scripts/katlendar-repo.sh repo/x86_64/archrepo.db.tar.gz "$ARCHREPO_KEY_FPR"
