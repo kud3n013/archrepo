@@ -10,10 +10,10 @@
 # becomes 1.0.0pre.nightly.<date>.<n>, which vercmp orders before a final 1.0.0.
 
 pkgname=serein
-pkgver=1.0.0pre.nightly.20261224.143
+pkgver=1.0.0pre.nightly.20261225.144
 pkgrel=1
 # Release tag and pkgrel of upstream's own Arch package, both kept by the upstream check.
-_reltag=v1.0.0-nightly.20261224.143
+_reltag=v1.0.0-nightly.20261225.144
 _build=1
 pkgdesc="Unofficial native Discord client written in Rust (nightly)"
 arch=('x86_64')
@@ -68,7 +68,7 @@ options=('!strip' '!debug')
 source=(
     "${pkgname}-${pkgver}-${_build}-upstream.tar.zst::${url}/releases/download/${_reltag}/${pkgname}-${_reltag}-Linux-arch-${pkgname}-${pkgver}-${_build}-x86_64.pkg.tar.zst"
 )
-sha256sums=('3ba6f99a61b3eb5f3a979948a120078f5c09ee88f1462212d5fdedd42d1b4f6e')
+sha256sums=('7baad7e000e4690421c5a316d0384455c25f3691a79dddf34edb59c715fa6675')
 
 package() {
     cd "${srcdir}"
