@@ -35,6 +35,10 @@ Packages and the database are signed with the repository key
 
 ---
 
+**Only want Katlendar?** The release also holds `katlendar.db`, a database with that one package, signed with the same key, which [katlendar.date](https://katlendar.date) serves as a repository of its own. Once it holds a stable release it takes no betas, while `[archrepo]` follows every release ([`katlendar-repo.sh`](.github/scripts/katlendar-repo.sh)).
+
+---
+
 ## 📦 Packages
 
 Each package entry below provides direct links to its dedicated documentation in [`docs/`](docs/README.md), real-time CI container build status, current packaged version, package type, and standalone installation command:
