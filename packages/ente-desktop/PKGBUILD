@@ -10,7 +10,7 @@
 # ente-desktop-bootstrap.js); no upstream file is edited.
 
 pkgname=ente-desktop
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Ente Photos desktop app, end-to-end encrypted photo backup, with native title bar"
 arch=('x86_64')
@@ -76,7 +76,7 @@ source=(
 )
 # makepkg would unpack upstream's package metadata and scriptlet into $srcdir too.
 noextract=("${_pkg}")
-sha256sums=('d8153cce606a09752fe210b18351a278e4027cfe4cba10206e5b88a1f8bece78'
+sha256sums=('f273e8f840efc54720f9f985215a00abe15b66eb8015342c79d6d0ab7ac0c52f'
             'c2561aaa974ec97b25dd74d059c01b338be1df00fd7b54a5f95849b44a1532c7'
             '869746d6bb5df2fe61a330258aa72bb31d4d39548c407d0181cafec4b38daaca'
             'fc9c45106ab561e24f2a1196f329ab953431af1e0dc45a67f75be041f8529c77'
