@@ -3,7 +3,7 @@
 pkgname=zotero-better-notes
 _pkgname=zotero-better-notes
 _ext_id="Knowledge4Zotero@windingwind.com"
-pkgver=3.3.6
+pkgver=3.4.1
 pkgrel=1
 pkgdesc="Everything about note management. All in Zotero (Better Notes for Zotero)"
 arch=('any')
@@ -14,7 +14,7 @@ options=('!strip' '!debug')
 source=(
   "${pkgname}-${pkgver}.xpi::https://github.com/windingwind/${_pkgname}/releases/download/v${pkgver}/better-notes-for-zotero.xpi"
 )
-sha256sums=('9e99f827bf505d60997fb1d1c36195a89fc14c3c0a8321da6d3a2836cb1e0f68')
+sha256sums=('1f818c7946adf0970108d40843984e72c2243c95eaf621c65b21abe88dfd9d71')
 
 package() {
   # Install into Zotero distribution extensions directory for automatic profile deployment
