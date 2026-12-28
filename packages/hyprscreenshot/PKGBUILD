@@ -2,7 +2,7 @@
 # Upstream: https://github.com/hyprwm/hyprscreenshot
 
 pkgname=hyprscreenshot
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Screenshot utility for Wayland compositors, built on hyprtoolkit"
 arch=('x86_64')
@@ -35,7 +35,7 @@ provides=('hyprscreenshot-bin')
 conflicts=('hyprscreenshot-bin' 'hyprscreenshot-git')
 replaces=('hyprscreenshot-bin')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f29cdf1f0ab87f61841500e218107a6b56a51efdc2c77e77de254d8a44ecb180')
+sha256sums=('c59f3da203bab9666d83baf9fbc433d918a65bd25481dddc9e5a2277381a21db')
 
 build() {
 	# Build type None uses makepkg's CFLAGS. Upstream still adds -O3 to every non-Debug build.

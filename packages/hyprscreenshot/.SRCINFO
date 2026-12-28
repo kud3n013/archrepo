@@ -1,0 +1,29 @@
+pkgbase = hyprscreenshot
+	pkgdesc = Screenshot utility for Wayland compositors, built on hyprtoolkit
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/hyprwm/hyprscreenshot
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = cmake
+	makedepends = ninja
+	depends = cairo
+	depends = gcc-libs
+	depends = glibc
+	depends = hyprtoolkit>=0.8.0
+	depends = hyprutils>=0.14.3
+	depends = libpng
+	depends = libxkbcommon
+	depends = pixman
+	optdepends = wl-clipboard: copy the screenshot to the clipboard
+	optdepends = libnotify: notification after a capture
+	optdepends = tesseract: OCR preview of the text in the selection
+	optdepends = tesseract-data-eng: English language data for OCR
+	provides = hyprscreenshot-bin
+	conflicts = hyprscreenshot-bin
+	conflicts = hyprscreenshot-git
+	replaces = hyprscreenshot-bin
+	source = hyprscreenshot-0.1.1.tar.gz::https://github.com/hyprwm/hyprscreenshot/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = c59f3da203bab9666d83baf9fbc433d918a65bd25481dddc9e5a2277381a21db
+
+pkgname = hyprscreenshot
