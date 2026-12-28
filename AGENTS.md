@@ -2,7 +2,7 @@
 
 ### Issue tracker
 
-Issues are tracked in GitHub Issues (kud3n013/archrepo) via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues are tracked in GitHub Issues (kud3n013/kar) via the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

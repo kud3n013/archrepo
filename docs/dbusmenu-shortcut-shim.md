@@ -3,7 +3,7 @@
 [![status](https://img.shields.io/badge/status-archived-lightgrey)](../archive/README.md)
 
 > [!NOTE]
-> This package is archived and no longer actively distributed in `archrepo`.
+> This package is archived and no longer actively distributed in `kar`.
 > Build recipes are preserved in [`archive/dbusmenu-shortcut-shim/`](../archive/dbusmenu-shortcut-shim/).
 
 Shared LD_PRELOAD shim that restored punctuation shortcut tips (e.g. `Ctrl+,`) in KDE Plasma's Global Menu.
@@ -24,4 +24,4 @@ If it is still installed, remove it with `sudo pacman -Rns dbusmenu-shortcut-shi
 ## 🔗 Related Links
 
 - [Archive Documentation](../archive/README.md)
-- [Back to archrepo README](../README.md)
+- [Back to kar README](../README.md)

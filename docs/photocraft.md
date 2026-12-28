@@ -1,7 +1,7 @@
 # PhotoCraft (`photocraft`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-0.13.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-0.13.0--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-github-informational)](https://github.com/storytold/photocraft)
 
@@ -61,5 +61,5 @@ Repackages upstream's Linux release tarball unmodified, plus a small launcher th
 - [Upstream repository](https://github.com/storytold/photocraft)
 - [ArtCraft app page](https://getartcraft.com/apps/photocraft)
 - AUR: [`photocraft-bin`](https://aur.archlinux.org/packages/photocraft-bin), [`photocraft`](https://aur.archlinux.org/packages/photocraft), [`photocraft-git`](https://aur.archlinux.org/packages/photocraft-git)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

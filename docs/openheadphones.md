@@ -1,7 +1,7 @@
 # OpenHeadphones (`openheadphones`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-0.3.1--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-0.3.1--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-github-informational)](https://github.com/edsuuu/OpenHeadphones)
 
@@ -37,7 +37,7 @@ Start it from the app launcher (**OpenHeadphones**) or with `jbl-headphones` / `
 ### Overview
 Repackages upstream's prebuilt `jbl-headphones-linux-x64.tar.gz` release (a Rust binary plus its `devices/` model profiles and `locales/`). The program sits in `/usr/lib/openheadphones/` next to its data, which it finds through its real path, and `/usr/bin/jbl-headphones` and `/usr/bin/openheadphones` link to it. Profiles for 44 JBL models are included; the JBL Tune Flex 2 is the one upstream tests end to end.
 
-### Modifications in `archrepo`
+### Modifications in `kar`
 - **Font path fix**: upstream only looks for its UI font in Debian/Ubuntu paths (`/usr/share/fonts/truetype/{ubuntu,dejavu}/`) and panics with "No system font found" on Arch. `prepare()` rewrites the DejaVu directory in the binary to the same-length `/usr/lib/openheadphones/fonts/dj/`, which holds links to `ttf-dejavu`'s files in `/usr/share/fonts/TTF/`. The build fails if the upstream binary stops containing the expected path.
 - **Desktop integration**: desktop entry and the upstream SVG logo as the `openheadphones` hicolor icon; the install scriptlet removes stale per-user copies of the desktop entry.
 
@@ -52,5 +52,5 @@ Repackages upstream's prebuilt `jbl-headphones-linux-x64.tar.gz` release (a Rust
 ## 🔗 Related Links
 
 - [Upstream Repository](https://github.com/edsuuu/OpenHeadphones)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

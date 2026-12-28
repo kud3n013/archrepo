@@ -1,8 +1,8 @@
 # Google Antigravity (`antigravity`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-2.43.0--2-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
-[![type](https://img.shields.io/badge/type-modified-orange)](#modifications-in-archrepo)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-2.43.0--2-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
+[![type](https://img.shields.io/badge/type-modified-orange)](#modifications-in-kar)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://antigravity.google)
 
 Google's agentic development platform, packaged from the official Linux x64 tarball with the window manager's title bar and a light/dark theme that follows the desktop.
@@ -30,7 +30,7 @@ sudo pacman -S antigravity
 
 ---
 
-## Modifications in `archrepo`
+## Modifications in `kar`
 
 No upstream file is edited. `patch-asar.js` adds `antigravity-bootstrap.js` to `app.asar` and points `package.json`'s `main` at it; the bootstrap then loads the original `dist/main.js`. The build fails if the entry point moves, if upstream's window button code changes, or if `app.asar.unpacked` comes out different from upstream's.
 
@@ -71,5 +71,5 @@ Environment variables:
 ## 🔗 Related Links
 
 - [Upstream website](https://antigravity.google)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

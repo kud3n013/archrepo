@@ -1,14 +1,14 @@
 ---
 name: archrepo-packaging
-description: Use when adding, changing, or debugging archrepo packages.
+description: Use when adding, changing, or debugging kar packages.
 ---
 
-# archrepo packaging (kud3n013/archrepo)
+# kar packaging (kud3n013/kar)
 
 ## When to Use
-Adding, repackaging, or modifying any package under `packages/` in the archrepo repo, especially Electron/GUI apps the user wants integrated with the desktop (WM title bar, system theme, Wayland). Also standalone CLI binaries (Go/Rust release assets) and packages compiled from upstream source (CMake/Cargo; see references/source-builds.md). Also when a package didn't auto-update to a new upstream release ("why isn't X updated?"): follow references/upstream-bot-debugging.md (watcher -> build -> bump PR). Title-bar repairs for `cursor`, `claude-desktop` and `antigravity`: references/electron-native-titlebar.md.
+Adding, repackaging, or modifying any package under `packages/` in kar, especially Electron/GUI apps the user wants integrated with the desktop (WM title bar, system theme, Wayland). Also standalone CLI binaries (Go/Rust release assets) and packages compiled from upstream source (CMake/Cargo; see references/source-builds.md). Also when a package didn't auto-update to a new upstream release ("why isn't X updated?"): follow references/upstream-bot-debugging.md (watcher -> build -> bump PR). Title-bar repairs for `cursor`, `claude-desktop` and `antigravity`: references/electron-native-titlebar.md.
 
-Repo: the current clone of kud3n013/archrepo (repository root). Long-form rules live in `templates/NEW_PACKAGE_PROMPT_TEMPLATE.md`; this skill is the fast path plus pitfalls.
+Repo: the current clone of kud3n013/kar (repository root). Long-form rules live in `templates/NEW_PACKAGE_PROMPT_TEMPLATE.md`; this skill is the fast path plus pitfalls.
 
 ## Unattended runs
 Grok Build automations and other unattended agents (including cloud VMs) follow these rules. Supervised maintainer sessions may merge; unattended runs never do.

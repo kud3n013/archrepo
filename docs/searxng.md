@@ -1,7 +1,7 @@
 # SearXNG (`searxng`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-r9799.12f8b65--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-r9799.12f8b65--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://searxng.github.io/searxng/)
 
@@ -33,7 +33,7 @@ sudo pacman -S searxng
 ### Overview
 SearXNG is an open-source metasearch engine that aggregates search results from over 70 search engines while preventing profiling and tracking.
 
-### Modifications in `archrepo`
+### Modifications in `kar`
 - Complete Arch Linux system packaging.
 - Installs in isolated virtualenv at `/var/lib/searxng/venv`.
 - Provides dedicated unprivileged system user `searxng` via `sysusers.d`.
@@ -57,5 +57,5 @@ sudo systemctl enable --now searxng
 ## 🔗 Related Links
 
 - [Upstream Repository / Website](https://searxng.github.io/searxng/)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

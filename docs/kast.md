@@ -1,7 +1,7 @@
 # Kast (`kast`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-0.6.2--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-0.6.2--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-original-blue)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-github-informational)](https://github.com/kud3n013/kast)
 
@@ -47,5 +47,5 @@ Repackages the prebuilt static (musl) `kast` binary from the upstream GitHub rel
 ## 🔗 Related Links
 
 - [Upstream Repository](https://github.com/kud3n013/kast)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

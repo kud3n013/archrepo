@@ -1,4 +1,4 @@
-# Repository Guidance: archrepo
+# Repository Guidance: kar
 
 ## Architecture & Overview
 

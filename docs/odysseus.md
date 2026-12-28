@@ -1,7 +1,7 @@
 # Odysseus (`odysseus`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-r2594.9d0d372--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-r2594.9d0d372--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://odysseusai.dev/)
 
@@ -33,7 +33,7 @@ sudo pacman -S odysseus
 ### Overview
 Odysseus is a self-hosted AI workspace: a FastAPI web app that talks to local (Ollama, LM Studio, llama.cpp) or remote LLM backends and adds agents, tools, deep research, document RAG, memory and a model cookbook. Upstream ships Docker Compose and a per-user script; this package runs it as a system service instead.
 
-### Modifications in `archrepo`
+### Modifications in `kar`
 - Tracks the upstream `main` branch (`r<commits>.<sha>` versions), checked by CI through `upstream.json`.
 - Installs the app read-only in `/usr/lib/odysseus/app` with its Python dependencies in a private venv at `/usr/lib/odysseus/venv` (test-only requirements dropped).
 - Keeps all state in `/var/lib/odysseus` (database, settings, uploads, agent workspace, logs) and model caches in `/var/cache/odysseus`.
@@ -78,5 +78,5 @@ search:
 
 - [Upstream Repository](https://github.com/odysseus-dev/odysseus)
 - [Upstream Website](https://odysseusai.dev/)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

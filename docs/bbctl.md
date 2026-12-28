@@ -1,7 +1,7 @@
 # Beeper Bridge Manager (`bbctl`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-0.15.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-0.15.0--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-original-blue)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-github-informational)](https://github.com/beeper/bridge-manager)
 
@@ -56,5 +56,5 @@ Packages the upstream static `bbctl-linux-amd64` binary as `/usr/bin/bbctl`, unc
 - [Upstream repository](https://github.com/beeper/bridge-manager)
 - [Releases](https://github.com/beeper/bridge-manager/releases)
 - [Self-hosting support room](https://matrix.to/#/#self-hosting:beeper.com)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

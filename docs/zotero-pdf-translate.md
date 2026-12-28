@@ -1,7 +1,7 @@
 # Zotero PDF Translate (`zotero-pdf-translate`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-2.4.7--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-2.4.7--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-original-blue)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://github.com/windingwind/zotero-pdf-translate)
 
@@ -42,5 +42,5 @@ Seamless inline translation for academic reading in Zotero. Supports DeepL, Goog
 ## 🔗 Related Links
 
 - [Upstream Repository / Website](https://github.com/windingwind/zotero-pdf-translate)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

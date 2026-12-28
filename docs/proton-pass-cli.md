@@ -1,7 +1,7 @@
 # Proton Pass CLI (`proton-pass-cli`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-2.8.1--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-2.8.1--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://protonpass.github.io/pass-cli)
 
@@ -66,5 +66,5 @@ With `dbus`, pass-cli fails instead of falling back when the Secret Service is l
 - [Upstream Documentation](https://protonpass.github.io/pass-cli)
 - [protonpass/pass-cli](https://github.com/protonpass/pass-cli)
 - [AUR: proton-pass-cli-bin](https://aur.archlinux.org/packages/proton-pass-cli-bin)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

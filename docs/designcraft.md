@@ -1,7 +1,7 @@
 # DesignCraft (`designcraft`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-0.12.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-0.12.0--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-original-blue)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-github-informational)](https://github.com/storytold/designcraft)
 
@@ -59,5 +59,5 @@ Repackages upstream's Linux release tarball unmodified. DesignCraft already uses
 - [Upstream repository](https://github.com/storytold/designcraft)
 - [ArtCraft app page](https://getartcraft.com/apps/designcraft)
 - AUR: [`designcraft-bin`](https://aur.archlinux.org/packages/designcraft-bin), [`designcraft`](https://aur.archlinux.org/packages/designcraft), [`designcraft-git`](https://aur.archlinux.org/packages/designcraft-git)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

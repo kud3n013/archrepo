@@ -1,7 +1,7 @@
 # agy-swap (`agy-swap`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-2.27.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-2.27.0--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-github-informational)](https://github.com/aklkbqx/agy-swap)
 
@@ -55,5 +55,5 @@ Repackages the upstream static `agy-swap_v<version>_linux_amd64` binary. `/usr/b
 - [Upstream repository](https://github.com/aklkbqx/agy-swap)
 - [Website](https://agy-swap.aklkbqx.com)
 - [Releases](https://github.com/aklkbqx/agy-swap/releases)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

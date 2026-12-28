@@ -1,7 +1,7 @@
 # Triggers Client (`triggers-client`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-4.7.0--2-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-4.7.0--2-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://saominecraft.com/us)
 
@@ -61,5 +61,5 @@ Configuration file: `~/.config/triggers-client-flags.conf` (falls back to `/etc/
 
 - [Upstream Website](https://saominecraft.com/us)
 - [Upstream Releases](https://github.com/SAOFR-DEV/Triggers-Client-Releases/releases)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

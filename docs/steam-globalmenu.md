@@ -3,7 +3,7 @@
 [![status](https://img.shields.io/badge/status-archived-lightgrey)](../archive/README.md)
 
 > [!NOTE]
-> This package is archived and no longer actively distributed in `archrepo`.
+> This package is archived and no longer actively distributed in `kar`.
 > Build recipes are preserved in [`archive/steam-globalmenu/`](../archive/steam-globalmenu/).
 
 Daemon that exported the Steam client menu bar and recent games to KDE Plasma's Global Menu.
@@ -24,4 +24,4 @@ If it is still installed, remove it with `sudo pacman -Rns steam-globalmenu`.
 ## 🔗 Related Links
 
 - [Archive Documentation](../archive/README.md)
-- [Back to archrepo README](../README.md)
+- [Back to kar README](../README.md)

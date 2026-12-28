@@ -1,8 +1,8 @@
 # Ente Photos (`ente-desktop`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-2.0.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
-[![type](https://img.shields.io/badge/type-modified-orange)](#modifications-in-archrepo)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-2.0.0--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
+[![type](https://img.shields.io/badge/type-modified-orange)](#modifications-in-kar)
 [![upstream](https://img.shields.io/badge/upstream-GitHub-informational)](https://github.com/ente/ente/tree/main/desktop)
 
 Desktop app for Ente Photos, the end-to-end encrypted photo storage and backup service, with the window manager's title bar and updates handled by pacman.
@@ -35,7 +35,7 @@ The package takes the `ente-<version>-x64.pacman` that upstream's electron-build
 
 The package is named `ente-desktop` (command `ente-desktop`) because `ente` is the command of the separate Ente CLI.
 
-## Modifications in `archrepo`
+## Modifications in `kar`
 
 No upstream file is edited. `patch-asar.js` adds `ente-desktop-bootstrap.js` to `app.asar` and points `package.json`'s `main` at it; the bootstrap then loads the original `app/main.js`.
 
@@ -83,5 +83,5 @@ Environment variables:
 - [Ente Photos](https://ente.com)
 - [Upstream source (ente/ente, desktop)](https://github.com/ente/ente/tree/main/desktop)
 - [Upstream releases (ente/photos-desktop)](https://github.com/ente/photos-desktop/releases)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

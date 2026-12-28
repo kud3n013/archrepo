@@ -1,7 +1,7 @@
 # Howdy Next (`howdy-next`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-3.5.1--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-3.5.1--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://github.com/nathawatc/howdy-next)
 
@@ -33,7 +33,7 @@ sudo pacman -S howdy-next
 ### Overview
 Howdy Next brings Windows Hello-style infrared facial recognition to Linux, written in native C++ for rapid authentication speeds during `sudo`, lockscreen unlock, and Polkit prompts.
 
-### Modifications in `archrepo`
+### Modifications in `kar`
 - **OpenCV DNN Warning Suppression Patch (`0001-fix-opencv-suppress-noisy-dnn-warnings.patch`)**: Upstream Howdy-Next produces persistent `[WARN:0@...] ... dnn ...` log spam on modern OpenCV 5 libraries whenever an authentication prompt is triggered. This patch suppresses irrelevant internal OpenCV debugging messages, keeping terminal output and PAM prompts clean.
 - Includes pre-configured Polkit agent helper configuration.
 
@@ -51,5 +51,5 @@ Configuration file: `/etc/howdy/config.ini`
 ## 🔗 Related Links
 
 - [Upstream Repository / Website](https://github.com/nathawatc/howdy-next)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

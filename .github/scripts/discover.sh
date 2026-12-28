@@ -45,7 +45,7 @@ REPO_MAINTENANCE=false           # run publish even when nothing is built
 RELEASE_ASSETS=""
 get_release_assets() {
   if [ -z "$RELEASE_ASSETS" ]; then
-    RELEASE_ASSETS=$(gh release view packages --repo "${GITHUB_REPOSITORY:-kud3n013/archrepo}" --json assets --jq '.assets[].name' 2>/dev/null || true)
+    RELEASE_ASSETS=$(gh release view packages --repo "${GITHUB_REPOSITORY:-kud3n013/kar}" --json assets --jq '.assets[].name' 2>/dev/null || true)
   fi
 }
 

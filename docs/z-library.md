@@ -1,8 +1,8 @@
 # Z-Library (`z-library`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-3.2.1--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
-[![type](https://img.shields.io/badge/type-modified-orange)](#modifications-in-archrepo)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-3.2.1--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
+[![type](https://img.shields.io/badge/type-modified-orange)](#modifications-in-kar)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://z-lib.fm)
 
 The Z-Library desktop app, packaged from the official Linux x64 tarball with the window manager's title bar and updates through pacman instead of the app's own updater.
@@ -33,7 +33,7 @@ It replaces the AUR's `z-library-bin` and conflicts with `z-library-electron`.
 
 ---
 
-## Modifications in `archrepo`
+## Modifications in `kar`
 
 No upstream file is edited. `patch-asar.js` adds `z-library-bootstrap.js` to `app.asar` as `archrepo-bootstrap.cjs` and points `package.json`'s `main` at it; the bootstrap then loads the original `dist-electron/main.js`. The app's main process is an ES module, which Electron hands the `electron` module through its own loader, so the bootstrap registers a module loader hook that gives it the patched `BrowserWindow`.
 
@@ -95,5 +95,5 @@ Environment variables:
 ## 🔗 Related Links
 
 - [Upstream website](https://z-lib.fm)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

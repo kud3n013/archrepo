@@ -1,7 +1,7 @@
 # Zotero (`zotero`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-10.0.3--11-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-10.0.3--11-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://www.zotero.org)
 
@@ -33,7 +33,7 @@ sudo pacman -S zotero
 ### Overview
 Zotero is a free, open-source tool for collecting, organizing, annotating, citing, and sharing research sources and bibliographies.
 
-### Modifications in `archrepo`
+### Modifications in `kar`
 - **Native Title Bar & Theming Patch (`patch-omni.py`)**: Patches `omni.ja` inside Zotero to enable native window decorations, fixing blurry or missing title bars on Wayland compositors (Hyprland, Sway), and dynamically adapts to system themes.
 - **Wayland Integration**: Defaults to `MOZ_ENABLE_WAYLAND=1`.
 
@@ -53,5 +53,5 @@ MOZ_APP_REMOTINGNAME=zotero
 ## 🔗 Related Links
 
 - [Upstream Repository / Website](https://www.zotero.org)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

@@ -1,7 +1,7 @@
 # Better Blur DX KWin Effect (`kwin-effects-better-blur-dx`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-2.6.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-2.6.0--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-original-blue)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-github-informational)](https://github.com/xarblu/kwin-effects-better-blur-dx)
 
@@ -66,5 +66,5 @@ The effect is a compiled plugin that links against KWin's **private** C++ API, w
 
 - [Upstream Repository](https://github.com/xarblu/kwin-effects-better-blur-dx)
 - [AUR Package](https://aur.archlinux.org/packages/kwin-effects-better-blur-dx)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

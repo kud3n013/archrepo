@@ -6,7 +6,7 @@ set -euo pipefail
 
 SRC_DIR="${1:-.}"
 OUTPUT_HTML="${2:-index.html}"
-REPO_NAME="${GITHUB_REPOSITORY:-kud3n013/archrepo}"
+REPO_NAME="${GITHUB_REPOSITORY:-kud3n013/kar}"
 KEY_FPR="${ARCHREPO_KEY_FPR:-CFB791543B4B2D2821E9127AC012A9476C170A37}"
 
 mkdir -p "$(dirname "$OUTPUT_HTML")"
@@ -36,7 +36,7 @@ cat << EOF > "$OUTPUT_HTML"
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>archrepo - Arch Linux Repository</title>
+  <title>kar — kud3n's Arch Repository</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #24292f; }
     pre { background: #f6f8fa; padding: 16px; border-radius: 6px; overflow-x: auto; border: 1px solid #d0d7de; }
@@ -46,7 +46,7 @@ cat << EOF > "$OUTPUT_HTML"
   </style>
 </head>
 <body>
-  <h1>📦 archrepo</h1>
+  <h1>kar — kud3n's Arch Repository</h1>
   <p>Automated Arch Linux package repository hosted on GitHub.</p>
   <h2>Installation</h2>
   <p>Import and locally sign the repository signing key:</p>

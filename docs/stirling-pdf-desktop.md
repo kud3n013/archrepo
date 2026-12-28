@@ -1,11 +1,11 @@
 # Stirling-PDF Desktop (Archived) (`stirling-pdf-desktop`)
 
 [![status](https://img.shields.io/badge/status-archived-lightgrey)](../archive/README.md)
-[![version](https://img.shields.io/badge/version-3.0.1--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![version](https://img.shields.io/badge/version-3.0.1--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![upstream](https://img.shields.io/badge/upstream-github-informational)](https://github.com/Stirling-Tools/Stirling-PDF)
 
 > [!NOTE]
-> This package is archived and no longer actively distributed in `archrepo`.
+> This package is archived and no longer actively distributed in `kar`.
 > Build recipes are preserved in [`archive/stirling-pdf-desktop/`](../archive/stirling-pdf-desktop/).
 
 Locally hosted, web-based PDF manipulation tool packaged as an official Tauri desktop application with KDE Plasma Qt title bar integration, Wayland / X11 compatibility, and crash mitigations.
@@ -78,4 +78,4 @@ __NV_DISABLE_EXPLICIT_SYNC=1
 - [Upstream Repository](https://github.com/Stirling-Tools/Stirling-PDF)
 - [Official Releases](https://github.com/Stirling-Tools/Stirling-PDF/releases)
 - [Archive Documentation](../archive/README.md)
-- [Back to archrepo README](../README.md)
+- [Back to kar README](../README.md)

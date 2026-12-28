@@ -1,7 +1,7 @@
 # Obsidian (`obsidian`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-1.15.0--2-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-1.15.0--2-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://obsidian.md)
 
@@ -33,7 +33,7 @@ sudo pacman -S obsidian
 ### Overview
 Obsidian is a private, extensible Markdown-based knowledge base and second brain.
 
-### Modifications in `archrepo`
+### Modifications in `kar`
 This package provides premier desktop environment enhancements:
 - **XDG Desktop Portal Theme Auto-Switching (`patch-portal-theme.js`)**: Automatically syncs Obsidian's internal theme between light and dark according to the desktop portal's system color scheme preference.
 - **Wayland Flags Loader**: Built-in support for Wayland flags via `~/.config/obsidian-flags.conf`.
@@ -54,5 +54,5 @@ Configuration file: `~/.config/obsidian-flags.conf`
 ## 🔗 Related Links
 
 - [Upstream Repository / Website](https://obsidian.md)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

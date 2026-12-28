@@ -1,7 +1,7 @@
 # Krohnkite KWin Script (`kwin-scripts-krohnkite`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-0.9.10.0--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-0.9.10.0--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-original-blue)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-codeberg-informational)](https://codeberg.org/anametologin/krohnkite)
 
@@ -80,5 +80,5 @@ qdbus6 org.kde.KWin /KWin reconfigure
 - [Original Krohnkite Repository (GitHub)](https://github.com/esjeon/krohnkite)
 - [AUR Package](https://aur.archlinux.org/packages/kwin-scripts-krohnkite)
 - [`kwin-scripts-krohnkite-fork` (kud3n's fork)](kwin-scripts-krohnkite-fork.md)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

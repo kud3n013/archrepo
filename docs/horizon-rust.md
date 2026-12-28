@@ -1,7 +1,7 @@
 # Horizon (`horizon-rust`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-0.2.81--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-0.2.81--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-original-blue)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-GitHub-informational)](https://github.com/horizon-rust/horizon)
 
@@ -54,5 +54,5 @@ The binary links `libxcb` and `libxkbcommon`, and loads Vulkan, Wayland and EGL 
 
 - [Horizon](https://playhorizon.dev) · [Install guide](https://playhorizon.dev/docs/install)
 - [Upstream repository](https://github.com/horizon-rust/horizon)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

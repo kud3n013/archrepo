@@ -1,7 +1,7 @@
 # AB Download Manager (`ab-download-manager`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-1.11.4--2-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-1.11.4--2-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-GitHub-informational)](https://github.com/amir1376/ab-download-manager)
 
@@ -35,7 +35,7 @@ AB Download Manager splits each download over several connections, resumes broke
 
 The package repackages upstream's Linux `tar.gz` release. It is a jpackage (Compose Desktop) app image with its own JetBrains Runtime, so it needs no system Java. The app lives in `/opt/ab-download-manager`.
 
-### Modifications in `archrepo`
+### Modifications in `kar`
 - **Software rendering by default.** OpenGL rendering shows a black window on many Wayland/XWayland and NVIDIA setups. The `/usr/bin/ab-download-manager` launcher sets `SKIKO_RENDER_API=SOFTWARE` unless the environment already sets it.
 - **Flags file.** The launcher reads `~/.config/ab-download-manager-flags.conf`, or `/etc/ab-download-manager-flags.conf` when the user has none. `KEY=VALUE` lines are exported as environment variables (a variable already set wins), and other lines are passed to the app as arguments. Set `SKIKO_RENDER_API=OPENGL` there for GPU rendering.
 - **Updates through pacman.** The in-app updater only runs when the installation folder is writable. `/opt/ab-download-manager` is owned by root, so the updater stays off.
@@ -52,5 +52,5 @@ The package repackages upstream's Linux `tar.gz` release. It is a jpackage (Comp
 
 - [amir1376/ab-download-manager](https://github.com/amir1376/ab-download-manager)
 - [AB Download Manager website](https://abdownloadmanager.com)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

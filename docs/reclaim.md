@@ -1,7 +1,7 @@
 # Reclaim (`reclaim`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-0.2.8--1-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-0.2.8--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-original-blue)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-github-informational)](https://github.com/sudo-py-dev/reclaim)
 
@@ -51,5 +51,5 @@ Reclaim scans unused space on NTFS, FAT, exFAT, ext2/3/4 and HFS+ volumes, and r
 
 - [Upstream Repository](https://github.com/sudo-py-dev/reclaim)
 - [Release v0.2.8](https://github.com/sudo-py-dev/reclaim/releases/tag/v0.2.8)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

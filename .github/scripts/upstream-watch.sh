@@ -22,7 +22,7 @@ set -euo pipefail
 #
 # Env:
 #   DRY_RUN=1     report what would be dispatched, dispatch nothing
-#   GH_REPO       owner/repo for gh (default: kud3n013/archrepo)
+#   GH_REPO       owner/repo for gh (default: kud3n013/kar)
 #   RETRY_HOURS   hours before a failed bump is retried (default: 6)
 #   STALE_HOURS   build.yml runs older than this don't block dispatch (default: 12)
 #   PACKAGES      space-separated package names to check (default: all)
@@ -31,7 +31,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${SCRIPT_DIR}/../.."
 
 DRY_RUN="${DRY_RUN:-0}"
-GH_REPO="${GH_REPO:-kud3n013/archrepo}"
+GH_REPO="${GH_REPO:-kud3n013/kar}"
 RETRY_HOURS="${RETRY_HOURS:-6}"
 STALE_HOURS="${STALE_HOURS:-12}"
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/null}"

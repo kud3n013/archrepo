@@ -1,6 +1,6 @@
-# 📚 archrepo Documentation Index
+# 📚 kar Documentation Index
 
-Welcome to the documentation index for **archrepo** — an automated, self-updating Arch Linux binary package repository.
+Welcome to the documentation index for **kar** — an automated, self-updating Arch Linux binary package repository.
 
 This directory contains individual documentation pages for all active packages and add-ons maintained in the repository.
 
@@ -103,7 +103,7 @@ This directory contains individual documentation pages for all active packages a
 
 ## 🛠️ Flag System & Custom Configuration
 
-Many GUI applications in `archrepo` ship with an intelligent flags loader:
+Many GUI applications in `kar` ship with an intelligent flags loader:
 - System defaults are located in `/etc/<package>-flags.conf`
 - User overrides can be placed in `~/.config/<package>-flags.conf`
 - Settings take effect on the next application launch without editing `.desktop` files or root permissions.

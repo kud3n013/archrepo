@@ -1,15 +1,15 @@
 # Comprehensive Package Creation & Maintenance Prompt Template
 
 > **How to use this template:**
-> Copy the prompt block below into a new chat with your AI assistant whenever you want to **add**, **copy**, **modify**, or **repackage** a new package for `archrepo`. Fill in the bracketed variables (`[PACKAGE_NAME]`, `[UPSTREAM_URL]`, etc.) before sending.
+> Copy the prompt block below into a new chat with your AI assistant whenever you want to **add**, **copy**, **modify**, or **repackage** a new package for `kar`. Fill in the bracketed variables (`[PACKAGE_NAME]`, `[UPSTREAM_URL]`, etc.) before sending.
 
 ---
 
 ```markdown
-You are an expert Arch Linux packaging engineer maintaining the custom pacman repository `kud3n013/archrepo`.
+You are an expert Arch Linux packaging engineer maintaining the custom pacman repository `kud3n013/kar`.
 
 I want to add / modify a package in this repository with the following specifications:
-- **Package Name**: [e.g. appname] (Note: do NOT use -bin suffix; archrepo is already a pre-compiled binary repository)
+- **Package Name**: [e.g. appname] (Note: do NOT use -bin suffix; kar is already a pre-compiled binary repository)
 - **Existing AUR Package / Link (if known)**: [e.g. https://aur.archlinux.org/packages/appname or appname-bin]
 - **Upstream Project / Download URL**: [e.g. https://github.com/org/repo or direct download link]
 - **Changelog / Release Page**: [e.g. https://github.com/org/repo/releases]
@@ -41,7 +41,7 @@ Before writing a package recipe from scratch, search and inspect the Arch User R
      - Post-uninstallation leftovers (unremoved desktop files, cached data).
 3. **Proactively Incorporate Community Fixes into Our Build**:
    - Do NOT just blindly copy an AUR PKGBUILD that has known flaws or unaddressed user complaints.
-   - Address the issues found in the AUR comments right in our `prepare()`, `.install` scriptlet, or launcher wrapper, ensuring `archrepo` provides a strictly superior, hardened, and hassle-free package.
+   - Address the issues found in the AUR comments right in our `prepare()`, `.install` scriptlet, or launcher wrapper, ensuring `kar` provides a strictly superior, hardened, and hassle-free package.
 
 ---
 
@@ -163,7 +163,7 @@ Before finishing:
 - [ ] *(Optional Pre-Commit Audit)*: Run `~/.claude/skills/copilot-cli-assistant/scripts/code_review.sh HEAD` to audit diffs and shell scripts.
 - [ ] Commit and push changes to `main`: `git add packages/[pkgname]/ && git commit -m "feat([pkgname]): add package" && git push origin main`.
 - [ ] **Wait & Inspect CI Build**: Run `gh run watch` to monitor the GitHub Actions build live.
-- [ ] **Remediate Failures via Copilot Offloading**: If the CI run fails, **DO NOT** dump raw runner logs into context with `gh run view --log-failed`. Instead, run `~/.claude/skills/copilot-cli-assistant/scripts/ci_diagnose.sh "kud3n013/archrepo" "build.yml"` to summarize the failure using GitHub Actions MCP tools (saving 95%+ tokens). Analyze the distilled root cause (missing dependencies, checksums, build flags), apply fixes locally, bump `pkgrel`, regenerate `.SRCINFO`, commit, and push again. **Repeat until the CI build succeeds (`conclusion: success`).**
+- [ ] **Remediate Failures via Copilot Offloading**: If the CI run fails, **DO NOT** dump raw runner logs into context with `gh run view --log-failed`. Instead, run `~/.claude/skills/copilot-cli-assistant/scripts/ci_diagnose.sh "kud3n013/kar" "build.yml"` to summarize the failure using GitHub Actions MCP tools (saving 95%+ tokens). Analyze the distilled root cause (missing dependencies, checksums, build flags), apply fixes locally, bump `pkgrel`, regenerate `.SRCINFO`, commit, and push again. **Repeat until the CI build succeeds (`conclusion: success`).**
 - [ ] Provide user with the exact pacman install command (`sudo pacman -Syu [pkgname]`).
 ```
 

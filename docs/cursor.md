@@ -1,7 +1,7 @@
 # Cursor (`cursor`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-3.36.4--3-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-3.36.4--3-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#desktop-environment-integration)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://www.cursor.com)
 
@@ -69,5 +69,5 @@ Environment variables:
 
 - [Upstream download page](https://cursor.com/download)
 - [Cursor CLI package](cursor-cli.md)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)

@@ -1,7 +1,7 @@
 # Galaxy Buds Client (`galaxybudsclient`)
 
-[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/archrepo/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-5.2.1--3-blue)](https://github.com/kud3n013/archrepo/releases/tag/packages)
+[![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
+[![version](https://img.shields.io/badge/version-5.2.1--3-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-modified-orange)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-website-informational)](https://github.com/timschneeb/GalaxyBudsClient)
 
@@ -33,7 +33,7 @@ sudo pacman -S galaxybudsclient
 ### Overview
 GalaxyBudsClient gives Linux users complete control over Samsung Galaxy Buds earbuds, including Active Noise Cancellation (ANC), ambient sound levels, equalizer presets, touch touchpad actions, and battery status.
 
-### Modifications in `archrepo`
+### Modifications in `kar`
 - **Dynamic Wayland HiDPI Auto-Scaling**: Avalonia UI applications running through XWayland frequently suffer from microscopic UI scaling on high-resolution displays. The launcher script `galaxybudsclient.sh` detects display scales dynamically across Hyprland (`hyprctl`), Sway (`swaymsg`), KDE Plasma (`kreadconfig6`), GDK/Qt variables, and `xrdb`, setting `AVALONIA_GLOBAL_SCALE_FACTOR` automatically.
 - **Persistent Tray Menu Hook (`EnsureTrayMenu.cs`)**: Installs a C# hook script to ensure the tray icon always exposes functional 'Open' and 'Quit' actions under Linux system tray implementations.
 
@@ -51,5 +51,5 @@ Configuration file: `~/.config/galaxybudsclient-flags.conf`
 ## 🔗 Related Links
 
 - [Upstream Repository / Website](https://github.com/timschneeb/GalaxyBudsClient)
-- [archrepo Releases](https://github.com/kud3n013/archrepo/releases/tag/packages)
-- [Back to archrepo README](../README.md)
+- [kar Releases](https://github.com/kud3n013/kar/releases/tag/packages)
+- [Back to kar README](../README.md)
