@@ -1,6 +1,6 @@
 pkgbase = zotero-pdf-translate
 	pkgdesc = Translate PDF, EPub, webpage, metadata, annotations, notes in Zotero (Translate for Zotero)
-	pkgver = 2.4.8
+	pkgver = 2.5.1
 	pkgrel = 1
 	url = https://github.com/windingwind/zotero-pdf-translate
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = zotero-pdf-translate
 	depends = zotero
 	options = !strip
 	options = !debug
-	source = zotero-pdf-translate-2.4.8.xpi::https://github.com/windingwind/zotero-pdf-translate/releases/download/v2.4.8/translate-for-zotero.xpi
-	sha256sums = 8145e9972c507f6baee93b93d2c2e8e7fe24388c58f2cebe0a37e29db5de26e6
+	source = zotero-pdf-translate-2.5.1.xpi::https://github.com/windingwind/zotero-pdf-translate/releases/download/v2.5.1/translate-for-zotero.xpi
+	sha256sums = 0e61f7ab3274d9c40524952f84fa890898052f7969409355731ff7b37089ad01
 
 pkgname = zotero-pdf-translate
