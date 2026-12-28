@@ -3,7 +3,7 @@
 pkgname=zotero-pdf-translate
 _pkgname=zotero-pdf-translate
 _ext_id="zoteropdftranslate@euclpts.com"
-pkgver=2.5.1
+pkgver=2.5.2
 pkgrel=1
 pkgdesc="Translate PDF, EPub, webpage, metadata, annotations, notes in Zotero (Translate for Zotero)"
 arch=('any')
@@ -14,7 +14,7 @@ options=('!strip' '!debug')
 source=(
   "${pkgname}-${pkgver}.xpi::https://github.com/windingwind/${_pkgname}/releases/download/v${pkgver}/translate-for-zotero.xpi"
 )
-sha256sums=('0e61f7ab3274d9c40524952f84fa890898052f7969409355731ff7b37089ad01')
+sha256sums=('2f28eb0536c8d59b5430d297540255eb052b6932815424d3eba75e2eb224bcd1')
 
 package() {
   # Install into Zotero distribution extensions directory for automatic profile deployment
