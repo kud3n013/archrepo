@@ -1,3 +1,5 @@
+![Pixel art of a blue cat driving a red car toward three colorful ghosts](assets/kar-banner.png)
+
 # kar — kud3n's Arch Repository
 
 [![Build & Publish Arch Packages](https://github.com/kud3n013/kar/actions/workflows/build.yml/badge.svg)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
