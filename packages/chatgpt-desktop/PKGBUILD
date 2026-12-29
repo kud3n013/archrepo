@@ -1,0 +1,77 @@
+# Official OpenAI Linux package with window manager decorations.
+# AUR reference: chatgpt-desktop-bin
+pkgname=chatgpt-desktop
+pkgver=26.1218.102019
+pkgrel=1
+pkgdesc="ChatGPT and Codex desktop app with native window decorations"
+arch=('x86_64')
+url="https://chatgpt.com/download"
+license=('LicenseRef-OpenAI-Proprietary')
+provides=("chatgpt=$pkgver" "chatgpt-desktop-bin=$pkgver")
+conflicts=('chatgpt' 'chatgpt-desktop-bin')
+replaces=('chatgpt-desktop-bin')
+options=(!strip !debug)
+backup=('etc/apparmor.d/chatgpt' 'etc/chatgpt-flags.conf')
+depends=(
+    'alsa-lib' 'at-spi2-core' 'bash' 'cairo' 'dbus' 'expat' 'gdk-pixbuf2'
+    'glib2' 'glibc' 'gtk3' 'libcrypto.so=3-64' 'libcups' 'libgcc' 'libglvnd'
+    'libnotify' 'libpulse' 'libsecret' 'libstdc++' 'libusb' 'libx11' 'libxcb'
+    'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon' 'libxrandr'
+    'libxss' 'mesa' 'nspr' 'nss' 'pango' 'systemd-libs' 'tpm2-tss'
+    'vulkan-driver' 'xdg-utils'
+)
+makedepends=('asar' 'nodejs')
+optdepends=(
+    'git: Git repository integration'
+    'org.freedesktop.secrets: system credential storage'
+    'pipewire: Wayland screen sharing'
+    'gtk4: optional GTK 4 backend'
+)
+
+_deb="chatgpt_${pkgver}_amd64.deb"
+source=(
+    "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/${_deb}"
+    'chatgpt.sh'
+    'chatgpt-flags.conf'
+    'patch-titlebar.js'
+    'titlebar-bootstrap.js'
+)
+noextract=("$_deb")
+sha256sums=('1b51bd484ca2c148fd7bee1f10254dce95750dc8c8853d6e8aa9c10072b6e90b'
+            'ed496807fb098828f924c28bb92fb179dc6b505c4f834edc806d2008bb117084'
+            'f81694b7d82d4d80c4e8f366270bf82051c4ac879d1efd8cae95626e8e83303a'
+            '24d0990a3f0237883395786c33c0f285f181a7699e4a56d6d4cae89dec5e3b40'
+            '0e435041cf7eb0c5bdabc2cb54d2c8759fe30d489db02ec59685d179682d5c7f')
+
+prepare() {
+    cd "$srcdir"
+    rm -rf payload app-src patched.asar.unpacked
+    mkdir payload
+    bsdtar -xOf "$_deb" data.tar.xz | bsdtar --no-same-owner -xJf - -C payload
+    local resources=payload/usr/lib/chatgpt/resources
+    asar extract "$resources/app.asar" app-src
+    node patch-titlebar.js app-src titlebar-bootstrap.js
+    node --check app-src/kar-bootstrap.js
+
+    # Compare native addon paths and contents, then retain upstream permissions.
+    asar pack app-src patched.asar --unpack '*.node'
+    diff -qr "$resources/app.asar.unpacked" patched.asar.unpacked
+    mv patched.asar "$resources/app.asar"
+}
+
+package() {
+    cd "$srcdir/payload"
+    cp -a --no-preserve=ownership etc usr "$pkgdir/"
+    install -Dm755 "$srcdir/chatgpt.sh" "$pkgdir/usr/lib/chatgpt/codex-launcher"
+    ln -sfn ../lib/chatgpt/codex-launcher "$pkgdir/usr/bin/chatgpt"
+    install -Dm644 "$srcdir/chatgpt-flags.conf" "$pkgdir/etc/chatgpt-flags.conf"
+    local target
+    target=$(sed -n 's|^exec \(/usr/lib/chatgpt/[^ ]*\) .*|\1|p' "$srcdir/chatgpt.sh")
+    [[ -n $target && -f $pkgdir$target && -x $pkgdir$target ]] || return 1
+
+    local licenses="$pkgdir/usr/share/licenses/$pkgname"
+    install -Dm644 usr/share/doc/chatgpt/copyright "$licenses/copyright"
+    ln -s /usr/lib/chatgpt/LICENSES.chromium.html "$licenses/LICENSES.chromium.html"
+    printf '%s\n' 'https://openai.com/policies/terms-of-use/' > "$licenses/LICENSE"
+    rm -rf "$pkgdir/usr/share/doc/chatgpt" "$pkgdir/usr/share/lintian"
+}

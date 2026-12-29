@@ -445,6 +445,12 @@ case "$CHECK" in
     fi
     ;;
 
+  chatgpt-desktop-apt)
+    VER=$(curl -fsSL --max-time 30 "https://persistent.oaistatic.com/codex-app-prod/linux/deb/dists/stable/main/binary-amd64/Packages" | \
+      awk '/^Package: /{p=($2=="chatgpt")} p && /^Version: / && $2 ~ /^[0-9]+[.][0-9]+[.][0-9]+$/{print $2}' | sort -V | tail -n 1 || true)
+    [ -n "$VER" ] && LATEST="$VER"
+    ;;
+
   claude-desktop-apt)
     # The apt index lists every published version; take the newest claude-desktop stanza.
     VER=$(curl -s "https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages" | \
