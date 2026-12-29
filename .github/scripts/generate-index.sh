@@ -10,6 +10,8 @@ REPO_NAME="${GITHUB_REPOSITORY:-kud3n013/kar}"
 KEY_FPR="${ARCHREPO_KEY_FPR:-CFB791543B4B2D2821E9127AC012A9476C170A37}"
 
 mkdir -p "$(dirname "$OUTPUT_HTML")"
+# Keep the Pages index self-contained and use the exact README artwork.
+BANNER=$(base64 -w 0 < "${SRC_DIR}/assets/kar-banner.png")
 
 html_escape() {
   printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g' -e "s/'/\&#39;/g"
@@ -41,11 +43,14 @@ cat << EOF > "$OUTPUT_HTML"
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #24292f; }
     pre { background: #f6f8fa; padding: 16px; border-radius: 6px; overflow-x: auto; border: 1px solid #d0d7de; }
     code { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    .banner { display: block; width: 100%; height: auto; image-rendering: pixelated; }
     h1 { color: #0969da; }
     ul { line-height: 1.8; }
   </style>
 </head>
 <body>
+  <img class="banner" src="data:image/png;base64,${BANNER}" width="1160" height="380"
+       alt="Pixel art of a blue cat driving a red car toward three colorful ghosts">
   <h1>kar — kud3n's Arch Repository</h1>
   <p>Automated Arch Linux package repository hosted on GitHub.</p>
   <h2>Installation</h2>
