@@ -5,6 +5,7 @@ pkgbase = katlendar
 	url = https://github.com/kud3n013/katlendar
 	arch = x86_64
 	license = GPL-2.0-only
+	depends = dbus
 	depends = fontconfig
 	depends = glibc
 	depends = hicolor-icon-theme

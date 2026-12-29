@@ -18,7 +18,9 @@ url="https://github.com/kud3n013/katlendar"
 license=('GPL-2.0-only')
 # The binary links only glibc and libgcc; winit and glutin dlopen the rest
 # (EGL/GL, Wayland, X11/xcb, xkbcommon, cursor and input extensions, fontconfig).
+# From 0.1.0-beta.14 on, the file dialogs dlopen libdbus as well.
 depends=(
+    'dbus'
     'fontconfig'
     'glibc'
     'hicolor-icon-theme'
