@@ -1,0 +1,4 @@
+{
+  "check": "jellyfin-desktop-tag",
+  "repo": "jellyfin/jellyfin-desktop"
+}
