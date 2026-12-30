@@ -1,0 +1,54 @@
+# Maintainer: kud3n013 <kud3n.013@proton.me>
+# Upstream: https://github.com/jellyfin/jellyfin-desktop
+# AUR Reference: https://aur.archlinux.org/packages/jellyfin-desktop
+
+pkgname=jellyfin-desktop
+# Upstream marks every 2.x (Qt 6) release as a pre-release. The hyphen of the tag
+# is dropped so vercmp orders 2.1.0pre2 before the final 2.1.0.
+pkgver=2.1.0pre2
+pkgrel=1
+_reltag=2.1.0-pre2
+pkgdesc="Jellyfin desktop client with an embedded mpv player"
+arch=('x86_64')
+url='https://github.com/jellyfin/jellyfin-desktop'
+license=('GPL-2.0-only')
+depends=(
+	'gcc-libs'
+	'glibc'
+	'hicolor-icon-theme'
+	'libcec'
+	'libx11'
+	'libxrandr'
+	'mpv'
+	'mpvqt'
+	'qt6-base'
+	'qt6-declarative'
+	'qt6-webchannel'
+	'qt6-webengine'
+	'sdl2'
+)
+makedepends=(
+	'cmake'
+	'ninja'
+)
+optdepends=('lirc: infrared remote control')
+conflicts=('jellyfin-desktop-git')
+# CI packages only the first entry of makepkg --packagelist; no -debug split package
+options=(!debug)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${_reltag}.tar.gz")
+sha256sums=('d28b9bd8e5a6b58171c141d8b0363a587f62fb1015a73834a3f95e263f0f7bdf')
+
+build() {
+	# The tarball has no submodules, so MpvQt comes from the system (upstream's default).
+	cmake -B build -S "${pkgname}-${_reltag}" -G Ninja -W no-dev \
+		-DCMAKE_BUILD_TYPE=None \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_SKIP_RPATH=ON \
+		-DCHECK_FOR_UPDATES=OFF
+	cmake --build build
+}
+
+package() {
+	DESTDIR="${pkgdir}" cmake --install build
+	install -Dm644 "${pkgname}-${_reltag}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+}

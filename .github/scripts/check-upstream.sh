@@ -445,6 +445,22 @@ case "$CHECK" in
     fi
     ;;
 
+  jellyfin-desktop-tag)
+    # Upstream marks every 2.x (Qt 6) release as a prerelease, so /releases/latest
+    # stays on 1.12.0, the retired Qt 5 app. The PKGBUILD builds from the tag tarball,
+    # so the newest vX.Y.Z or vX.Y.Z-preN tag is taken from git. sort -V puts "~"
+    # before the end of the string, which keeps 2.1.0-pre2 below the final 2.1.0.
+    # The hyphen is dropped from pkgver (2.1.0pre2); the tag is kept in _reltag.
+    if [ -n "$UPSTREAM" ]; then
+      TAG=$(git ls-remote --tags --refs "https://github.com/${UPSTREAM}.git" 'v*' 2>/dev/null | \
+        grep -oP 'refs/tags/v\K[0-9]+(\.[0-9]+)+(-pre[0-9]+)?$' | tr '-' '~' | sort -V | tail -n 1 | tr '~' '-' || true)
+      if [ -n "$TAG" ]; then
+        LATEST="${TAG//-/}"
+        NEW_RELTAG="$TAG"
+      fi
+    fi
+    ;;
+
   chatgpt-desktop-apt)
     VER=$(curl -fsSL --max-time 30 "https://persistent.oaistatic.com/codex-app-prod/linux/deb/dists/stable/main/binary-amd64/Packages" | \
       awk '/^Package: /{p=($2=="chatgpt")} p && /^Version: / && $2 ~ /^[0-9]+[.][0-9]+[.][0-9]+$/{print $2}' | sort -V | tail -n 1 || true)
