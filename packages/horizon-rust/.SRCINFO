@@ -1,7 +1,7 @@
 pkgbase = horizon-rust
 	pkgdesc = Launcher for Horizon, Minecraft: Java Edition rewritten in Rust
 	pkgver = 0.2.163
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/horizon-rust/horizon
 	install = horizon-rust.install
 	arch = x86_64
@@ -9,6 +9,7 @@ pkgbase = horizon-rust
 	license = MIT
 	depends = glibc
 	depends = hicolor-icon-theme
+	depends = libgcc
 	depends = libglvnd
 	depends = libxcb
 	depends = libxkbcommon

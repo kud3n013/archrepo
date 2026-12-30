@@ -1,7 +1,7 @@
 # Horizon (`horizon-rust`)
 
 [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml)
-[![version](https://img.shields.io/badge/version-0.2.81--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
+[![version](https://img.shields.io/badge/version-0.2.163--2-blue)](https://github.com/kud3n013/kar/releases/tag/packages)
 [![type](https://img.shields.io/badge/type-original-blue)](#overview)
 [![upstream](https://img.shields.io/badge/upstream-GitHub-informational)](https://github.com/horizon-rust/horizon)
 
@@ -25,7 +25,7 @@ Then start **Horizon** from the applications menu, or run `horizon-launcher`. Yo
 |---|---|
 | **Package Name** | `horizon-rust` |
 | **Command** | `horizon-launcher` |
-| **Current Version** | `0.2.81-1` |
+| **Current Version** | `0.2.163-2` |
 | **Package Type** | **Original (upstream prebuilt binary)** |
 | **Build Status** | `passing` |
 | **Upstream Project** | [horizon-rust/horizon](https://github.com/horizon-rust/horizon) ([playhorizon.dev](https://playhorizon.dev)) |
@@ -46,7 +46,7 @@ The nightly upstream check lists the repository's `launcher@*` tags with `git ls
 - Upstream's `horizon-launcher.desktop`, `horizon.desktop` (hidden; the game window's icon on Wayland) and hicolor icons are installed system-wide.
 
 ### Dependencies
-The binary links `libxcb` and `libxkbcommon`, and loads Vulkan, Wayland and EGL at run time. The game builds the launcher installs also load ALSA, udev and X11 libraries, so those are dependencies too. A Vulkan driver (`vulkan-radeon`, `vulkan-intel`, `nvidia-utils`, ...) is needed to play. `gamemode`, `base-devel` (native mods) and `libxtst` (Mojang's Java runtime) are optional.
+The binary links `libgcc`, `libudev`, `libxcb` and `libxkbcommon`, and loads Vulkan, Wayland and EGL at run time. The game builds the launcher installs also load ALSA, udev and X11 libraries, so those are dependencies too. A Vulkan driver (`vulkan-radeon`, `vulkan-intel`, `nvidia-utils`, ...) is needed to play. `gamemode`, `base-devel` (native mods) and `libxtst` (Mojang's Java runtime) are optional.
 
 ---
 

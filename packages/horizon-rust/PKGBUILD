@@ -9,7 +9,7 @@
 
 pkgname=horizon-rust
 pkgver=0.2.163
-pkgrel=1
+pkgrel=2
 pkgdesc="Launcher for Horizon, Minecraft: Java Edition rewritten in Rust"
 arch=('x86_64')
 url="https://github.com/horizon-rust/horizon"
@@ -17,6 +17,7 @@ license=('LGPL-3.0-or-later' 'MIT')
 depends=(
     'glibc'
     'hicolor-icon-theme'
+    'libgcc'
     'libglvnd'
     'libxcb'
     'libxkbcommon'
