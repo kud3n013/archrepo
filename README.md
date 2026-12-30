@@ -6,7 +6,7 @@
 [![Documentation](https://img.shields.io/badge/docs-package%20index-blue)](docs/README.md)
 [![GitHub Pages](https://img.shields.io/badge/site-GitHub%20Pages-informational)](https://kud3n013.github.io/kar/)
 [![GitHub Release](https://img.shields.io/github/v/release/kud3n013/kar?label=packages)](https://github.com/kud3n013/kar/releases/tag/packages)
-[![Active Packages](https://img.shields.io/badge/packages-68%20active-success)](docs/README.md)
+[![Active Packages](https://img.shields.io/badge/packages-67%20active-success)](docs/README.md)
 
 Automated, self-updating Arch Linux binary package repository. Packages are continuously built inside isolated `archlinux:base-devel` containers and published directly to pacman-compatible GitHub Release endpoints.
 
@@ -34,10 +34,6 @@ Packages and the database are signed with the repository key
 3. Synchronize: `sudo pacman -Syy`
 
 **Already using archrepo?** Keep the `[archrepo]` section name and update the `Server` URL to the one above. Import the key (step 1), then change `SigLevel = Optional TrustAll` to `SigLevel = Required` in your `[archrepo]` section.
-
----
-
-**Only want Katlendar?** The release also holds `katlendar.db`, a database with that one package, signed with the same key, which [katlendar.date](https://katlendar.date) serves as a repository of its own. Once it holds a stable release it takes no betas, while `[archrepo]` follows every release ([`katlendar-repo.sh`](.github/scripts/katlendar-repo.sh)).
 
 ---
 
@@ -106,8 +102,6 @@ Each package entry below provides direct links to its dedicated documentation in
   - Hyprland's hyprtoolkit screenshot tool for Wayland: select, annotate, decorate, copy or save, with OCR preview. Upstream: [hyprwm/hyprscreenshot](https://github.com/hyprwm/hyprscreenshot)
 - [**`kast`**](docs/kast.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-0.6.2--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages) [![type](https://img.shields.io/badge/type-original-blue)](docs/kast.md) `sudo pacman -S kast`
   - Arch/CachyOS setup TUI with an App Vault backup engine and Proton Drive backups. Upstream: [kud3n013/kast](https://github.com/kud3n013/kast)
-- [**`katlendar`**](docs/katlendar.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-0.1.0beta.2--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages) [![type](https://img.shields.io/badge/type-original-blue)](docs/katlendar.md) `sudo pacman -S katlendar`
-  - Fast, local-first desktop calendar and task planner with time blocking and calendar sync, repackaged from upstream's Linux build (beta). Upstream: [kud3n013/katlendar](https://github.com/kud3n013/katlendar)
 - [**`lightcraft`**](docs/lightcraft.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-0.12.0--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages) [![type](https://img.shields.io/badge/type-modified-orange)](docs/lightcraft.md) `sudo pacman -S lightcraft`
   - LightCraft, ArtCraft's open-source photo library and raw developer (Lightroom alternative) with live light/dark switching through the XDG portal. Upstream: [storytold/lightcraft](https://github.com/storytold/lightcraft)
 - [**`linux-enable-ir-emitter`**](docs/linux-enable-ir-emitter.md) [![build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kud3n013/kar/actions/workflows/build.yml) [![version](https://img.shields.io/badge/version-7.0.0beta2--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages) [![type](https://img.shields.io/badge/type-original-blue)](docs/linux-enable-ir-emitter.md) `sudo pacman -S linux-enable-ir-emitter`
@@ -195,12 +189,13 @@ Each package entry below provides direct links to its dedicated documentation in
 ---
 
 <details>
-<summary><b>🗄️ Archived Packages (5)</b></summary>
+<summary><b>🗄️ Archived Packages (6)</b></summary>
 
 The following packages have been retired from active distribution and their binary packages pruned from the database:
 
 - [**`antigravity-swap`**](docs/antigravity-swap.md) [![status](https://img.shields.io/badge/status-archived-lightgrey)](archive/README.md) [![version](https://img.shields.io/badge/version-0.3.2--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages) &bull; Location: [`archive/antigravity-swap/`](archive/antigravity-swap/) &bull; Upstream: [hrmasss/antigravity-swap](https://github.com/hrmasss/antigravity-swap) (Wrong upstream; use `agy-swap`)
 - [**`hyprmod`**](docs/hyprmod.md) [![status](https://img.shields.io/badge/status-archived-lightgrey)](archive/README.md) [![version](https://img.shields.io/badge/version-0.4.0--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages) &bull; Location: [`archive/hyprmod/`](archive/hyprmod/) &bull; Upstream: [BlueManCZ/hyprmod](https://github.com/BlueManCZ/hyprmod) (Retired per maintainer request)
+- [**`katlendar`**](docs/katlendar.md) [![status](https://img.shields.io/badge/status-archived-lightgrey)](archive/README.md) [![version](https://img.shields.io/badge/version-0.1.0beta.13--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages) &bull; Location: [`archive/katlendar/`](archive/katlendar/) &bull; Upstream: [kud3n013/katlendar](https://github.com/kud3n013/katlendar) (Archived per maintainer request)
 - [**`stirling-pdf-desktop`**](docs/stirling-pdf-desktop.md) [![status](https://img.shields.io/badge/status-archived-lightgrey)](archive/README.md) [![version](https://img.shields.io/badge/version-3.0.1--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages) &bull; Location: [`archive/stirling-pdf-desktop/`](archive/stirling-pdf-desktop/) &bull; Upstream: [Stirling-Tools/Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF) (Archived per maintainer request)
 - [**`zed`**](docs/zed.md) [![status](https://img.shields.io/badge/status-archived-lightgrey)](archive/README.md) [![version](https://img.shields.io/badge/version-1.21.0--1-blue)](https://github.com/kud3n013/kar/releases/tag/packages) &bull; Location: [`archive/zed/`](archive/zed/) &bull; Upstream: [Zed](https://zed.dev) (Archived per maintainer request)
 - [**`zen-browser`**](docs/zen-browser.md) [![status](https://img.shields.io/badge/status-archived-lightgrey)](archive/README.md) [![version](https://img.shields.io/badge/version-1.22.2b--4-blue)](https://github.com/kud3n013/kar/releases/tag/packages) &bull; Location: [`archive/zen-browser/`](archive/zen-browser/) &bull; Upstream: [zen-browser/desktop](https://github.com/zen-browser/desktop) (Archived per maintainer request)

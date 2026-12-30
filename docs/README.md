@@ -38,7 +38,6 @@ This directory contains individual documentation pages for all active packages a
 | [**`howdy-next`**](howdy-next.md) | `3.5.1-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | C++ Howdy facial-recognition authentication (patched OpenCV 5 warnings) |
 | [**`hyprscreenshot`**](hyprscreenshot.md) | `0.1.0-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | hyprtoolkit screenshot tool for Wayland with annotation and OCR preview |
 | [**`kast`**](kast.md) | `0.6.2-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Arch/CachyOS setup TUI with App Vault backups to Proton Drive |
-| [**`katlendar`**](katlendar.md) | `0.1.0beta.2-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Fast, local-first desktop calendar and task planner (beta) |
 | [**`lightcraft`**](lightcraft.md) | `0.12.0-1` | Modified | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | LightCraft, ArtCraft's open-source photo library and raw developer (Lightroom alternative) with live light/dark switching through the XDG portal |
 | [**`linux-enable-ir-emitter`**](linux-enable-ir-emitter.md) | `7.0.0beta2-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Enables the IR emitter of infrared cameras for Howdy (v7 beta) |
 | [**`lumo-desktop`**](lumo-desktop.md) | `0.5.9-1` | Original | ![passing](https://img.shields.io/badge/build-passing-brightgreen) | Proton Lumo private AI assistant desktop app |
@@ -95,6 +94,7 @@ This directory contains individual documentation pages for all active packages a
 | [**`antigravity-swap`**](antigravity-swap.md) | `0.3.2-1` | Archived | Wrong upstream; use `agy-swap` |
 | [**`dbusmenu-shortcut-shim`**](dbusmenu-shortcut-shim.md) | `1.0.0-1` | Archived | Global Menu mods removed; no package needs it any more |
 | [**`hyprmod`**](hyprmod.md) | `0.4.0-1` | Archived | Retired per maintainer request |
+| [**`katlendar`**](katlendar.md) | `0.1.0beta.13-1` | Archived | Archived per maintainer request |
 | [**`steam-globalmenu`**](steam-globalmenu.md) | `1.2.0-3` | Archived | Global Menu mods removed per maintainer request |
 | [**`stirling-pdf-desktop`**](stirling-pdf-desktop.md) | `3.0.1-1` | Archived | Archived per maintainer request |
 | [**`zed-globalmenu`**](zed-globalmenu.md) | `1.21.0-2` | Archived | Global Menu mods removed; replaced by `zed` |
