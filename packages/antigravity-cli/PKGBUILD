@@ -3,8 +3,8 @@
 # AUR Reference: https://aur.archlinux.org/packages/antigravity-cli
 
 pkgname=antigravity-cli
-pkgver=1.6.6
-_build=5246849309868032
+pkgver=1.6.7
+_build=6098544143237120
 pkgrel=1
 pkgdesc="Google Antigravity CLI (agy), a terminal coding agent"
 arch=('x86_64')
@@ -18,7 +18,7 @@ replaces=('antigravity-cli-bin')
 options=(!strip !debug !lto)
 source=("cli_linux_x64-${pkgver}-${_build}.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-cli/${pkgver}-${_build}/linux-x64/cli_linux_x64.tar.gz"
         "agy.sh")
-sha512sums=('c094bc26f28e5fe1808ad9dc68362cb1e3d3baa02ddbc7431da85aee76a240887556cb34f412810cc953851b32e5cb9667013795d574b1bcfbb637c89f49c96a'
+sha512sums=('2de21550d8eebf98b21e7c5bbb430dadece3dc66a1ae021cab3feeab2fe42b76fc5729f446f4d7158f645225034b78465dcbdbcda4b7cab20500744de58fba6b'
             '1157b9020098dde8eb2db14806efe78689bf562e563f8dad9d53da0ab5d4480d338d834f551a1e1b6a38f24eea4ad53c3bd00a718067f2ef1ec251d9313c7139')
 
 package() {
