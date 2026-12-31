@@ -1,6 +1,6 @@
 pkgbase = craft-anything
 	pkgdesc = Craft Anything, ArtCraft's open-source tool that studies how software works and has a coding agent build your own version
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/storytold/craft-anything
 	arch = x86_64
@@ -37,7 +37,7 @@ pkgbase = craft-anything
 	replaces = craft-anything-bin
 	options = !strip
 	options = !debug
-	source = craft-anything-0.7.0-linux-x86_64.tar.gz::https://github.com/storytold/craft-anything/releases/download/v0.7.0/craft-anything-0.7.0-linux-x86_64.tar.gz
-	sha256sums = 841e9967166df83413f03642c367716fd3f0f0175d5b3dc8617d5e79502b9df5
+	source = craft-anything-0.8.0-linux-x86_64.tar.gz::https://github.com/storytold/craft-anything/releases/download/v0.8.0/craft-anything-0.8.0-linux-x86_64.tar.gz
+	sha256sums = 88dee8e77ecc57283ca218fc2ae77a740c4517f6269ee60f566432038d7efe99
 
 pkgname = craft-anything
