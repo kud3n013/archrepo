@@ -1,6 +1,6 @@
 pkgbase = odysseus
 	pkgdesc = Self-hosted AI workspace (chat, agents, research, RAG) running as a systemd service
-	pkgver = r4060.f9c5f2e
+	pkgver = r4076.2594a67
 	pkgrel = 1
 	url = https://odysseusai.dev/
 	install = odysseus.install
