@@ -1,7 +1,7 @@
 # Official OpenAI Linux package with window manager decorations.
 # AUR reference: chatgpt-desktop-bin
 pkgname=chatgpt-desktop
-pkgver=26.1218.102019
+pkgver=26.1218.151242
 pkgrel=1
 pkgdesc="ChatGPT and Codex desktop app with native window decorations"
 arch=('x86_64')
@@ -37,7 +37,7 @@ source=(
     'titlebar-bootstrap.js'
 )
 noextract=("$_deb")
-sha256sums=('1b51bd484ca2c148fd7bee1f10254dce95750dc8c8853d6e8aa9c10072b6e90b'
+sha256sums=('351400df263cf2c7ee3590b8ab3f9cf0dbbd81bcdcf665069441114439b5dcd9'
             'ed496807fb098828f924c28bb92fb179dc6b505c4f834edc806d2008bb117084'
             'f81694b7d82d4d80c4e8f366270bf82051c4ac879d1efd8cae95626e8e83303a'
             '24d0990a3f0237883395786c33c0f285f181a7699e4a56d6d4cae89dec5e3b40'
