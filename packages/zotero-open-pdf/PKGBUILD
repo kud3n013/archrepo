@@ -3,7 +3,7 @@
 pkgname=zotero-open-pdf
 _pkgname=zotero-open-pdf
 _ext_id="zotero-open-pdf@iris-advies.com"
-pkgver=1.0.15
+pkgver=1.0.16
 pkgrel=1
 pkgdesc="Open PDF, EPUB and snapshot attachments in Zotero's internal viewer, the system viewer or custom external viewers"
 arch=('any')
@@ -13,7 +13,7 @@ license=('LicenseRef-zotero-open-pdf')
 depends=('zotero')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.xpi::https://github.com/retorquere/${_pkgname}/releases/download/v${pkgver}/${_pkgname}-${pkgver}.xpi")
-sha256sums=('bd9bec60c17a5a85c22ed1f2915b6f7c456a486303d1e2a4bd4ad79419fe863b')
+sha256sums=('6a10e88aed99d70f1a984f2fef26bfba5e2c7bf072305436a63df8f34799a914')
 
 package() {
   # Install into Zotero distribution extensions directory for automatic profile deployment
