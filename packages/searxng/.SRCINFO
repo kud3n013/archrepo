@@ -1,6 +1,6 @@
 pkgbase = searxng
 	pkgdesc = A privacy-respecting, hackable metasearch engine
-	pkgver = r9978.682cdd7
+	pkgver = r9979.07324fe
 	pkgrel = 1
 	url = https://searxng.github.io/searxng/
 	install = searxng.install
