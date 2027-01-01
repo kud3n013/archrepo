@@ -1,7 +1,7 @@
 # Maintainer: kud3n013 <https://github.com/kud3n013>
 
 pkgname=odysseus
-pkgver=r4060.f9c5f2e
+pkgver=r4076.2594a67
 pkgrel=1
 pkgdesc="Self-hosted AI workspace (chat, agents, research, RAG) running as a systemd service"
 arch=('x86_64')
