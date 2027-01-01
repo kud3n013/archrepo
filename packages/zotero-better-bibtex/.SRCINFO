@@ -1,6 +1,6 @@
 pkgbase = zotero-better-bibtex
 	pkgdesc = Make Zotero useful for us LaTeX holdouts (Better BibTeX for Zotero)
-	pkgver = 9.0.83
+	pkgver = 9.0.84
 	pkgrel = 1
 	url = https://github.com/retorquere/zotero-better-bibtex
 	arch = any
@@ -8,9 +8,9 @@ pkgbase = zotero-better-bibtex
 	depends = zotero
 	options = !strip
 	options = !debug
-	source = zotero-better-bibtex-9.0.83.xpi::https://github.com/retorquere/zotero-better-bibtex/releases/download/v9.0.83/zotero-better-bibtex-9.0.83.xpi
-	source = LICENSE-9.0.83::https://raw.githubusercontent.com/retorquere/zotero-better-bibtex/v9.0.83/LICENSE
-	sha256sums = 8fc7e3734b9d874597be256df24996b0eea7fd9ad2b7b598790343b9105621fb
+	source = zotero-better-bibtex-9.0.84.xpi::https://github.com/retorquere/zotero-better-bibtex/releases/download/v9.0.84/zotero-better-bibtex-9.0.84.xpi
+	source = LICENSE-9.0.84::https://raw.githubusercontent.com/retorquere/zotero-better-bibtex/v9.0.84/LICENSE
+	sha256sums = d4eb82bc117a9f0b0e88ca2bd72c6e4bb6eaa8c05c95fef7d54dc1cde30f8aa3
 	sha256sums = 829c0a6fa9ab50eadd02f0696cd3a2deb6906bdbb4b1eb78cec09fa99ce29603
 
 pkgname = zotero-better-bibtex
